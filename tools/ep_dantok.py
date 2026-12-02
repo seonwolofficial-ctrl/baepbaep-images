@@ -18,7 +18,8 @@ def fit(path, box):
     return im.crop((0, y0, w, y0 + ch)).resize((W, PH), Image.LANCZOS)
 
 canvas.paste(fit(P1, None), (0, 0))
-canvas.paste(fit(P2, (560, 250, 1536, 858)), (0, PH + 4))
+CROP2 = tuple(map(int, sys.argv[4].split(","))) if len(sys.argv) > 4 else None
+canvas.paste(fit(P2, CROP2), (0, PH + 4))
 d = ImageDraw.Draw(canvas, "RGBA")
 d.rectangle((0, PH, W, PH + 3), fill="black")
 
