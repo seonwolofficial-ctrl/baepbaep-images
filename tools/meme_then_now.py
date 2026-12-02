@@ -26,13 +26,22 @@ canvas.paste(panel(bot), (0, PH + 4))
 d = ImageDraw.Draw(canvas)
 d.rectangle((0, PH, W, PH + 3), fill="black")
 
+import os
+STYLE = os.environ.get("MEME_STYLE", "black")  # "black" boxes, or "white" (classic meme: white caption box, translucent year)
+B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(overlay)
+
 def badge(text, y):
-    f = ImageFont.truetype(R, 66)
+    f = ImageFont.truetype(B if STYLE == "white" else R, 72 if STYLE == "white" else 66)
     l, t, r, b = d.textbbox((0, 0), text, font=f)
-    pw, ph = 34, 18
-    x1 = W - 40; x0 = x1 - (r - l) - 2 * pw
-    d.rounded_rectangle((x0, y, x1, y + (b - t) + 2 * ph), radius=16, fill="black")
-    d.text((x0 + pw - l, y + ph - t), text, font=f, fill="white")
+    pw, ph = (16, 8) if STYLE == "white" else (34, 18)
+    x1 = W - 30; x0 = x1 - (r - l) - 2 * pw
+    box = (x0, y, x1, y + (b - t) + 2 * ph)
+    if STYLE == "white":
+        od.rectangle(box, fill=(60, 60, 60, 150))
+    else:
+        d.rounded_rectangle(box, radius=16, fill="black")
+    return (x0 + pw - l, y + ph - t, text, f)
 
 def caption(text, bottom):
     lines = text.split("|")
@@ -42,13 +51,20 @@ def caption(text, bottom):
     bw = max(widths) + 2 * 32
     bh = lh * len(lines) + 2 * 18
     x0 = (W - bw) / 2; y0 = bottom - bh
-    d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), radius=14, fill="black")
+    bg, fg = ("white", (25, 25, 25)) if STYLE == "white" else ("black", "white")
+    d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), radius=12 if STYLE == "white" else 14, fill=bg)
     for i, s in enumerate(lines):
-        d.text((W / 2, y0 + 18 + lh * i + lh / 2), s, font=f, fill="white", anchor="mm")
+        d.text((W / 2, y0 + 18 + lh * i + lh / 2), s, font=f, fill=fg, anchor="mm")
 
-badge(y1, 36)
-badge(y2, PH + 4 + 36)
-caption(c1, PH - 40)
+labels = [badge(y1, 30), badge(y2, PH + 4 + (80 if STYLE == "white" else 30))]
+canvas = Image.alpha_composite(canvas.convert("RGBA"), overlay).convert("RGB")
+d = ImageDraw.Draw(canvas)
+for x, y, text, f in labels:
+    d.text((x, y), text, font=f, fill="white")
+if STYLE == "white":
+    caption(c1, PH + 50)   # classic layout: box straddles the divider
+else:
+    caption(c1, PH - 40)
 caption(c2, H - 40)
 canvas.save(out)
 print(out)
