@@ -62,7 +62,7 @@ d = ImageDraw.Draw(canvas)
 for x, y, text, f in labels:
     d.text((x, y), text, font=f, fill="white")
 if STYLE == "white":
-    caption(c1, PH + 50)   # classic layout: box straddles the divider
+    caption(c1, PH - 28)   # keep the first caption inside the top panel
 else:
     caption(c1, PH - 40)
 caption(c2, H - 40)
