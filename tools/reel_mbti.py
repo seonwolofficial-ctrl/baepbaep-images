@@ -95,7 +95,7 @@ for f in range(round(1.8 * FPS)):
 # ---------- 16 cards (1.3 s each), four entrance styles in a shuffled order
 styles = ["left", "pop", "drop", "right", "spin", "rise"]
 order = [styles[(k * 5 + (k // 3)) % len(styles)] for k in range(16)]
-DUR = 1.5
+DUR = 3.0
 prev_bg = (255, 246, 214)
 for k, (ty, job, line, bg) in enumerate(CARDS):
     bird = load(k + 1, 760)
