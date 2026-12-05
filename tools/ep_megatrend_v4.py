@@ -289,7 +289,7 @@ save(c, 5)
 shop = cutout("w7x.png")  # tiny "무한 동력★" under the power banks  # no beak mask, iced americano added
 c, d = base(); screen(c, d, "생존 장보기 목록", bar=((200, 20, 20), (255, 110, 60)), deco=False)
 emoji(c, "🛒", SX1 - 50, SY0 + 48, 60)
-items = [("라면", "(종류별로 맛있게)"), ("보조배터리", "(AI한테 안 뺏기게)"),
+items = [("라면", "(종류별로 맛있게)"), ("보조배터리", "(AI한테 안 뺏기게 조심)"),
          ("허니벌레칩", "(혹시 모르니까)"), ("아아", "(... 소듕해 ♥)")]
 for i, (t, note) in enumerate(items):
     y = SY0 + 170 + i * 108
