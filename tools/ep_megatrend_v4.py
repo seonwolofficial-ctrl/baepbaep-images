@@ -182,7 +182,7 @@ save(c, 1)
 # 1b. beginner-PPT title slide (title bar left blank)
 c, d = base(); screen(c, d, '"원칙 1. 절대 해바라기씨를 잃지 마라" - 워런 뱁핏')
 wordart(c, "글로벌 메가트렌드", 540, 300, 96)
-d.text((540, 420), "단기 ★ 중기 ★ 장기", font=font(JUA, 52), fill=(230, 60, 150), anchor="mm")
+d.text((540, 420), "금리 ★ AI ★ 그리고...", font=font(JUA, 52), fill=(230, 60, 150), anchor="mm")
 d.text((540, 540), "발표: 뱁뱁이 ♡", font=font(JUA, 38), fill=(90, 90, 160), anchor="mm")
 emoji(c, "🌏", 160, 300, 90)
 place(c, passion, 735, 1250, 520)
@@ -191,8 +191,8 @@ _save(c, 3)
 SHIFT = 2
 
 # 2. short term: rate U-turn
-c, d = base(); screen(c, d, "1. 단기 : 금리가 중요해!")
-emoji(c, "📈", SX0 + 32 + d.textlength("1. 단기 : 금리가 중요해!", font=font(JUA, 52)) + 44, SY0 + 48, 56)
+c, d = base(); screen(c, d, "1. 돈의 흐름 : 금리가 중요해!")
+emoji(c, "📈", SX0 + 32 + d.textlength("1. 돈의 흐름 : 금리가 중요해!", font=font(JUA, 52)) + 44, SY0 + 48, 56)
 gx0, gy0, gx1, gy1 = SX0 + 70, SY0 + 150, SX1 - 70, SY1 - 70
 d.line((gx0, gy1, gx1, gy1), fill=INK, width=4); d.line((gx0, gy0, gx0, gy1), fill=INK, width=4)
 pts = [(gx0 + 20, gy0 + 60), (gx0 + 200, gy0 + 200), (gx0 + 330, gy1 - 50), (gx0 + 470, gy1 - 30),
@@ -206,7 +206,7 @@ caption(d, ["연초엔 내린다더니...", "올린대요"], 600, 860, 1045)
 save(c, 2)
 
 # 3. mid term helper
-c, d = base(); screen(c, d, "2. 중기")
+c, d = base(); screen(c, d, "2. 돈이 몰리는 곳 : AI")
 place(c, helper, 330, SY1 - 30, 440)
 wordart(c, "AI가 일을", 730, 290, 66, colors=((40, 120, 255), (60, 200, 200)))
 wordart(c, "도와줍니다 :)", 730, 390, 66, colors=((60, 200, 200), (40, 120, 255)))
@@ -220,12 +220,12 @@ caption(d, ["AI가 우리 일을", "도와줄 거예요"], 40, 860, 470)
 save(c, 3)
 
 # 4. foreshadow
-c, d = base(); screen(c, d, "3. 장기")
+c, d = base(); screen(c, d, "3. 그 돈의 끝")
 place(c, evil, 470, SY1 - 10, 500)
 d.text((SX1 - 40, SY0 + 170), "AI가 업무를...", font=font(JUA, 54), fill=INK, anchor="rm")
 d.text((SX1 - 40, SY0 + 250), "대신...", font=font(JUA, 60), fill=RED, anchor="rm")
 place(c, glint, 300, 1250, 540)
-caption(d, ["장기적으로는...", "도와주다가..."], 590, 860, 1045)
+caption(d, ["결국에는...", "도와주다가..."], 590, 860, 1045)
 save(c, 4)
 
 # 5. derail
