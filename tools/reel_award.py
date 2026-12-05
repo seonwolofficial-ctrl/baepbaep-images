@@ -145,14 +145,14 @@ for k, (name, body) in enumerate(AWARDS):
     prev = bg
 
 # ending (3 s)
-end = load(9, 700)
+end = load(9, 880)
 for f in range(round(3.0 * FPS)):
     t = f / FPS; fr = Image.new("RGBA", (W, H), (36, 44, 78, 255)); d = ImageDraw.Draw(fr); a = ease(t / 0.4)
     for k in range(18):  # night stars
         x, y = (k * 197 + 40) % W, 120 + (k * 263) % 520; r = 3 + (k % 3)
         d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 245, 200, round(200 * (0.6 + 0.4 * math.sin(t * 3 + k)))))
     d.text((W // 2, 380), "오늘도 수고했어", font=JUA(round(96 * max(0.2, back(t / 0.4)))), fill=(255, 245, 220), anchor="mm")
-    fr.alpha_composite(end, ((W - end.width) // 2, 600 + round(20 * (1 - a))))
+    fr.alpha_composite(end, ((W - end.width) // 2, 680 + round(20 * (1 - a))))
     if t > 0.8: bubble(fr, "오늘 버틴 친구한테 상장 보내기", 1460, ease((t - 0.8) / 0.25))
     emit(fr)
 proc.stdin.close(); proc.wait()
