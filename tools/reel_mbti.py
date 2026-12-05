@@ -2,7 +2,7 @@
 import subprocess, math, sys, random
 from PIL import Image, ImageDraw, ImageFont
 
-SRC = "/home/claude/mbti"
+SRC = "assets/mbti"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/mbti/reel_mbti.mp4"
 W, H, FPS = 1080, 1920, 30
 FD = "/home/claude/fonts"
@@ -29,22 +29,10 @@ CARDS = [  # type, job, line, bg
     ("ENTJ", "명상 강사", "5분 안에 내려놓으세요. 지금.", (228, 220, 206)),
 ]
 
-def load(i, size):
-    im = Image.open(f"{SRC}/m{i:02d}.png").convert("RGBA")
-    bg = Image.new("RGBA", im.size, (255, 255, 255, 255)); bg.alpha_composite(im); rgb = bg.convert("RGB")
-    # knock out white connected to the border so the bird sits on the card colour
-    key = rgb.copy()
-    from PIL import ImageDraw as D
-    for pt in [(0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1)]:
-        D.floodfill(key, pt, (255, 0, 255), thresh=28)
-    a = Image.new("L", im.size, 255); ap, kp = a.load(), key.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            if kp[x, y] == (255, 0, 255): ap[x, y] = 0
-    out = rgb.convert("RGBA"); out.putalpha(a)
-    out = out.crop(out.getbbox())
-    s = size / max(out.width, out.height)
-    return out.resize((round(out.width * s), round(out.height * s)), Image.LANCZOS)
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from cutout import cutout
+def load(i, size): return cutout(f"{SRC}/m{i:02d}.png", size)
 
 def ease(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
 def back(t, s=1.7): t = min(max(t, 0), 1) - 1; return t * t * ((s + 1) * t + s) + 1

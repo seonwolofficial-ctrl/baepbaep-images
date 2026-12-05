@@ -23,19 +23,10 @@ AWARDS = [
     ("대상: 오늘도 버팀상", "위 새는 특별한 일은 없었지만|오늘 하루를 무사히 버텼으므로|이 상장을 수여함"),
 ]
 
-def load(i, size):
-    im = Image.open(f"{SRC}/a{i:02d}.png").convert("RGBA")
-    bg = Image.new("RGBA", im.size, (255, 255, 255, 255)); bg.alpha_composite(im); rgb = bg.convert("RGB")
-    key = rgb.copy()
-    for pt in [(0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1)]:
-        ImageDraw.floodfill(key, pt, (255, 0, 255), thresh=28)
-    a = Image.new("L", im.size, 255); ap, kp = a.load(), key.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            if kp[x, y] == (255, 0, 255): ap[x, y] = 0
-    out = rgb.convert("RGBA"); out.putalpha(a); out = out.crop(out.getbbox())
-    s = size / max(out.width, out.height)
-    return out.resize((round(out.width * s), round(out.height * s)), Image.LANCZOS)
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from cutout import cutout
+def load(i, size): return cutout(f"{SRC}/a{i:02d}.png", size)
 
 def ease(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
 def back(t, s=1.7): t = min(max(t, 0), 1) - 1; return t * t * ((s + 1) * t + s) + 1
@@ -137,7 +128,8 @@ for k, (name, body) in enumerate(AWARDS):
         b = back((t - 0.5) / 0.35)
         if t > 0.5:
             by = 1010 + round(500 * (1 - min(1, b))) + round(5 * math.sin(t * 6))
-            fr.alpha_composite(bird, ((W - bird.width) // 2, by))
+            jx = round(5 * math.sin(t * 46)) if k == 3 and t > 0.9 else 0   # "참을 인": the trembling is done here, not drawn as lines
+            fr.alpha_composite(bird, ((W - bird.width) // 2 + jx, by))
         emit(fr)
     prev = bg
 

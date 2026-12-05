@@ -13,19 +13,10 @@ FD = "/home/claude/fonts"
 JUA = lambda s: ImageFont.truetype(f"{FD}/Jua-Regular.ttf", max(8, s))
 GAEGU = lambda s: ImageFont.truetype(f"{FD}/Gaegu-Bold.ttf", max(8, s))
 
-def load(path, size):
-    im = Image.open(path).convert("RGBA")
-    bg = Image.new("RGBA", im.size, (255, 255, 255, 255)); bg.alpha_composite(im); rgb = bg.convert("RGB")
-    key = rgb.copy()
-    for pt in [(0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1)]:
-        ImageDraw.floodfill(key, pt, (255, 0, 255), thresh=28)
-    a = Image.new("L", im.size, 255); ap, kp = a.load(), key.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            if kp[x, y] == (255, 0, 255): ap[x, y] = 0
-    out = rgb.convert("RGBA"); out.putalpha(a); out = out.crop(out.getbbox())
-    s = size / max(out.width, out.height)
-    return out.resize((round(out.width * s), round(out.height * s)), Image.LANCZOS)
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from cutout import cutout
+def load(path, size): return cutout(path, size)
 
 def ease(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
 def back(t, s=1.7): t = min(max(t, 0), 1) - 1; return t * t * ((s + 1) * t + s) + 1
