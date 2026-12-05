@@ -48,13 +48,25 @@ def certificate(name, body, grand=False, extra=None):
         d.text((CW // 2, 400 + i * 62), line, font=SERIF_M(42), fill=(50, 40, 30), anchor="mm")
     y_extra = 400 + len(body.split("|")) * 62
     if extra: d.text((CW // 2, y_extra + 10), extra, font=SERIF_B(46), fill=(170, 40, 40), anchor="mm")
-    d.text((CW // 2 - 60, CH - 95), "뱁뱁이 시상위원회", font=SERIF_M(36), fill=(60, 45, 35), anchor="mm")
+    d.text((CW // 2 - 60, CH - 95), "하루 버티기 시상위원회", font=SERIF_M(36), fill=(60, 45, 35), anchor="mm")
     return c
 
-STAMP = Image.new("RGBA", (170, 170), (0, 0, 0, 0)); sd = ImageDraw.Draw(STAMP)
-sd.ellipse([8, 8, 162, 162], outline=(210, 40, 40, 230), width=10); sd.ellipse([24, 24, 146, 146], outline=(210, 40, 40, 200), width=4)
-sd.text((85, 86), "뱁", font=SERIF_B(78), fill=(210, 40, 40, 230), anchor="mm")
-STAMP = STAMP.rotate(-12, resample=Image.BICUBIC)
+def make_stamp(D=230, ink=(214, 38, 38)):
+    """'참 잘했어요' teacher stamp with a red-ink 뱁뱁이 line drawing (from base_v1, never redrawn)."""
+    import numpy as np
+    st = Image.new("RGBA", (D, D), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+    sd.ellipse([6, 6, D - 7, D - 7], outline=ink + (235,), width=9)
+    sd.ellipse([20, 20, D - 21, D - 21], outline=ink + (200,), width=3)
+    b = Image.open("assets/base_v1.png").convert("L")
+    from PIL import ImageFilter
+    b = b.crop(Image.eval(b, lambda v: 255 - v).getbbox()); b.thumbnail((round(D * 0.62), round(D * 0.62)), Image.LANCZOS)
+    b = b.filter(ImageFilter.MinFilter(3))   # thicker lines so it reads as a stamp
+    a = np.clip((150 - np.asarray(b).astype(int)) * 3, 0, 235).astype("uint8")   # only the black line work becomes ink
+    face = Image.new("RGBA", b.size, ink + (0,)); face.putalpha(Image.fromarray(a))
+    st.alpha_composite(face, ((D - face.width) // 2, round(D * 0.10)))
+    sd.text((D // 2, round(D * 0.75)), "참 잘했어요", font=SERIF_B(round(D * 0.115)), fill=ink + (235,), anchor="mm")
+    return st.rotate(-12, resample=Image.BICUBIC, expand=True)
+STAMP = make_stamp()
 
 def bubble(fr, text, cy, alpha=1.0):
     f = GAEGU(58); tmp = ImageDraw.Draw(Image.new("L", (1, 1)))
@@ -123,7 +135,7 @@ for k, (name, body) in enumerate(AWARDS):
             s = max(1.0, 2.2 - 1.2 * ease((t - 1.6) / 0.15))
             st = STAMP.resize((round(STAMP.width * s), round(STAMP.height * s)))
             if t < 1.9: sx, sy = round(random.uniform(-8, 8)), round(random.uniform(-6, 6))
-            fr.alpha_composite(st, ((W + CW) // 2 - 120 - st.width // 2 + sx, 230 + CH - 110 - st.height // 2 + sy))
+            fr.alpha_composite(st, ((W + CW) // 2 - 150 - st.width // 2 + sx, 230 + CH - 150 - st.height // 2 + sy))
         # bird pops up from below after the certificate opens
         b = back((t - 0.5) / 0.35)
         if t > 0.5:
