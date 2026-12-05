@@ -172,7 +172,7 @@ lines = [("해바라기씨가 없었다면,", (255, 255, 255)), ("오늘날의 �
 for i, (t, col) in enumerate(lines):
     d.text((540, SY0 + 205 + i * 92), t, font=font(JUA, 66), fill=col, anchor="mm")
 d.text((540, SY1 - 50), "발표: 뱁뱁이", font=font(JUA, 30), fill=(150, 150, 150), anchor="mm")
-place(c, passion, 735, 1250, 520)
+place(c, cutout("w0bow2.png"), 760, 1250, 470)  # bowing to the reader, matchstick held in both wings
 caption(d, ["안녕하십니까!", "뱁뱁이입니다"], 40, 840, 470)
 save(c, 1)
 
@@ -233,10 +233,10 @@ caption(d, ["여러분 저 진심이에요", "결국 인류는...!!"], 40, 860, 
 save(c, 5)
 
 # 6. survival shopping list (plague-doctor beak mask)
-shop = cutout("w7v.png")  # no beak mask, iced americano added
+shop = cutout("w7x.png")  # tiny "무한 동력★" under the power banks  # no beak mask, iced americano added
 c, d = base(); screen(c, d, "생존 장보기 목록", bar=((200, 20, 20), (255, 110, 60)), deco=False)
 emoji(c, "🛒", SX1 - 50, SY0 + 48, 60)
-items = [("라면", "(최소 한 박스)"), ("보조배터리", "(AI한테 안 뺏기게)"),
+items = [("라면", "(종류별로 맛있게)"), ("보조배터리", "(AI한테 안 뺏기게)"),
          ("허니벌레칩", "(혹시 모르니까)"), ("아아", "(... 소듕해 ♥)")]
 for i, (t, note) in enumerate(items):
     y = SY0 + 170 + i * 108
@@ -252,7 +252,7 @@ save(c, 6)
 
 # 7. angry owl executive calls the team lead out
 c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
-room = Image.open(os.path.join(SRC, "g6_angry.png")).convert("RGB")
+room = Image.open(os.path.join(SRC, "g6_elder.png")).convert("RGB")
 rh = round(room.height * W / room.width); room = room.resize((W, rh), Image.LANCZOS)
 RY = 290; c.paste(room, (0, RY))
 # owl: two joined bubbles stacked at the top, tail down to the head seat
