@@ -28,6 +28,21 @@ DISC = "본 콘텐츠는 투자 권유가 아니며, 투자 판단의 책임은 
 
 def font(p, s): return ImageFont.truetype(p, s)
 
+AMP_FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+def amp_text(d, xy, text, size, fill, stroke_width=0, stroke_fill=None, base=None):
+    base = base or JUA
+    parts = text.split("&")
+    fb, fa = font(base, size), font(AMP_FONT, round(size * 0.92))
+    segs = []
+    for k, p_ in enumerate(parts):
+        if p_: segs.append((p_, fb))
+        if k < len(parts) - 1: segs.append(("&", fa))
+    total = sum(d.textlength(t, font=f) for t, f in segs)
+    x = xy[0] - total / 2
+    for t, f in segs:
+        d.text((x, xy[1]), t, font=f, fill=fill, anchor="lm", stroke_width=stroke_width, stroke_fill=stroke_fill)
+        x += d.textlength(t, font=f)
+
 def cutout(name):
     im = Image.open(os.path.join(SRC, name))
     if im.mode == "RGBA":  # some edits come back with a transparent background
@@ -150,8 +165,8 @@ c.paste(bld_r, (0, OY)); d = ImageDraw.Draw(c)
 sx0, sy0, sx1, sy1 = [round(v * sc) for v in (366, 1077, 658, 1120)]
 fs = round((sy1 - sy0) * 0.75)
 while d.textlength(NAME, font=font(JUA, fs)) > (sx1 - sx0) - 20: fs -= 1
-d.text((ox + (sx0 + sx1) / 2, OY + (sy0 + sy1) / 2), NAME, font=font(JUA, fs), fill=(70, 60, 40), anchor="mm")
-d.text((540, 95), NAME, font=font(JUA, 78), fill="white", anchor="mm", stroke_width=6, stroke_fill=(60, 90, 160))
+amp_text(d, (ox + (sx0 + sx1) / 2, OY + (sy0 + sy1) / 2), NAME, fs, (70, 60, 40))
+amp_text(d, (540, 95), NAME, 78, "white", stroke_width=6, stroke_fill=(60, 90, 160))
 d.rectangle((0, H - 62, W, H), fill=(226, 222, 214))  # plain sidewalk strip so stamp/disclaimer stay readable
 # company identity tag under the name
 tag = "해바라기씨 전문 투자사"
@@ -176,7 +191,7 @@ d.line((SX0 + 40, SY0 + 76, SX0 + 120, SY0 + 76), fill=(255, 200, 40), width=5)
 lines = [("해바라기씨가 없었다면,", (255, 255, 255)), ("오늘날의 뱁크셔 & 해서웨이는", (255, 255, 255)),
          ("존재하지 않았을 것입니다.", (255, 205, 50))]
 for i, (t, col) in enumerate(lines):
-    d.text((540, SY0 + 205 + i * 92), t, font=font(JUA, 66), fill=col, anchor="mm")
+    amp_text(d, (540, SY0 + 205 + i * 92), t, 66, col)
 d.text((540, SY1 - 50), "발표: 뱁뱁이", font=font(JUA, 30), fill=(150, 150, 150), anchor="mm")
 place(c, cutout("w0bow2.png"), 760, 1250, 470)  # bowing to the reader, matchstick held in both wings
 caption(d, ["안녕하십니까!", "뱁뱁이입니다"], 40, 840, 470)
