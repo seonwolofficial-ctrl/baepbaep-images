@@ -256,7 +256,7 @@ save(c, 6)
 
 # 7. angry owl executive calls the team lead out
 c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
-room = Image.open(os.path.join(SRC, "g6_fun.png"))  # eagle, turkey, pelican, peacock + owl chair.convert("RGB")
+room = Image.open(os.path.join(SRC, "g6_plain2.png"))  # eagle, turkey, magpie, penguin + owl chair.convert("RGB")
 rh = round(room.height * W / room.width); room = room.resize((W, rh), Image.LANCZOS)
 RY = 290; c.paste(room, (0, RY))
 sc6 = W / 1536
