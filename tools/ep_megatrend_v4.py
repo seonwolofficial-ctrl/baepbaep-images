@@ -261,15 +261,15 @@ save(c, 6)
 c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
 room = Image.open(os.path.join(SRC, "g6_stunned.png"))  # dumbfounded, not angry  # eagle glares/points at the team lead; others glare at the viewer
 rh = round(room.height * W / room.width); room = room.resize((W, rh), Image.LANCZOS)
-RY = 290; c.paste(room, (0, RY))
+RY = 230; c.paste(room, (0, RY))
 sc6 = W / 1536
-# owl: two joined bubbles stacked at the top, tail down to the head seat
-d.rounded_rectangle((40, 20, 1040, 122), radius=34, fill="white", outline=INK, width=4)
-d.rounded_rectangle((170, 150, 910, 252), radius=34, fill="white", outline=INK, width=4)
-d.rectangle((520, 118, 560, 154), fill="white"); d.line((520, 120, 520, 152), fill=INK, width=4); d.line((560, 120, 560, 152), fill=INK, width=4)
-d.polygon([(520, 250), (575, 250), (548, RY + 45)], fill="white", outline=INK); d.line((522, 250, 573, 250), fill="white", width=6)
-d.text((540, 71), "...생존 용품에 아아라니...", font=font(JUA, 54), fill=(60, 60, 60), anchor="mm")
-d.text((540, 201), "황팀장, 이거 검토한 거 맞죠?", font=font(JUA, 50), fill=INK, anchor="mm")
+# eagle: one bubble, tail down to the head seat
+d.rounded_rectangle((110, 40, 970, 150), radius=36, fill="white", outline=INK, width=4)
+d.polygon([(520, 148), (575, 148), (548, RY + 45)], fill="white", outline=INK); d.line((522, 148, 573, 148), fill="white", width=6)
+d.text((540, 95), "황팀장, 이거 검토한 거 맞죠?", font=font(JUA, 54), fill=INK, anchor="mm")
+# another executive mutters (no bubble), small, by the pigeon on the left
+d.text((40, RY + 70), "(소곤) ...생존 용품에", font=font(GOWUN, 30), fill=(90, 90, 90), anchor="lm")
+d.text((40, RY + 110), "아아라니...", font=font(GOWUN, 30), fill=(90, 90, 90), anchor="lm")
 # team lead: tiny reply from the corner seat
 rx0, ry0, rx1, ry1 = 700, RY + rh + 40, 1030, RY + rh + 140
 d.rounded_rectangle((rx0, ry0, rx1, ry1), radius=30, fill="white", outline=INK, width=4)
