@@ -141,23 +141,37 @@ c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
 bld = Image.open(os.path.join(SRC, "g0_building.png")).convert("RGB")  # 1024x1536, blank sign at (366,1077)-(658,1120)
 sc = W / bld.width; bh = round(bld.height * sc)  # fill width, trim the street at the bottom
 bld_r = bld.resize((W, bh), Image.LANCZOS); ox = 0
-OY = H - bh + 140  # keep the entrance and street; sky gets trimmed
+OY = H - bh + 200  # keep the entrance and street; sky gets trimmed
 c.paste(bld_r, (0, OY)); d = ImageDraw.Draw(c)
 sx0, sy0, sx1, sy1 = [round(v * sc) for v in (366, 1077, 658, 1120)]
 d.text((ox + (sx0 + sx1) / 2, OY + (sy0 + sy1) / 2), "해바라기 홀딩스", font=font(JUA, round((sy1 - sy0) * 0.8)), fill=(70, 60, 40), anchor="mm")
 d.text((540, 95), "해바라기 홀딩스", font=font(JUA, 80), fill="white", anchor="mm", stroke_width=6, stroke_fill=(60, 90, 160))
-d.text((540, 185), "중장기 전략 보고 날", font=font(JUA, 52), fill=(60, 90, 160), anchor="mm", stroke_width=4, stroke_fill="white")
+d.rectangle((0, H - 62, W, H), fill=(226, 222, 214))  # plain sidewalk strip so stamp/disclaimer stay readable
+# company identity tag under the name
+tag = "해바라기씨 전문 투자사"
+tf = font(JUA, 36); tw = d.textlength(tag, font=tf)
+d.rounded_rectangle((540 - tw / 2 - 26, 158, 540 + tw / 2 + 26, 214), radius=28, fill=(255, 214, 60), outline=(120, 80, 20), width=3)
+d.text((540, 187), tag, font=tf, fill=(90, 55, 10), anchor="mm")
+d.text((540, 262), "중장기 전략 보고 날", font=font(JUA, 50), fill=(60, 90, 160), anchor="mm", stroke_width=4, stroke_fill="white")
 SHIFT = 1
 _save = save
 def save(c, n): _save(c, n + SHIFT)
 _save(c, 1)
 
-# 1. title
-c, d = base(); screen(c, d, "중장기 전략 보고")
-wordart(c, "글로벌 메가트렌드", 540, 300, 96)
-d.text((540, 420), "단기 ★ 중기 ★ 장기", font=font(JUA, 52), fill=(230, 60, 150), anchor="mm")
-d.text((540, 540), "발표: 뱁뱁이 ♡", font=font(JUA, 38), fill=(90, 90, 160), anchor="mm")
-emoji(c, "🌏", 160, 300, 90)
+# 1. title: keynote-stage parody (dark screen, one big line)
+c, d = base()
+d.rectangle((SX0 - 8, SY0 - 8, SX1 + 8, SY1 + 8), fill=(90, 90, 95))
+for y in range(SY0, SY1 + 1):  # near-black with a soft spotlight toward the centre
+    k = abs((y - SY0) / (SY1 - SY0) - 0.45)
+    v = round(28 - 18 * k)
+    d.line((SX0, y, SX1, y), fill=(v, v, v + 2))
+d.text((SX0 + 40, SY0 + 46), "중장기 전략 보고", font=font(JUA, 30), fill=(150, 150, 150), anchor="lm")
+d.line((SX0 + 40, SY0 + 76, SX0 + 120, SY0 + 76), fill=(255, 200, 40), width=5)
+lines = [("해바라기씨가 없었다면,", (255, 255, 255)), ("오늘날의 해바라기 홀딩스는", (255, 255, 255)),
+         ("존재하지 않았을 것입니다.", (255, 205, 50))]
+for i, (t, col) in enumerate(lines):
+    d.text((540, SY0 + 205 + i * 92), t, font=font(JUA, 66), fill=col, anchor="mm")
+d.text((540, SY1 - 50), "발표: 뱁뱁이", font=font(JUA, 30), fill=(150, 150, 150), anchor="mm")
 place(c, passion, 735, 1250, 520)
 caption(d, ["글로벌 메가트렌드", "보고 드리겠습니다!"], 40, 840, 470)
 save(c, 1)
