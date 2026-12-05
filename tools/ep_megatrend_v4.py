@@ -140,16 +140,16 @@ a[(a[..., 2] > 150) & (a[..., 0] < 170) & (a[..., 3] > 0)] = [225, 50, 50, 255]
 evil = Image.fromarray(a)
 
 # 0. cover: company building
-c = Image.new("RGB", (W, H), (102, 186, 253)); d = ImageDraw.Draw(c)  # sky band for the titles
-bld = Image.open(os.path.join(SRC, "g0_castle.png")).convert("RGB")  # low castle HQ (citadel parody), sunflower logo on the right tower; blank sign at (399,523)-(628,578)
-sc = W / bld.width; bh = round(bld.height * sc)
-bld_r = bld.resize((W, bh), Image.LANCZOS); ox = 0
-OY = H - bh  # whole castle and sidewalk visible, nothing cut at the bottom
-for y in range(OY):  # soft sky gradient matching the picture's top edge
-    k = y / max(1, OY); d.line((0, y, W, y), fill=(round(88 + 14 * k), round(170 + 16 * k), round(248 + 5 * k)))
-c.paste(bld_r, (0, OY)); d = ImageDraw.Draw(c)
-sx0, sy0, sx1, sy1 = [round(v * sc) for v in (399, 523, 628, 578)]
+c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
+bld = Image.open(os.path.join(SRC, "g0_city.png")).convert("RGB")  # small castle squeezed between skyscrapers; blank sign at (439,638)-(584,675)
+sc = H / bld.height; bw = round(bld.width * sc)  # fill the full height, trim the outer skyscrapers left/right
+bld_r = bld.resize((bw, H), Image.LANCZOS); ox = (W - bw) // 2; OY = 0
+c.paste(bld_r, (ox, 0)); d = ImageDraw.Draw(c)
+sx0, sy0, sx1, sy1 = [round(v * sc) for v in (439, 638, 584, 675)]
 d.text((ox + (sx0 + sx1) / 2, OY + (sy0 + sy1) / 2), "새타델 홀딩스", font=font(JUA, round((sy1 - sy0) * 0.62)), fill=(70, 60, 40), anchor="mm")
+panel = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pd = ImageDraw.Draw(panel)
+pd.rounded_rectangle((150, 30, 930, 300), radius=40, fill=(255, 255, 255, 215))  # soft panel so titles read over the towers
+c.paste(panel, (0, 0), panel); d = ImageDraw.Draw(c)
 d.text((540, 95), "새타델 홀딩스", font=font(JUA, 80), fill="white", anchor="mm", stroke_width=6, stroke_fill=(60, 90, 160))
 # company identity tag under the name
 tag = "해바라기씨 전문 투자사"
