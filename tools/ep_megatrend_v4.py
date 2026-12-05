@@ -267,9 +267,11 @@ sc6 = W / 1536
 d.rounded_rectangle((110, 40, 970, 150), radius=36, fill="white", outline=INK, width=4)
 d.polygon([(520, 148), (575, 148), (548, RY + 45)], fill="white", outline=INK); d.line((522, 148, 573, 148), fill="white", width=6)
 d.text((540, 95), "황팀장, 이거 검토한 거 맞죠?", font=font(JUA, 54), fill=INK, anchor="mm")
-# another executive mutters (no bubble), small, by the pigeon on the left
-d.text((40, RY + 70), "(소곤) ...생존 용품에", font=font(GOWUN, 30), fill=(90, 90, 90), anchor="lm")
-d.text((40, RY + 110), "아아라니...", font=font(GOWUN, 30), fill=(90, 90, 90), anchor="lm")
+# executives mutter to each other (no bubbles, tiny)
+wf = font(GOWUN, 24); wc = (95, 95, 95)
+d.text((40, RY + 70), "(소곤) ...아아가 좋긴 하지...", font=wf, fill=wc, anchor="lm")
+d.text((660, RY + 58), "(소곤) 허니벌레칩은", font=wf, fill=wc, anchor="lm")
+d.text((660, RY + 90), "어디서 사요?", font=wf, fill=wc, anchor="lm")
 # team lead: tiny reply from the corner seat
 rx0, ry0, rx1, ry1 = 700, RY + rh + 40, 1030, RY + rh + 140
 d.rounded_rectangle((rx0, ry0, rx1, ry1), radius=30, fill="white", outline=INK, width=4)
