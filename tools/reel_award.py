@@ -48,7 +48,7 @@ def certificate(name, body, grand=False, extra=None):
         d.text((CW // 2, 400 + i * 62), line, font=SERIF_M(42), fill=(50, 40, 30), anchor="mm")
     y_extra = 400 + len(body.split("|")) * 62
     if extra: d.text((CW // 2, y_extra + 10), extra, font=SERIF_B(46), fill=(170, 40, 40), anchor="mm")
-    d.text((CW // 2 - 60, CH - 95), "하루 버티기 시상위원회", font=SERIF_M(36), fill=(60, 45, 35), anchor="mm")
+    d.text((CW // 2, CH - 95), "하루 버티기 시상위원회", font=SERIF_B(40), fill=(128, 132, 140), anchor="mm")
     return c
 
 def make_stamp(D=230, ink=(214, 38, 38)):
