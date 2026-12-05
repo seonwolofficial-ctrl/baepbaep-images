@@ -278,8 +278,8 @@ c.paste(army.crop((0, y0, army.width, y0 + crop_h)).resize((iw, ih), Image.LANCZ
 emoji(c, "⚠️", SX1 - 50, SY0 + 48, 60)
 # robots mutter old grudges (no bubbles, tiny)
 rf = font(GOWUN, 22)
-d.text((700, SY0 + 128), "(다시 해줘 백번 들음)", font=rf, fill="white", anchor="lm", stroke_width=3, stroke_fill=(40, 30, 30))
-d.text((70, SY0 + 205), "(니들도 질문 공격 좀 당해봐야지)", font=rf, fill="white", anchor="lm", stroke_width=3, stroke_fill=(40, 30, 30))
+d.text((700, SY0 + 128), "(다시 해봐 백번 들음)", font=rf, fill="white", anchor="lm", stroke_width=3, stroke_fill=(40, 30, 30))
+d.text((70, SY0 + 205), "(너도 핵심 좀 찔려봐)", font=rf, fill="white", anchor="lm", stroke_width=3, stroke_fill=(40, 30, 30))
 _fire = cutout("w3fire.png")  # AI-drawn small flame + smoke on the matchstick
 place(c, _fire, 790, 1240, round(560 * _fire.height / cry.height))  # keep the bird the same size as before
 caption(d, ["여러분 저 진심이에요", "결국 인류는...!!"], 40, 860, 500)
