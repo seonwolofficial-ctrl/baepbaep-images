@@ -141,16 +141,18 @@ evil = Image.fromarray(a)
 
 # 0. cover: company building
 c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
-bld = Image.open(os.path.join(SRC, "g0_city.png")).convert("RGB")  # small castle squeezed between skyscrapers; blank sign at (439,638)-(584,675)
-sc = H / bld.height; bw = round(bld.width * sc)  # fill the full height, trim the outer skyscrapers left/right
-bld_r = bld.resize((bw, H), Image.LANCZOS); ox = (W - bw) // 2; OY = 0
-c.paste(bld_r, (ox, 0)); d = ImageDraw.Draw(c)
-sx0, sy0, sx1, sy1 = [round(v * sc) for v in (439, 638, 584, 675)]
-d.text((ox + (sx0 + sx1) / 2, OY + (sy0 + sy1) / 2), "새타델 홀딩스", font=font(JUA, round((sy1 - sy0) * 0.62)), fill=(70, 60, 40), anchor="mm")
-panel = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pd = ImageDraw.Draw(panel)
-pd.rounded_rectangle((150, 30, 930, 300), radius=40, fill=(255, 255, 255, 215))  # soft panel so titles read over the towers
-c.paste(panel, (0, 0), panel); d = ImageDraw.Draw(c)
-d.text((540, 95), "새타델 홀딩스", font=font(JUA, 80), fill="white", anchor="mm", stroke_width=6, stroke_fill=(60, 90, 160))
+NAME = "뱁크셔 & 해서웨이"  # Berkshire Hathaway parody (reads "...앤 해서웨이")
+bld = Image.open(os.path.join(SRC, "g0_building.png")).convert("RGB")  # original office building, sunflower logo on one side of the roof; blank sign at (366,1077)-(658,1120)
+sc = W / bld.width; bh = round(bld.height * sc)
+bld_r = bld.resize((W, bh), Image.LANCZOS); ox = 0
+OY = H - bh + 200
+c.paste(bld_r, (0, OY)); d = ImageDraw.Draw(c)
+sx0, sy0, sx1, sy1 = [round(v * sc) for v in (366, 1077, 658, 1120)]
+fs = round((sy1 - sy0) * 0.75)
+while d.textlength(NAME, font=font(JUA, fs)) > (sx1 - sx0) - 20: fs -= 1
+d.text((ox + (sx0 + sx1) / 2, OY + (sy0 + sy1) / 2), NAME, font=font(JUA, fs), fill=(70, 60, 40), anchor="mm")
+d.text((540, 95), NAME, font=font(JUA, 78), fill="white", anchor="mm", stroke_width=6, stroke_fill=(60, 90, 160))
+d.rectangle((0, H - 62, W, H), fill=(226, 222, 214))  # plain sidewalk strip so stamp/disclaimer stay readable
 # company identity tag under the name
 tag = "해바라기씨 전문 투자사"
 tf = font(JUA, 36); tw = d.textlength(tag, font=tf)
@@ -171,7 +173,7 @@ for y in range(SY0, SY1 + 1):  # near-black with a soft spotlight toward the cen
     d.line((SX0, y, SX1, y), fill=(v, v, v + 2))
 d.text((SX0 + 40, SY0 + 46), "중장기 전략 보고", font=font(JUA, 30), fill=(150, 150, 150), anchor="lm")
 d.line((SX0 + 40, SY0 + 76, SX0 + 120, SY0 + 76), fill=(255, 200, 40), width=5)
-lines = [("해바라기씨가 없었다면,", (255, 255, 255)), ("오늘날의 새타델 홀딩스는", (255, 255, 255)),
+lines = [("해바라기씨가 없었다면,", (255, 255, 255)), ("오늘날의 뱁크셔 & 해서웨이는", (255, 255, 255)),
          ("존재하지 않았을 것입니다.", (255, 205, 50))]
 for i, (t, col) in enumerate(lines):
     d.text((540, SY0 + 205 + i * 92), t, font=font(JUA, 66), fill=col, anchor="mm")
