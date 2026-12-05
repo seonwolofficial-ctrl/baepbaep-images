@@ -1,4 +1,4 @@
-"""Reel 2: Monday 8:59 AM vs Friday 5:59 PM — 2D motion from the base character only (shape never redrawn)."""
+"""Reel 2: Sunday 11:59 PM vs Friday 5:59 PM — 2D motion from the base character only (shape never redrawn)."""
 import subprocess, math, sys
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 
@@ -33,18 +33,18 @@ def emoji_img(ch, size):
     ImageDraw.Draw(im).text((10, 10), ch, font=f, embedded_color=True)
     return im.crop(im.getbbox()).resize((size, size), Image.LANCZOS)
 
-def scene_bg(top, bottom, title, sub):
+def scene_bg(top, bottom, title, sub, ink=(40, 30, 30), ink2=(70, 60, 60)):
     bg = Image.new("RGB", (W, H), top)
     d = ImageDraw.Draw(bg)
     for y in range(H):
         k = y / H
         d.line([(0, y), (W, y)], fill=tuple(round(top[i] * (1 - k) + bottom[i] * k) for i in range(3)))
     d.rectangle([0, 1380, W, H], fill=tuple(max(0, c - 25) for c in bottom))  # floor
-    d.text((W // 2, 300), title, font=jua(96), fill=(40, 30, 30), anchor="mm")
-    d.text((W // 2, 410), sub, font=gaegu(60), fill=(70, 60, 60), anchor="mm")
+    d.text((W // 2, 300), title, font=jua(96), fill=ink, anchor="mm")
+    d.text((W // 2, 410), sub, font=gaegu(60), fill=ink2, anchor="mm")
     return bg
 
-MON = scene_bg((196, 205, 214), (160, 170, 182), "월요일 8:59 AM", "출근 1분 전의 나")
+MON = scene_bg((28, 34, 64), (60, 66, 104), "일요일 11:59 PM", "내일 출근인 나", ink=(245, 240, 230), ink2=(200, 200, 215))
 FRI = scene_bg((255, 236, 170), (255, 196, 120), "금요일 5:59 PM", "퇴근 1분 전의 나")
 STAMP = ImageFont.truetype(f"{FD}/Gaegu-Bold.ttf", 40)
 
@@ -68,7 +68,7 @@ def emit(fr, i):
 
 i = 0
 cloud = emoji_img("🌧️", 150)
-# Part A — Monday: flattened, slow sway, rain cloud drifting, "..." blinking (5 s)
+# Part A — Sunday night: flattened, slow sway, rain cloud drifting, "..." blinking (5 s)
 for f in range(5 * FPS):
     t = f / FPS
     fr = MON.copy()
@@ -77,7 +77,7 @@ for f in range(5 * FPS):
     put(fr, gray, 540, 1400, 1.08 + sink * 0.6, 0.86 - sink, sway)
     fr.paste(cloud, (round(470 + 25 * math.sin(t * 0.9)), 640), cloud)
     if int(t * 2) % 2 == 0:
-        ImageDraw.Draw(fr).text((800, 900), "...", font=jua(90), fill=(80, 80, 90), anchor="mm")
+        ImageDraw.Draw(fr).text((800, 900), "...", font=jua(90), fill=(220, 220, 235), anchor="mm")
     emit(fr, i); i += 1
 
 # quick white flash between scenes
