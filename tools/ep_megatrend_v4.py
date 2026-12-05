@@ -256,11 +256,10 @@ save(c, 6)
 
 # 7. angry owl executive calls the team lead out
 c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
-room = Image.open(os.path.join(SRC, "g6_plain2.png"))  # eagle, turkey, magpie, penguin + owl chair.convert("RGB")
+room = Image.open(os.path.join(SRC, "g6_six.png"))  # eagle chair; crow, sparrow, ostrich / magpie, hawk; team lead
 rh = round(room.height * W / room.width); room = room.resize((W, rh), Image.LANCZOS)
 RY = 290; c.paste(room, (0, RY))
 sc6 = W / 1536
-emoji(c, "💢", round(830 * sc6), round(RY + 60 * sc6), 56)   # owl: anger mark
 # owl: two joined bubbles stacked at the top, tail down to the head seat
 d.rounded_rectangle((40, 20, 1040, 122), radius=34, fill="white", outline=INK, width=4)
 d.rounded_rectangle((170, 150, 910, 252), radius=34, fill="white", outline=INK, width=4)
