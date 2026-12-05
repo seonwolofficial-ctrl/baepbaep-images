@@ -128,8 +128,7 @@ for k, (name, body) in enumerate(AWARDS):
         b = back((t - 0.5) / 0.35)
         if t > 0.5:
             by = 1010 + round(500 * (1 - min(1, b))) + round(5 * math.sin(t * 6))
-            jx = round(5 * math.sin(t * 46)) if k == 3 and t > 0.9 else 0   # "참을 인": the trembling is done here, not drawn as lines
-            fr.alpha_composite(bird, ((W - bird.width) // 2 + jx, by))
+            fr.alpha_composite(bird, ((W - bird.width) // 2, by))
         emit(fr)
     prev = bg
 
