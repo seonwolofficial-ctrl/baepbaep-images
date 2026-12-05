@@ -259,7 +259,7 @@ save(c, 6)
 
 # 7. angry owl executive calls the team lead out
 c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
-room = Image.open(os.path.join(SRC, "g6_final2.png"))  # eagle glares/points at the team lead; others glare at the viewer
+room = Image.open(os.path.join(SRC, "g6_stunned.png"))  # dumbfounded, not angry  # eagle glares/points at the team lead; others glare at the viewer
 rh = round(room.height * W / room.width); room = room.resize((W, rh), Image.LANCZOS)
 RY = 290; c.paste(room, (0, RY))
 sc6 = W / 1536
@@ -268,8 +268,8 @@ d.rounded_rectangle((40, 20, 1040, 122), radius=34, fill="white", outline=INK, w
 d.rounded_rectangle((170, 150, 910, 252), radius=34, fill="white", outline=INK, width=4)
 d.rectangle((520, 118, 560, 154), fill="white"); d.line((520, 120, 520, 152), fill=INK, width=4); d.line((560, 120, 560, 152), fill=INK, width=4)
 d.polygon([(520, 250), (575, 250), (548, RY + 45)], fill="white", outline=INK); d.line((522, 250, 573, 250), fill="white", width=6)
-d.text((540, 71), "해바라기씨를 그렇게 투자하자고요!?", font=font(JUA, 52), fill=(200, 30, 30), anchor="mm")
-d.text((540, 201), "황팀장, 잠깐 나 좀 봅시다.", font=font(JUA, 50), fill=INK, anchor="mm")
+d.text((540, 71), "...생존 용품에 아아라니...", font=font(JUA, 54), fill=(60, 60, 60), anchor="mm")
+d.text((540, 201), "황팀장, 이거 검토한 거 맞죠?", font=font(JUA, 50), fill=INK, anchor="mm")
 # team lead: tiny reply from the corner seat
 rx0, ry0, rx1, ry1 = 700, RY + rh + 40, 1030, RY + rh + 140
 d.rounded_rectangle((rx0, ry0, rx1, ry1), radius=30, fill="white", outline=INK, width=4)
