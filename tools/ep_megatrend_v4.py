@@ -87,7 +87,10 @@ def screen(c, d, title, bar=((60, 110, 230), (140, 200, 255)), deco=True):
     for x in range(SX0, SX1 + 1):  # gradient title bar
         k = (x - SX0) / (SX1 - SX0)
         d.line((x, SY0, x, SY0 + 96), fill=tuple(round(bar[0][j] * (1 - k) + bar[1][j] * k) for j in range(3)))
-    d.text((SX0 + 32, SY0 + 50), title, font=font(JUA, 52), fill="white", anchor="lm", stroke_width=4, stroke_fill=(30, 30, 60))
+    ts = 52
+    while ts > 30 and d.textlength(title, font=font(JUA, ts)) > (SX1 - SX0) - 100:  # shrink long titles to fit the bar
+        ts -= 2
+    d.text((SX0 + 32, SY0 + 50), title, font=font(JUA, ts), fill="white", anchor="lm", stroke_width=4, stroke_fill=(30, 30, 60))
     if deco:
         emoji(c, "⭐", SX1 - 45, SY1 - 45, 54)
         emoji(c, "✨", SX0 + 45, SY1 - 45, 50)
@@ -177,7 +180,7 @@ caption(d, ["안녕하십니까!", "뱁뱁이입니다"], 40, 840, 470)
 save(c, 1)
 
 # 1b. beginner-PPT title slide (title bar left blank)
-c, d = base(); screen(c, d, '"원칙 1. 절대 돈을 잃지 마라" - 워런 버핏')
+c, d = base(); screen(c, d, '"원칙 1. 절대 해바라기씨를 잃지 마라" - 워런 뱁핏')
 wordart(c, "글로벌 메가트렌드", 540, 300, 96)
 d.text((540, 420), "단기 ★ 중기 ★ 장기", font=font(JUA, 52), fill=(230, 60, 150), anchor="mm")
 d.text((540, 540), "발표: 뱁뱁이 ♡", font=font(JUA, 38), fill=(90, 90, 160), anchor="mm")
@@ -256,7 +259,7 @@ save(c, 6)
 
 # 7. angry owl executive calls the team lead out
 c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
-room = Image.open(os.path.join(SRC, "g6_final.png"))  # eagle glares/points at the team lead; others glare at the viewer
+room = Image.open(os.path.join(SRC, "g6_final2.png"))  # eagle glares/points at the team lead; others glare at the viewer
 rh = round(room.height * W / room.width); room = room.resize((W, rh), Image.LANCZOS)
 RY = 290; c.paste(room, (0, RY))
 sc6 = W / 1536
