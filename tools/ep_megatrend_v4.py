@@ -148,6 +148,29 @@ def matchstick(sp):
     d.ellipse((hx - rad, hy - rad * 1.25, hx + rad, hy + rad * 1.25), fill=(196, 52, 40, 255), outline=(0, 0, 0, 255), width=4)
     return out
 
+
+def lit_match(sp):
+    """Tiny flame + faint smoke on the matchstick head, drawn small so it reads as a quiet gag."""
+    a = np.asarray(sp).astype(int)
+    red = (a[..., 0] > 160) & (a[..., 1] < 90) & (a[..., 2] < 90) & (a[..., 3] > 0)
+    lab, n = ndimage.label(red)
+    if n == 0: return sp
+    k = np.argmax(ndimage.sum(red, lab, range(1, n + 1))) + 1
+    ys, xs = np.nonzero(lab == k)
+    hx, hy, hw = xs.mean(), ys.min(), xs.max() - xs.min()
+    pad = int(hw * 4)
+    out = Image.new("RGBA", (sp.width + 2 * pad, sp.height + 2 * pad), (0, 0, 0, 0)); out.paste(sp, (pad, pad), sp)
+    d = ImageDraw.Draw(out); cx, top = hx + pad, hy + pad
+    fw, fh = hw * 0.9, hw * 1.5
+    flame = [(cx, top - fh), (cx + fw * 0.55, top - fh * 0.35), (cx + fw * 0.35, top + 2), (cx - fw * 0.35, top + 2), (cx - fw * 0.55, top - fh * 0.35)]
+    d.polygon(flame, fill=(255, 150, 40, 255), outline=(0, 0, 0, 255), width=3)
+    inner = [(cx, top - fh * 0.6), (cx + fw * 0.25, top - fh * 0.2), (cx, top), (cx - fw * 0.25, top - fh * 0.2)]
+    d.polygon(inner, fill=(255, 230, 90, 255))
+    for j, (dx, w) in enumerate([(0, 5), (hw * 0.5, 4)]):  # two faint wavy smoke wisps
+        pts = [(cx + dx + (hw * 0.35 if t % 2 else -hw * 0.35), top - fh - 10 - t * hw * 0.55) for t in range(5)]
+        d.line(pts, fill=(150, 150, 150, 170), width=w, joint="curve")
+    return out
+
 passion, glint, cry = (cutout(f) for f in ("w1m.png", "w2m.png", "w3m.png"))  # matchstick pointers drawn in
 helper = cutout("w6.png")
 a = np.asarray(helper).copy()
@@ -253,7 +276,8 @@ iw, ih = SX1 - SX0, SY1 - SY0 - 96
 crop_h = round(army.width / (iw / ih)); y0 = max(0, (army.height - crop_h) // 2)
 c.paste(army.crop((0, y0, army.width, y0 + crop_h)).resize((iw, ih), Image.LANCZOS), (SX0, SY0 + 96))
 emoji(c, "⚠️", SX1 - 50, SY0 + 48, 60)
-place(c, cry, 790, 1235, 560)
+_lm = lit_match(cry); _k = 560 / cry.height; _pad = (_lm.height - cry.height) / 2
+place(c, _lm, 790, round(1235 + _pad * _k), round(_lm.height * _k))  # same character size as before
 caption(d, ["여러분 저 진심이에요", "결국 인류는...!!"], 40, 860, 500)
 save(c, 5)
 
