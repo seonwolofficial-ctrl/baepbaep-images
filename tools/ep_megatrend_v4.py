@@ -140,16 +140,17 @@ a[(a[..., 2] > 150) & (a[..., 0] < 170) & (a[..., 3] > 0)] = [225, 50, 50, 255]
 evil = Image.fromarray(a)
 
 # 0. cover: company building
-c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
-bld = Image.open(os.path.join(SRC, "g0_fort.png")).convert("RGB")  # fortress-style HQ (citadel parody), sunflower logo on the roof; blank sign at (365,1076)-(658,1115)
-sc = W / bld.width; bh = round(bld.height * sc)  # fill width, trim the street at the bottom
+c = Image.new("RGB", (W, H), (102, 186, 253)); d = ImageDraw.Draw(c)  # sky band for the titles
+bld = Image.open(os.path.join(SRC, "g0_castle.png")).convert("RGB")  # low castle HQ (citadel parody), sunflower logo on the right tower; blank sign at (399,523)-(628,578)
+sc = W / bld.width; bh = round(bld.height * sc)
 bld_r = bld.resize((W, bh), Image.LANCZOS); ox = 0
-OY = H - bh + 200  # keep the entrance and street; sky gets trimmed
+OY = H - bh  # whole castle and sidewalk visible, nothing cut at the bottom
+for y in range(OY):  # soft sky gradient matching the picture's top edge
+    k = y / max(1, OY); d.line((0, y, W, y), fill=(round(88 + 14 * k), round(170 + 16 * k), round(248 + 5 * k)))
 c.paste(bld_r, (0, OY)); d = ImageDraw.Draw(c)
-sx0, sy0, sx1, sy1 = [round(v * sc) for v in (365, 1076, 658, 1115)]
-d.text((ox + (sx0 + sx1) / 2, OY + (sy0 + sy1) / 2), "새타델 홀딩스", font=font(JUA, round((sy1 - sy0) * 0.75)), fill=(70, 60, 40), anchor="mm")
+sx0, sy0, sx1, sy1 = [round(v * sc) for v in (399, 523, 628, 578)]
+d.text((ox + (sx0 + sx1) / 2, OY + (sy0 + sy1) / 2), "새타델 홀딩스", font=font(JUA, round((sy1 - sy0) * 0.62)), fill=(70, 60, 40), anchor="mm")
 d.text((540, 95), "새타델 홀딩스", font=font(JUA, 80), fill="white", anchor="mm", stroke_width=6, stroke_fill=(60, 90, 160))
-d.rectangle((0, H - 62, W, H), fill=(226, 222, 214))  # plain sidewalk strip so stamp/disclaimer stay readable
 # company identity tag under the name
 tag = "해바라기씨 전문 투자사"
 tf = font(JUA, 36); tw = d.textlength(tag, font=tf)
