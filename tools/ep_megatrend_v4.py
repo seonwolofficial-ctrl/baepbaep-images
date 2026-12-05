@@ -177,7 +177,7 @@ caption(d, ["안녕하십니까!", "뱁뱁이입니다"], 40, 840, 470)
 save(c, 1)
 
 # 1b. beginner-PPT title slide (title bar left blank)
-c, d = base(); screen(c, d, "")
+c, d = base(); screen(c, d, '"원칙 1. 절대 돈을 잃지 마라" - 워런 버핏')
 wordart(c, "글로벌 메가트렌드", 540, 300, 96)
 d.text((540, 420), "단기 ★ 중기 ★ 장기", font=font(JUA, 52), fill=(230, 60, 150), anchor="mm")
 d.text((540, 540), "발표: 뱁뱁이 ♡", font=font(JUA, 38), fill=(90, 90, 160), anchor="mm")
@@ -188,8 +188,8 @@ _save(c, 3)
 SHIFT = 2
 
 # 2. short term: rate U-turn
-c, d = base(); screen(c, d, "1. 단기 : 금리")
-emoji(c, "📈", SX0 + 380, SY0 + 48, 56)
+c, d = base(); screen(c, d, "1. 단기 : 금리가 중요해!")
+emoji(c, "📈", SX0 + 32 + d.textlength("1. 단기 : 금리가 중요해!", font=font(JUA, 52)) + 44, SY0 + 48, 56)
 gx0, gy0, gx1, gy1 = SX0 + 70, SY0 + 150, SX1 - 70, SY1 - 70
 d.line((gx0, gy1, gx1, gy1), fill=INK, width=4); d.line((gx0, gy0, gx0, gy1), fill=INK, width=4)
 pts = [(gx0 + 20, gy0 + 60), (gx0 + 200, gy0 + 200), (gx0 + 330, gy1 - 50), (gx0 + 470, gy1 - 30),
@@ -207,7 +207,11 @@ c, d = base(); screen(c, d, "2. 중기")
 place(c, helper, 330, SY1 - 30, 440)
 wordart(c, "AI가 일을", 730, 290, 66, colors=((40, 120, 255), (60, 200, 200)))
 wordart(c, "도와줍니다 :)", 730, 390, 66, colors=((60, 200, 200), (40, 120, 255)))
-emoji(c, "💖", 900, 500, 60)
+for k, (nm, colr) in enumerate([("쨉피티", (40, 40, 40)), ("글로도", (214, 120, 70)), ("새미나이", (70, 120, 230))]):
+    cx = 590 + k * 150; cy = 520
+    d.rounded_rectangle((cx - 68, cy - 26, cx + 68, cy + 26), radius=26, fill="white", outline=(170, 170, 170), width=2)
+    d.ellipse((cx - 58, cy - 12, cx - 34, cy + 12), fill=colr)
+    d.text((cx - 26, cy), nm, font=font(JUA, 26), fill=(70, 70, 70), anchor="lm")
 place(c, passion, 735, 1250, 520)
 caption(d, ["AI가 우리 일을", "도와줄 거예요"], 40, 860, 470)
 save(c, 3)
@@ -252,9 +256,12 @@ save(c, 6)
 
 # 7. angry owl executive calls the team lead out
 c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
-room = Image.open(os.path.join(SRC, "g6_elder.png")).convert("RGB")
+room = Image.open(os.path.join(SRC, "g6_elder2.png")).convert("RGB")
 rh = round(room.height * W / room.width); room = room.resize((W, rh), Image.LANCZOS)
 RY = 290; c.paste(room, (0, RY))
+sc6 = W / 1536
+emoji(c, "💢", round(830 * sc6), round(RY + 60 * sc6), 56)   # owl: anger mark
+emoji(c, "💦", round(1370 * sc6), round(RY + 470 * sc6), 50)  # team lead: cold sweat
 # owl: two joined bubbles stacked at the top, tail down to the head seat
 d.rounded_rectangle((40, 20, 1040, 122), radius=34, fill="white", outline=INK, width=4)
 d.rounded_rectangle((170, 150, 910, 252), radius=34, fill="white", outline=INK, width=4)
