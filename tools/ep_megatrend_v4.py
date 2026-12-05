@@ -147,8 +147,8 @@ bld_r = bld.resize((W, bh), Image.LANCZOS); ox = 0
 OY = H - bh + 200  # keep the entrance and street; sky gets trimmed
 c.paste(bld_r, (0, OY)); d = ImageDraw.Draw(c)
 sx0, sy0, sx1, sy1 = [round(v * sc) for v in (366, 1077, 658, 1120)]
-d.text((ox + (sx0 + sx1) / 2, OY + (sy0 + sy1) / 2), "해바라기 홀딩스", font=font(JUA, round((sy1 - sy0) * 0.8)), fill=(70, 60, 40), anchor="mm")
-d.text((540, 95), "해바라기 홀딩스", font=font(JUA, 80), fill="white", anchor="mm", stroke_width=6, stroke_fill=(60, 90, 160))
+d.text((ox + (sx0 + sx1) / 2, OY + (sy0 + sy1) / 2), "새타델", font=font(JUA, round((sy1 - sy0) * 0.8)), fill=(70, 60, 40), anchor="mm")
+d.text((540, 95), "새타델", font=font(JUA, 80), fill="white", anchor="mm", stroke_width=6, stroke_fill=(60, 90, 160))
 d.rectangle((0, H - 62, W, H), fill=(226, 222, 214))  # plain sidewalk strip so stamp/disclaimer stay readable
 # company identity tag under the name
 tag = "해바라기씨 전문 투자사"
@@ -170,7 +170,7 @@ for y in range(SY0, SY1 + 1):  # near-black with a soft spotlight toward the cen
     d.line((SX0, y, SX1, y), fill=(v, v, v + 2))
 d.text((SX0 + 40, SY0 + 46), "중장기 전략 보고", font=font(JUA, 30), fill=(150, 150, 150), anchor="lm")
 d.line((SX0 + 40, SY0 + 76, SX0 + 120, SY0 + 76), fill=(255, 200, 40), width=5)
-lines = [("해바라기씨가 없었다면,", (255, 255, 255)), ("오늘날의 해바라기 홀딩스는", (255, 255, 255)),
+lines = [("해바라기씨가 없었다면,", (255, 255, 255)), ("오늘날의 새타델은", (255, 255, 255)),
          ("존재하지 않았을 것입니다.", (255, 205, 50))]
 for i, (t, col) in enumerate(lines):
     d.text((540, SY0 + 205 + i * 92), t, font=font(JUA, 66), fill=col, anchor="mm")
