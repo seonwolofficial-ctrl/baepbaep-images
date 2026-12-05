@@ -207,11 +207,11 @@ c, d = base(); screen(c, d, "2. 중기")
 place(c, helper, 330, SY1 - 30, 440)
 wordart(c, "AI가 일을", 730, 290, 66, colors=((40, 120, 255), (60, 200, 200)))
 wordart(c, "도와줍니다 :)", 730, 390, 66, colors=((60, 200, 200), (40, 120, 255)))
-for k, (nm, colr) in enumerate([("쨉피티", (40, 40, 40)), ("글로도", (214, 120, 70)), ("새미나이", (70, 120, 230))]):
-    cx = 590 + k * 150; cy = 520
-    d.rounded_rectangle((cx - 68, cy - 26, cx + 68, cy + 26), radius=26, fill="white", outline=(170, 170, 170), width=2)
-    d.ellipse((cx - 58, cy - 12, cx - 34, cy + 12), fill=colr)
-    d.text((cx - 26, cy), nm, font=font(JUA, 26), fill=(70, 70, 70), anchor="lm")
+for k, (nm, ic) in enumerate([("쨉피티", "🥊"), ("글로도", "💡"), ("새의나이", "🐣")]):  # parody names + own icons, no real logos
+    cx = 520 + k * 162; cy = 572
+    d.rounded_rectangle((cx - 76, cy - 30, cx + 76, cy + 30), radius=30, fill="white", outline=(170, 170, 170), width=2)
+    emoji(c, ic, cx - 48, cy, 38)
+    d.text((cx - 22, cy), nm, font=font(JUA, 28), fill=(70, 70, 70), anchor="lm")
 place(c, passion, 735, 1250, 520)
 caption(d, ["AI가 우리 일을", "도와줄 거예요"], 40, 860, 470)
 save(c, 3)
@@ -256,7 +256,7 @@ save(c, 6)
 
 # 7. angry owl executive calls the team lead out
 c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
-room = Image.open(os.path.join(SRC, "g6_six.png"))  # eagle chair; crow, sparrow, ostrich / magpie, hawk; team lead
+room = Image.open(os.path.join(SRC, "g6_front.png"))  # eagle chair; pigeon, sparrow, ostrich / magpie, hawk; all glaring at the viewer
 rh = round(room.height * W / room.width); room = room.resize((W, rh), Image.LANCZOS)
 RY = 290; c.paste(room, (0, RY))
 sc6 = W / 1536
