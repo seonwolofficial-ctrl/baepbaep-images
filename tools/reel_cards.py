@@ -79,10 +79,11 @@ for f in range(round(2.0 * FPS)):
 # cards
 styles = ["left", "pop", "drop", "right", "spin", "rise"]
 DUR = cfg.get("dur", 3.0); prev = OB
+TS = cfg.get("transition_scale", 1.0)  # >1 = slower entrances
 for k, c in enumerate(cfg["cards"]):
     bird = load(files[k + 1], 760); st = styles[(k * 5 + k // 3) % len(styles)]; bg = tuple(c["bg"])
     for f in range(round(DUR * FPS)):
-        t = f / FPS; wipe = ease(t / 0.18)
+        t = f / FPS; wipe = ease(t / (0.18 * TS))
         fr = Image.new("RGBA", (W, H), prev + (255,)); bgl = Image.new("RGBA", (W, H), bg + (255,))
         if st in ("left", "spin"): fr.paste(bgl.crop((0, 0, round(W * wipe), H)), (0, 0))
         elif st == "right": fr.paste(bgl.crop((W - round(W * wipe), 0, W, H)), (W - round(W * wipe), 0))
@@ -90,25 +91,25 @@ for k, c in enumerate(cfg["cards"]):
         d = ImageDraw.Draw(fr)
         d.text((W // 2, 170), cfg["header"], font=JUA(46), fill=(90, 80, 80), anchor="mm")
         if cfg.get("label_style") == "calendar":
-            calendar_label(fr, c["label"], 330, (t - 0.02) / 0.3); d = ImageDraw.Draw(fr); sub_y = 495
+            calendar_label(fr, c["label"], 330, (t - 0.02) / (0.3 * TS)); d = ImageDraw.Draw(fr); sub_y = 495
         else:
             sl = max(0.05, back((t - 0.05) / 0.25))
             d.text((W // 2, 330), c["label"], font=JUA(round(130 * sl)), fill=(40, 30, 30), anchor="mm", stroke_width=6, stroke_fill=(255, 255, 255)); sub_y = 470
-        ja = ease((t - 0.15) / 0.2)
+        ja = ease((t - 0.15 * TS) / (0.2 * TS))
         if ja > 0.02: d.text((W // 2, sub_y + round(30 * (1 - ja))), c["sub"], font=JUA(72), fill=(220, 70, 70), anchor="mm", stroke_width=3, stroke_fill=(255, 255, 255))
-        e = ease(t / 0.28); top = 580; bx, by = (W - bird.width) // 2, top; im = bird
+        e = ease(t / (0.28 * TS)); top = 580; bx, by = (W - bird.width) // 2, top; im = bird
         if st == "left": bx -= round(900 * (1 - e))
         elif st == "right": bx += round(900 * (1 - e))
         elif st == "drop": by -= round(1100 * (1 - e) ** 2)
         elif st == "rise": by += round(900 * (1 - e))
         elif st in ("pop", "spin"):
-            s = max(0.1, back(t / 0.3) if st == "pop" else ease(t / 0.3))
+            s = max(0.1, back(t / (0.3 * TS)) if st == "pop" else ease(t / (0.3 * TS)))
             im = bird.resize((round(bird.width * s), round(bird.height * s)))
             if st == "spin": im = im.rotate(360 * (1 - s), expand=True, resample=Image.BICUBIC)
             bx, by = (W - im.width) // 2, top + (bird.height - im.height) // 2
-        if t > 0.3: by += round(6 * math.sin((t - 0.3) * 10))
+        if t > 0.3 * TS: by += round(6 * math.sin((t - 0.3) * 10))
         fr.alpha_composite(im, (bx, by))
-        if t > 0.32: bubble(fr, c["line"], 1440, ease((t - 0.32) / 0.12))
+        if t > 0.32 * TS: bubble(fr, c["line"], 1440, ease((t - 0.32 * TS) / (0.12 * TS)))
         emit(fr)
     prev = bg
 
