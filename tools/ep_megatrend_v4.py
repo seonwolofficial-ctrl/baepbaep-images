@@ -173,8 +173,19 @@ for i, (t, col) in enumerate(lines):
     d.text((540, SY0 + 205 + i * 92), t, font=font(JUA, 66), fill=col, anchor="mm")
 d.text((540, SY1 - 50), "발표: 뱁뱁이", font=font(JUA, 30), fill=(150, 150, 150), anchor="mm")
 place(c, passion, 735, 1250, 520)
-caption(d, ["글로벌 메가트렌드", "보고 드리겠습니다!"], 40, 840, 470)
+caption(d, ["안녕하십니까!", "뱁뱁이입니다"], 40, 840, 470)
 save(c, 1)
+
+# 1b. beginner-PPT title slide (title bar left blank)
+c, d = base(); screen(c, d, "")
+wordart(c, "글로벌 메가트렌드", 540, 300, 96)
+d.text((540, 420), "단기 ★ 중기 ★ 장기", font=font(JUA, 52), fill=(230, 60, 150), anchor="mm")
+d.text((540, 540), "발표: 뱁뱁이 ♡", font=font(JUA, 38), fill=(90, 90, 160), anchor="mm")
+emoji(c, "🌏", 160, 300, 90)
+place(c, passion, 735, 1250, 520)
+caption(d, ["글로벌 메가트렌드", "보고 드리겠습니다!"], 40, 840, 470)
+_save(c, 3)
+SHIFT = 2
 
 # 2. short term: rate U-turn
 c, d = base(); screen(c, d, "1. 단기 : 금리")
@@ -222,10 +233,10 @@ caption(d, ["여러분 저 진심이에요", "결국 인류는...!!"], 40, 860, 
 save(c, 5)
 
 # 6. survival shopping list (plague-doctor beak mask)
-shop = cutout("w7t.png")  # no beak mask, iced americano added
+shop = cutout("w7v.png")  # no beak mask, iced americano added
 c, d = base(); screen(c, d, "생존 장보기 목록", bar=((200, 20, 20), (255, 110, 60)), deco=False)
 emoji(c, "🛒", SX1 - 50, SY0 + 48, 60)
-items = [("라면", "(최소 한 박스)"), ("해바라기씨", "(이건 진짜 중요)"),
+items = [("라면", "(최소 한 박스)"), ("보조배터리", "(AI한테 안 뺏기게)"),
          ("허니벌레칩", "(혹시 모르니까)"), ("아아", "(... 소듕해 ♥)")]
 for i, (t, note) in enumerate(items):
     y = SY0 + 170 + i * 108
@@ -239,17 +250,22 @@ place(c, shop, 735, 1250, 450)
 caption(d, ["AI 비서한테", "장보기 목록", "받아 왔습니다", "오늘부터", "준비하셔야 해요"], 30, 720, 450)
 save(c, 6)
 
-# 7. flustered owl executive
+# 7. angry owl executive calls the team lead out
 c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
-room = Image.open(os.path.join(SRC, "g6_exec.png")).convert("RGB")
+room = Image.open(os.path.join(SRC, "g6_angry.png")).convert("RGB")
 rh = round(room.height * W / room.width); room = room.resize((W, rh), Image.LANCZOS)
-c.paste(room, (0, 160))
-d.text((540, 85), "( 정적 )", font=font(GOWUN, 54), fill=(120, 120, 120), anchor="mm")
-bx0, by0, bx1, by1 = 120, 960, 960, 1190
-d.rounded_rectangle((bx0, by0, bx1, by1), radius=40, fill="white", outline=INK, width=4)
-d.polygon([(505, by0 + 2), (565, by0 + 2), (540, 160 + rh - 50)], fill="white", outline=INK)
-d.line((507, by0, 563, by0), fill="white", width=6)
-d.text((540, by0 + 72), "그, 그래서...", font=font(JUA, 58), fill=INK, anchor="mm")
-d.text((540, by0 + 152), "내년 예산은요...?", font=font(JUA, 58), fill=INK, anchor="mm")
+RY = 290; c.paste(room, (0, RY))
+# owl: two joined bubbles stacked at the top, tail down to the head seat
+d.rounded_rectangle((40, 20, 1040, 122), radius=34, fill="white", outline=INK, width=4)
+d.rounded_rectangle((170, 150, 910, 252), radius=34, fill="white", outline=INK, width=4)
+d.rectangle((520, 118, 560, 154), fill="white"); d.line((520, 120, 520, 152), fill=INK, width=4); d.line((560, 120, 560, 152), fill=INK, width=4)
+d.polygon([(520, 250), (575, 250), (548, RY + 45)], fill="white", outline=INK); d.line((522, 250, 573, 250), fill="white", width=6)
+d.text((540, 71), "해바라기씨를 그렇게 투자하자고요!?", font=font(JUA, 52), fill=(200, 30, 30), anchor="mm")
+d.text((540, 201), "황팀장, 잠깐 나 좀 봅시다.", font=font(JUA, 50), fill=INK, anchor="mm")
+# team lead: tiny reply from the corner seat
+rx0, ry0, rx1, ry1 = 700, RY + rh + 40, 1030, RY + rh + 140
+d.rounded_rectangle((rx0, ry0, rx1, ry1), radius=30, fill="white", outline=INK, width=4)
+d.polygon([(905, ry0 + 2), (955, ry0 + 2), (940, RY + rh - 60)], fill="white", outline=INK); d.line((907, ry0, 953, ry0), fill="white", width=6)
+d.text(((rx0 + rx1) / 2, (ry0 + ry1) / 2), "...네.", font=font(JUA, 46), fill=(110, 110, 110), anchor="mm")
 save(c, 7)
 print("done")
