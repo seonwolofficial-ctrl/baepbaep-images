@@ -141,7 +141,7 @@ evil = Image.fromarray(a)
 
 # 0. cover: company building
 c = Image.new("RGB", (W, H), WALL); d = ImageDraw.Draw(c)
-bld = Image.open(os.path.join(SRC, "g0_building.png")).convert("RGB")  # 1024x1536, blank sign at (366,1077)-(658,1120)
+bld = Image.open(os.path.join(SRC, "g0_citadel.png")).convert("RGB")  # 1024x1536, blank sign at (366,1077)-(658,1120)
 sc = W / bld.width; bh = round(bld.height * sc)  # fill width, trim the street at the bottom
 bld_r = bld.resize((W, bh), Image.LANCZOS); ox = 0
 OY = H - bh + 200  # keep the entrance and street; sky gets trimmed
