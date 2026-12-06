@@ -61,16 +61,30 @@ def wrap(s, f, maxw, d):
         else: lines.append(cur); cur = w
     lines.append(cur); return lines
 
+def heart(d, cx, cy, r, fill):
+    pts = []
+    for j in range(40):
+        a = 2 * math.pi * j / 40
+        pts.append((cx + 16 * math.sin(a) ** 3 * r / 16, cy - (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)) * r / 16))
+    d.polygon(pts, fill=fill)
+
 def half(fr, y0, y1, bird, label, label_col, txt, k, dy=0, dx=0):
     if k <= 0.01: return
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     b = bird.resize((round(bird.width * 0.9 * k), round(bird.height * 0.9 * k)))
     lay.alpha_composite(b, (round(250 - b.width / 2 + dx), round(y1 - 40 - b.height + dy)))
-    d.text((620 + dx, y0 + 90 + dy), label, font=JUA(64), fill=label_col, anchor="mm")
-    f = JUA(78); lines = wrap(txt, f, 470, d)
-    ty = (y0 + y1) / 2 + 40 - (len(lines) - 1) * 48
+    # label: a filled pill badge with an icon, same size for both halves, clearly different from the sentence
+    cx, cy = 730 + dx, y0 + 105 + dy
+    d.rounded_rectangle([cx - 150, cy - 52, cx + 150, cy + 52], radius=52, fill=label_col)
+    if label == "좋아":
+        heart(d, cx - 78, cy + 2, 30, (255, 255, 255))
+    else:
+        d.line([(cx - 102, cy - 24), (cx - 54, cy + 24)], fill=(255, 255, 255), width=12); d.line([(cx - 54, cy - 24), (cx - 102, cy + 24)], fill=(255, 255, 255), width=12)
+    d.text((cx + 30, cy), label, font=JUA(76), fill=(255, 255, 255), anchor="mm")
+    f = JUA(92); lines = wrap(txt, f, 440, d)
+    ty = (y0 + y1) / 2 + 70 - (len(lines) - 1) * 54
     for j, l in enumerate(lines):
-        d.text((680 + dx, ty + j * 96 + dy), l, font=f, fill=(40, 30, 30), anchor="mm")
+        d.text((730 + dx, ty + j * 108 + dy), l, font=f, fill=(40, 30, 30), anchor="mm")
     fr.alpha_composite(lay)
 
 def badge(fr, t, col, k):
@@ -86,10 +100,10 @@ def card(i, t):
         PROP_L[typ] = prop(typ, "l", LIKE[i % 4]); PROP_H[typ] = prop(typ, "h", HATE[(i * 3 + 1) % 4])
     fr = Image.new("RGBA", (W, H), (255, 250, 244, 255)); halves(fr)
     badge(fr, typ, group_color(typ), back(t / 0.3))
-    half(fr, TOP0, TOP1, PROP_L[typ], "좋아함", (230, 80, 110), like, back((t - 0.15) / 0.35))
+    half(fr, TOP0, TOP1, PROP_L[typ], "좋아", (236, 86, 120), like, back((t - 0.15) / 0.35))
     if t > 1.2:
         lt = t - 1.2; slide = 1100 * (1 - back(lt / 0.4, 1.2)); shake = 10 * math.sin(lt * 50) * max(0, 1 - (lt - 0.4) / 0.4) if lt > 0.4 else 0
-        half(fr, BOT0, BOT1, PROP_H[typ], "진짜 싫어함", (90, 90, 110), hate, 1.0, dx=slide + shake)   # slides in from the right, then shudders
+        half(fr, BOT0, BOT1, PROP_H[typ], "싫어", (96, 100, 122), hate, 1.0, dx=slide + shake)   # slides in from the right, then shudders
     return fr
 
 def s_hook(t):
