@@ -76,9 +76,9 @@ def forest(t, front_fan=False, nod=0.0):
     d = ImageDraw.Draw(fr)
     for x, _ in FAR: trunk(d, x, 0, FAR_GROUND + 6, 46, (150, 112, 82), (90, 66, 46))
     for i, (x, _) in enumerate(FRONT):
-        b = FRONT_FAN[i] if (front_fan and i == 1) else FRONT_PEEK[i]   # only the gray speaker raises his fan
+        b = FRONT_PEEK[i]   # same drawing throughout: no sudden beard or fan
         dy = 3 * math.sin(t * 2 + i) - (abs(math.sin(t * 9)) * 10 if front_fan and i == 1 else 0)
-        sx = 70 if (front_fan and i == 1) else 0   # speaker leans out so the fan clears the trunk
+        sx = 40 if (front_fan and i == 1) else 0   # speaker leans out a little while talking
         fr.alpha_composite(b, (round(x + 165 + sx - b.width / 2), round(GROUND - b.height + dy)))
     d = ImageDraw.Draw(fr)
     for x, _ in FRONT: trunk(d, x, 0, GROUND + 10, 80, (126, 88, 58), (60, 40, 26))
