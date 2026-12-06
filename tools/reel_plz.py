@@ -68,21 +68,23 @@ for i in range(round(DUR * FPS)):
         lt = t - 1.6; ph = (lt / BEAT) % 1
         bird(fr, rot=6 * math.sin(lt / BEAT * math.pi), sq=1 - 0.04 * math.exp(-ph * 6))
         text(fr, "팔로우해 주면", 300, 110, a=ease(lt / 0.3), scale=0.85 + 0.15 * back(lt / 0.35))
-        text(fr, "내일도 대신 출근해 드림", 440, 86, fill=(255, 214, 90), a=ease((lt - 0.5) / 0.3), scale=0.85 + 0.15 * back((lt - 0.5) / 0.35))
-    else:          # the honest correction: freeze, sweat, small print
+        text(fr, "매일 당신 편 들어 드림", 440, 86, fill=(255, 214, 90), a=ease((lt - 0.5) / 0.3), scale=0.85 + 0.15 * back((lt - 0.5) / 0.35))
+    else:          # the warm ending: hearts float up, a thank-you line
         lt = t - 5.4
-        bird(fr, dx=5 * math.sin(lt * 40) if lt < 0.5 else 0)
+        bird(fr, rot=3 * math.sin(lt * 4), dy=-abs(math.sin(lt * 5)) * 12)
         text(fr, "팔로우해 주면", 300, 110)
-        text(fr, "내일도 대신 출근해 드림", 440, 86, fill=(255, 214, 90))
+        text(fr, "매일 당신 편 들어 드림", 440, 86, fill=(255, 214, 90))
         s = back(lt / 0.35)
         if s > 0.01:
-            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).text((W // 2, 570), "(출근은 안 해 드림)", font=JUA(round(72 * s)), fill=(90, 70, 70), anchor="mm", stroke_width=6, stroke_fill=(255, 255, 255)); fr.alpha_composite(lay)
-        d = ImageDraw.Draw(fr)   # sweat drop beside the head
-        if lt > 0.3:
-            yy = 930 + min(40, (lt - 0.3) * 50)
-            d.polygon([(775, yy - 50), (750, yy), (800, yy)], fill=(120, 190, 240))
-            d.ellipse([750, yy - 25, 800, yy + 25], fill=(120, 190, 240), outline=(40, 30, 30), width=5)
-            d.polygon([(775, yy - 50), (751, yy - 4), (799, yy - 4)], fill=(120, 190, 240))
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(lay).text((W // 2, 580), "오늘도 진짜 수고했어요", font=JUA(round(74 * s)), fill=(240, 100, 120), anchor="mm", stroke_width=6, stroke_fill=(255, 255, 255))
+            fr.alpha_composite(lay)
+        d = ImageDraw.Draw(fr)
+        for j, (x0, ph, r) in enumerate([(140, 0.0, 30), (940, 0.5, 36), (230, 1.1, 24), (860, 1.6, 28), (110, 2.1, 22)]):
+            age = lt - ph * 0.6
+            if age > 0:
+                y = 1250 - (age * 260) % 700; x = x0 + 20 * math.sin(age * 3 + j)
+                heart(d, x, y, r, (240, 90, 110), outline=(255, 255, 255), width=4)
     ImageDraw.Draw(fr).text((40, 1590), "@baepbaep_official", font=GAEGU, fill=(150, 110, 100, 230))
     proc.stdin.write(fr.convert("RGB").tobytes())
 proc.stdin.close(); proc.wait()
