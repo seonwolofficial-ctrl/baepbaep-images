@@ -66,12 +66,12 @@ def emit(fr):
 MORNING = (252, 247, 236); PANIC = (255, 226, 222)
 birds = [cutout(f"{SRC}/l{i:02d}.png", 860) for i in range(8)]
 
-# title (1.6 s)
-for f in range(round(1.6 * FPS)):
-    t = f / FPS; fr = Image.new("RGBA", (W, H), MORNING + (255,)); d = ImageDraw.Draw(fr); s = max(0.2, back(t / 0.35))
-    d.text((W // 2, 700), "알람 5개 맞춘", font=JUA(round(100 * s)), fill=(40, 30, 30), anchor="mm")
-    d.text((W // 2, 830), "사람의 아침", font=JUA(round(110 * s)), fill=(230, 90, 60), anchor="mm", stroke_width=4, stroke_fill=(255, 255, 255))
-    clock(fr, "7:29", W // 2, 1150, scale=0.8)
+# title (1.8 s) — big text, and the very first frame is already readable (it can become the cover)
+for f in range(round(1.8 * FPS)):
+    t = f / FPS; fr = Image.new("RGBA", (W, H), MORNING + (255,)); d = ImageDraw.Draw(fr); s = 0.75 + 0.25 * back(t / 0.3)
+    d.text((W // 2, 560), "알람 5개 맞춘", font=JUA(round(150 * s)), fill=(40, 30, 30), anchor="mm")
+    d.text((W // 2, 740), "사람의 아침", font=JUA(round(170 * s)), fill=(230, 90, 60), anchor="mm", stroke_width=6, stroke_fill=(255, 255, 255))
+    clock(fr, "7:29", W // 2, 1110, scale=1.15)
     emit(fr)
 
 prev_bird = None; prev_bg = MORNING
