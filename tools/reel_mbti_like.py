@@ -19,8 +19,14 @@ GAEGU = ImageFont.truetype(f"{FD}/Gaegu-Bold.ttf", 40)
 def ease(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
 def back(t, s=1.7): t = min(max(t, 0), 1) - 1; return t * t * ((s + 1) * t + s) + 1
 
-LIKE = [cutout(f"{SRC}/l{i}.png", 400) for i in range(1, 5)]
+LIKE = [cutout(f"{SRC}/l{i}.png", 400) for i in range(1, 5)]   # plain expressions: hook/ending, and fallback
 HATE = [cutout(f"{SRC}/h{i}.png", 400) for i in range(1, 5)]
+def prop(typ, kind, fallback):
+    f = f"{SRC}/props/{typ.lower()}_{kind}.png"   # one drawing per type with the item itself as a prop
+    if not os.path.exists(f): return fallback
+    im = cutout(f, 800); im = im.crop(im.getbbox())   # trim empty margins so every bird reads at the same size
+    k = min(400 / im.height, 470 / im.width)   # same height for every card, wide props only shrink if they'd overflow
+    return im.resize((round(im.width * k), round(im.height * k)))
 
 DATA = [("ISTJ", "정리된 서랍", "대충 끝낸 일"), ("ISFJ", "손편지", "갑자기 오는 전화"),
         ("INFJ", "비 오는 날 창가", "겉과 속이 다른 사람"), ("INTJ", "계획대로 끝난 하루", "비효율"),
@@ -73,14 +79,17 @@ def badge(fr, t, col, k):
     d.rounded_rectangle([W // 2 - w // 2, 160 - h // 2, W // 2 + w // 2, 160 + h // 2], radius=round(46 * k), fill=col, outline=(40, 30, 30), width=7)
     d.text((W // 2, 160), t, font=JUA(round(110 * k)), fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(40, 30, 30))
 
+PROP_L, PROP_H = {}, {}
 def card(i, t):
     typ, like, hate = DATA[i]
+    if typ not in PROP_L:
+        PROP_L[typ] = prop(typ, "l", LIKE[i % 4]); PROP_H[typ] = prop(typ, "h", HATE[(i * 3 + 1) % 4])
     fr = Image.new("RGBA", (W, H), (255, 250, 244, 255)); halves(fr)
     badge(fr, typ, group_color(typ), back(t / 0.3))
-    half(fr, TOP0, TOP1, LIKE[i % 4], "좋아함", (230, 80, 110), like, back((t - 0.15) / 0.35))
+    half(fr, TOP0, TOP1, PROP_L[typ], "좋아함", (230, 80, 110), like, back((t - 0.15) / 0.35))
     if t > 1.2:
-        lt = t - 1.2; drop = -500 * (1 - back(lt / 0.4, 1.2)); shake = 10 * math.sin(lt * 50) * max(0, 1 - lt / 0.5)
-        half(fr, BOT0, BOT1, HATE[(i * 3 + 1) % 4], "진짜 싫어함", (90, 90, 110), hate, 1.0, dy=drop, dx=shake)
+        lt = t - 1.2; slide = 1100 * (1 - back(lt / 0.4, 1.2)); shake = 10 * math.sin(lt * 50) * max(0, 1 - (lt - 0.4) / 0.4) if lt > 0.4 else 0
+        half(fr, BOT0, BOT1, PROP_H[typ], "진짜 싫어함", (90, 90, 110), hate, 1.0, dx=slide + shake)   # slides in from the right, then shudders
     return fr
 
 def s_hook(t):
