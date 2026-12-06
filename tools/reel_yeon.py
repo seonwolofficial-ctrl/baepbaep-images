@@ -66,7 +66,7 @@ def scene(k, t, dur):
             flag(fr, x, hy + dy, round(240 * s), t, (c + 60, c + 30, 60), w=round(90 * s), phase=ph)
         text(fr, "당 태종의 대군이 몰려왔다", 520, SERIF(76), a=ease((t - 0.3) / 0.8))
     elif k == 2: # 장군 뱁뱁이 on the wall, slow push
-        fr = NIGHT.copy(); wall(fr, 1380, 0.8); flag(fr, 860, 1310, 420, t, (150, 30, 30), w=170)
+        fr = NIGHT.copy(); flag(fr, 860, 1420, 530, t, (150, 30, 30), w=170); wall(fr, 1380, 0.8)
         z = 1 + 0.06 * t / dur; im = hero.resize((round(hero.width * z), round(hero.height * z)))
         fr.alpha_composite(im, ((W - im.width) // 2 - 60, 1390 - im.height))
         text(fr, "고구려는 물러서지 않았다", 400, SERIF(80), a=ease((t - 0.4) / 0.8))
@@ -81,8 +81,8 @@ def scene(k, t, dur):
     elif k == 4: # dawn, silhouette
         fr = DAWN.copy(); d = ImageDraw.Draw(fr)
         r = 170; cy = 1180 - round(80 * t / dur); d.ellipse([W // 2 - r, cy - r, W // 2 + r, cy + r], fill=(255, 220, 150))
-        wall(fr, 1380, 0.35); fr.alpha_composite(sil, ((W - sil.width) // 2 - 60, 1390 - sil.height))
-        flag(fr, 860, 1310, 420, t, (40, 25, 30), w=170)
+        flag(fr, 860, 1420, 530, t, (40, 25, 30), w=170); wall(fr, 1380, 0.35)
+        fr.alpha_composite(sil, ((W - sil.width) // 2 - 60, 1390 - sil.height))
         text(fr, "과연 요동을 지켜낼 수 있을까", 420, SERIF(68), fill=(40, 28, 30), a=ease((t - 0.4) / 0.8))
     elif k == 5: # reveal: sofa
         fr = ROOM.copy(); d = ImageDraw.Draw(fr)

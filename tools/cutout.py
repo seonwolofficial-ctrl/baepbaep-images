@@ -17,6 +17,8 @@ def cutout(path, size=None):
     lab, n = ndi.label(paper)
     border = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
     outside = np.isin(lab, border[border > 0])
+    src_a = np.asarray(im)[..., 3]
+    outside |= (src_a < 20) & paper                    # paper already transparent in the source, even when enclosed (e.g. gap between tail and a held prop)
     alpha = np.where(outside, 0.0, 1.0).astype(np.float32)
     band = ndi.binary_dilation(outside, iterations=3) & ~outside
     grey = band & (mx - mn < 40)                      # anti-aliased black line over white paper
