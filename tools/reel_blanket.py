@@ -45,24 +45,33 @@ def bathroom():
 
 def entrance():
     g = grad((236, 226, 210), (222, 210, 192)); d = ImageDraw.Draw(g)
-    d.rectangle([300, 560, 780, 1430], fill=(150, 104, 72), outline=(96, 64, 44), width=12)    # door
-    d.ellipse([700, 980, 750, 1030], fill=(230, 196, 90), outline=(120, 90, 30), width=6)
-    d.rectangle([0, 1430, W, H], fill=(170, 160, 150))
+    d.rectangle([0, 1290, W, H], fill=(176, 164, 152))                                         # floor (back edge at 1290)
+    d.rectangle([300, 520, 780, 1290], fill=(150, 104, 72), outline=(96, 64, 44), width=12)    # door stands on the floor line
+    d.ellipse([700, 930, 750, 980], fill=(230, 196, 90), outline=(120, 90, 30), width=6)
+    d.rectangle([250, 1290, 830, 1320], fill=(150, 140, 130))                                  # door sill
     return g
 
 def subway(t):
-    g = grad((214, 222, 230), (196, 206, 216)); d = ImageDraw.Draw(g)
-    d.rectangle([0, 600, W, 980], fill=(150, 196, 236))                                         # window strip
-    off = (t * 900) % 260
-    for x in range(-260, W + 260, 260):                                                         # passing tunnel lights
-        d.rectangle([x - off, 760, x - off + 120, 790], fill=(255, 250, 220))
-    d.rectangle([0, 580, W, 600], fill=(170, 176, 186)); d.rectangle([0, 980, W, 1000], fill=(170, 176, 186))
-    d.line([(0, 470), (W, 470)], fill=(150, 156, 166), width=12)                                # handle bar
+    g = Image.new("RGBA", (W, H), (232, 236, 240, 255)); d = ImageDraw.Draw(g)
+    d.rectangle([0, 0, W, 360], fill=(214, 220, 228))                                           # ceiling
+    for x in range(40, W, 260): d.rectangle([x, 380, x + 220, 440], fill=(250, 250, 250), outline=(200, 206, 214), width=4)  # ad panels
+    for x0 in (60, 580):                                                                        # windows: dark tunnel with passing lights
+        win = Image.new("RGBA", (440, 300), (36, 42, 58, 255)); wd = ImageDraw.Draw(win)
+        off = (t * 1400 + x0) % 360
+        for x in range(-360, 800, 360): wd.rectangle([x - off, 130, x - off + 160, 150], fill=(255, 226, 150))
+        m = Image.new("L", (440, 300), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 439, 299], radius=36, fill=255)
+        g.paste(win, (x0, 600), m)
+        d.rounded_rectangle([x0, 600, x0 + 440, 900], radius=36, outline=(170, 178, 190), width=12)
+    d.line([(0, 470), (W, 470)], fill=(160, 166, 176), width=12)                                # handle bar
     for x in range(90, W, 180):
-        sw = math.sin(t * 6 + x) * 6
-        d.line([(x, 470), (x + sw, 540)], fill=(150, 156, 166), width=6)
-        d.ellipse([x + sw - 34, 540, x + sw + 34, 608], outline=(240, 200, 60), width=10)
-    d.rectangle([0, 1430, W, H], fill=(120, 126, 136))
+        sw = math.sin(t * 5 + x) * 5
+        d.line([(x, 470), (x + sw, 530)], fill=(160, 166, 176), width=6)
+        d.ellipse([x + sw - 32, 530, x + sw + 32, 594], outline=(240, 200, 60), width=10)
+    d.rounded_rectangle([20, 960, W - 20, 1100], radius=30, fill=(70, 110, 190))                # seat back
+    d.rounded_rectangle([0, 1090, W, 1210], radius=24, fill=(60, 98, 176))                      # seat
+    d.rectangle([0, 1210, W, 1290], fill=(190, 196, 204))                                       # seat base
+    d.rectangle([0, 1290, W, H], fill=(150, 156, 166))                                          # floor
+    d.rectangle([150, 360, 172, 1290], fill=(240, 200, 60))                                     # yellow pole
     return g
 
 BED, BED_WARM, BATH, DOOR = bedroom(), bedroom(True), bathroom(), entrance()
@@ -117,17 +126,17 @@ def s_hook(t):
     text(fr, "몇 레벨까지 가봤니?", 440, 116, fill=(255, 214, 90))
     return fr
 
-def s_lv(bg, im, lv, line, entry, red=False, extra=None):
+def s_lv(bg, im, lv, line, entry, red=False, extra=None, base=1430):
     def f(t):
         fr = (bg(t) if callable(bg) else bg).copy()
         if extra: extra(fr, t)
         e = ease(t / 0.45)
-        if entry == "pop":     place(fr, im, scale=0.6 + 0.4 * back(t / 0.4))
-        elif entry == "left":  place(fr, im, x=-900 * (1 - e))
-        elif entry == "drop":  place(fr, im, y=-1100 * (1 - back(t / 0.5, 1.2)))
-        elif entry == "tilt":  place(fr, im, scale=0.8 + 0.2 * e, rot=12 * (1 - e))
-        elif entry == "right": place(fr, im, x=900 * (1 - e))
-        elif entry == "zoom":  place(fr, im, scale=1.25 - 0.25 * e)
+        if entry == "pop":     place(fr, im, scale=0.6 + 0.4 * back(t / 0.4), base=base)
+        elif entry == "left":  place(fr, im, x=-900 * (1 - e), base=base)
+        elif entry == "drop":  place(fr, im, y=-1100 * (1 - back(t / 0.5, 1.2)), base=base)
+        elif entry == "tilt":  place(fr, im, scale=0.8 + 0.2 * e, rot=12 * (1 - e), base=base)
+        elif entry == "right": place(fr, im, x=900 * (1 - e), base=base)
+        elif entry == "zoom":  place(fr, im, scale=1.25 - 0.25 * e, base=base)
         else:                  place(fr, im)
         badge(fr, lv, t, red)
         text(fr, line, 450, 96, a=ease((t - 0.25) / 0.3))
@@ -140,8 +149,8 @@ SCENES = [
     (3.0, s_lv(BED, IM[2], "Lv.2", "날개만 출동", "left")),
     (3.0, s_lv(BED, IM[3], "Lv.3", "이불 망토 장착", "drop")),
     (3.0, s_lv(BATH, IM[4], "Lv.4", "이불 입고 양치", "tilt")),
-    (3.0, s_lv(DOOR, IM[5], "Lv.5", "현관 앞 대치", "right")),
-    (3.6, s_lv(subway, IM[6], "Lv.MAX", "이불째 출근", "zoom", red=True, extra=wind)),
+    (3.0, s_lv(DOOR, IM[5], "Lv.5", "현관 앞 대치", "right", base=1500)),
+    (3.6, s_lv(subway, IM[6], "Lv.MAX", "이불째 출근", "zoom", red=True, base=1500)),
 ]
 def s_end(t):
     fr = BED_WARM.copy(); place(fr, IM[7], y=round(8 * math.sin(t * 3)))
