@@ -28,7 +28,7 @@ def bedroom(warm=False):
     g = grad((255, 226, 200), (250, 206, 176)) if warm else grad((176, 196, 226), (214, 222, 240))
     d = ImageDraw.Draw(g)
     # window with snow
-    d.rounded_rectangle([690, 560, 990, 900], radius=20, fill=(120, 150, 200) if not warm else (90, 110, 170), outline=(255, 255, 255), width=14)
+    d.rounded_rectangle([690, 560, 990, 900], radius=20, fill=(172, 204, 238) if not warm else (160, 196, 236), outline=(255, 255, 255), width=14)
     d.line([(840, 560), (840, 900)], fill=(255, 255, 255), width=10); d.line([(690, 730), (990, 730)], fill=(255, 255, 255), width=10)
     for _ in range(14):
         x, y = random.randint(710, 970), random.randint(580, 880); d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(255, 255, 255))
@@ -55,10 +55,19 @@ def subway(t):
     g = Image.new("RGBA", (W, H), (232, 236, 240, 255)); d = ImageDraw.Draw(g)
     d.rectangle([0, 0, W, 360], fill=(214, 220, 228))                                           # ceiling
     for x in range(40, W, 260): d.rectangle([x, 380, x + 220, 440], fill=(250, 250, 250), outline=(200, 206, 214), width=4)  # ad panels
-    for x0 in (60, 580):                                                                        # windows: dark tunnel with passing lights
-        win = Image.new("RGBA", (440, 300), (36, 42, 58, 255)); wd = ImageDraw.Draw(win)
-        off = (t * 1400 + x0) % 360
-        for x in range(-360, 800, 360): wd.rectangle([x - off, 130, x - off + 160, 150], fill=(255, 226, 150))
+    for x0 in (60, 580):                                                                        # windows: morning sky, buildings rushing past (above-ground section)
+        win = Image.new("RGBA", (440, 300), (0, 0, 0, 255)); wd = ImageDraw.Draw(win)
+        for y in range(300):
+            k = y / 300; wd.line([(0, y), (440, y)], fill=(round(150 + 90 * k), round(200 + 40 * k), round(245 - 10 * k)))
+        wd.ellipse([300, 30, 380, 110], fill=(255, 244, 200))                                  # morning sun
+        off = int(t * 700 + x0) % 1200
+        for j, (bw, bh, col) in enumerate([(110, 170, (196, 208, 224)), (80, 120, (176, 190, 210)), (130, 210, (206, 216, 230)),
+                                           (90, 140, (186, 198, 216)), (120, 190, (200, 210, 226)), (100, 130, (180, 194, 212))]):
+            bx = j * 200 - off
+            while bx < -200: bx += 1200
+            wd.rectangle([bx, 300 - bh, bx + bw, 300], fill=col)
+            for wy in range(300 - bh + 20, 290, 34):
+                for wx in range(bx + 14, bx + bw - 14, 30): wd.rectangle([wx, wy, wx + 12, wy + 16], fill=(240, 246, 255))
         m = Image.new("L", (440, 300), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 439, 299], radius=36, fill=255)
         g.paste(win, (x0, 600), m)
         d.rounded_rectangle([x0, 600, x0 + 440, 900], radius=36, outline=(170, 178, 190), width=12)
@@ -93,14 +102,14 @@ def badge(fr, lv, t, red=False):
     d.text((W // 2, 300), lv, font=JUA(round(92 * s)), fill=(255, 255, 255) if red else (40, 30, 30), anchor="mm")
     fr.alpha_composite(lay)
 
-def place(fr, im, x=0, y=0, scale=1.0, rot=0.0, base=1430):
+def place(fr, im, x=0, y=0, scale=1.0, rot=0.0, base=1500):
     if scale != 1.0: im = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))))
     if rot: im = im.rotate(rot, resample=Image.BICUBIC, expand=True)
     fr.alpha_composite(im, ((W - im.width) // 2 + round(x), base - im.height + round(y)))
 
 def alarm_clock(fr, t):
     sh = math.sin(t * 60) * 10
-    cx, cy = 150 + sh, 1330
+    cx, cy = 150 + sh, 1400
     d = ImageDraw.Draw(fr)
     d.ellipse([cx - 90, cy - 90, cx + 90, cy + 90], fill=(240, 90, 80), outline=(40, 30, 30), width=8)
     d.ellipse([cx - 66, cy - 66, cx + 66, cy + 66], fill=(255, 255, 255), outline=(40, 30, 30), width=5)
@@ -126,7 +135,7 @@ def s_hook(t):
     text(fr, "몇 레벨까지 가봤니?", 440, 116, fill=(255, 214, 90))
     return fr
 
-def s_lv(bg, im, lv, line, entry, red=False, extra=None, base=1430):
+def s_lv(bg, im, lv, line, entry, red=False, extra=None, base=1500):
     def f(t):
         fr = (bg(t) if callable(bg) else bg).copy()
         if extra: extra(fr, t)
