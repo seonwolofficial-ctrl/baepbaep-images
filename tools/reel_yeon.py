@@ -83,7 +83,7 @@ def scene(k, t, dur):
         r = 170; cy = 1180 - round(80 * t / dur); d.ellipse([W // 2 - r, cy - r, W // 2 + r, cy + r], fill=(255, 220, 150))
         wall(fr, 1380, 0.35); fr.alpha_composite(sil, ((W - sil.width) // 2 - 60, 1390 - sil.height))
         flag(fr, 860, 1310, 420, t, (40, 25, 30), w=170)
-        text(fr, "결국 당군은 물러갔다", 420, SERIF(84), fill=(40, 28, 30), a=ease((t - 0.4) / 0.8))
+        text(fr, "과연 요동을 지켜낼 수 있을까", 420, SERIF(68), fill=(40, 28, 30), a=ease((t - 0.4) / 0.8))
     elif k == 5: # reveal: sofa
         fr = ROOM.copy(); d = ImageDraw.Draw(fr)
         d.rectangle([0, 1420, W, H], fill=(214, 176, 140))
