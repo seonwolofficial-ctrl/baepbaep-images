@@ -1,10 +1,11 @@
-"""Reel: 신라 진골들 회의하는 법 — nobles whispering from behind trees, 1400 years later the same from behind office plants.
+"""Reel: 신라 진골들 회의하는 법 — nobles (Silla court robes, exception allowed) whispering behind trees, then slandering 김춘추 at court.
 
-Hook (first frame): forest, three noble 뱁뱁이s peeking from behind trees + "신라 진골들 / 회의하는 법".
-Trees and office objects are drawn in code IN FRONT of the birds so only the peeking half shows.
+Hook (first frame): deep forest, colorful nobles peeking from front and back trees + "신라 진골들 / 회의하는 법".
+Other nobles are the same drawings with the body recolored in code; only one stays pink (the real 뱁뱁이).
 """
-import subprocess, math, sys, random, os
+import subprocess, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from cutout import cutout
 
@@ -14,7 +15,6 @@ W, H, FPS = 1080, 1920, 30
 FD = "/home/claude/fonts"
 JUA = lambda s: ImageFont.truetype(f"{FD}/Jua-Regular.ttf", max(8, s))
 GAEGU = ImageFont.truetype(f"{FD}/Gaegu-Bold.ttf", 40)
-random.seed(7)
 
 def ease(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
 def back(t, s=1.7): t = min(max(t, 0), 1) - 1; return t * t * ((s + 1) * t + s) + 1
@@ -25,62 +25,101 @@ def grad(top, bot):
         k = y / H; d.line([(0, y), (W, y)], fill=tuple(round(top[i] * (1 - k) + bot[i] * k) for i in range(3)) + (255,))
     return g
 
+PINK = np.array([0xEC, 0xA1, 0x9C], float)
+def recolor(im, rgb):
+    """Swap the pink body/wing color for another, keeping the drawing's shading (cheeks, beak, robe untouched)."""
+    a = np.asarray(im).astype(float)
+    c = a[..., :3]
+    m = (np.abs(c - PINK).sum(axis=2) < 70) & (a[..., 3] > 0)
+    lum = c[m].mean(axis=1, keepdims=True) / PINK.mean()
+    c[m] = np.clip(np.array(rgb, float) * lum, 0, 255)
+    a[..., :3] = c
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+BLUE, MINT, LAV, YEL, GRAY = (150, 196, 236), (150, 214, 184), (192, 172, 232), (246, 214, 120), (196, 196, 204)
+
+PEEK = cutout(f"{SRC}/r_peek.png", 500)
+FAN = cutout(f"{SRC}/r_fan.png", 500)
+STAND = cutout(f"{SRC}/r_stand.png", 300)
+DEER = cutout(f"{SRC}/deer.png", 340)
+
+def small(im, s): return im.resize((round(im.width * s), round(im.height * s)))
+
+# ---------- forest: far birds + far trunks, then front birds + front trunks ----------
 GROUND = 1500
-TREES = [230, 700]
-OBJ_X = [230, 700]
+FAR_GROUND = 1010
+FAR = [(340, BLUE), (500, MINT), (860, LAV), (40, YEL)]     # far tree x, bird color
+FRONT = [(240, None), (720, GRAY)]                           # None = real pink 뱁뱁이
+FAR_BIRDS = [small(recolor(PEEK, c), 0.46) for _, c in FAR]
+FRONT_PEEK = [PEEK if c is None else recolor(PEEK, c) for _, c in FRONT]
+FRONT_FAN = [FAN if c is None else recolor(FAN, c) for _, c in FRONT]
 
 def forest_bg():
-    g = grad((196, 226, 196), (150, 196, 150)); d = ImageDraw.Draw(g)
-    for x in range(-40, W + 80, 120):   # far trees
-        d.ellipse([x - 90, 700 + (x * 37) % 120, x + 90, 1000 + (x * 37) % 120], fill=(120, 170, 120))
-    d.rectangle([0, GROUND - 20, W, H], fill=(120, 150, 90))
+    g = grad((206, 232, 204), (160, 204, 156)); d = ImageDraw.Draw(g)
+    for x in range(-60, W + 120, 140):
+        d.ellipse([x - 100, 560 + (x * 37) % 140, x + 100, 900 + (x * 37) % 140], fill=(140, 186, 136))
+    d.rectangle([0, FAR_GROUND - 30, W, H], fill=(132, 166, 104))
+    d.rectangle([0, GROUND - 40, W, H], fill=(116, 148, 88))
     return g
+FOREST = forest_bg()
 
-def trunks(fr):
+def trunk(d, x, top, bottom, w, col, line):
+    d.rectangle([x - w, top, x + w, bottom], fill=col, outline=line, width=6)
+    for y in range(top + 80, bottom - 40, 140):
+        d.arc([x - w * 0.6, y, x + w * 0.1, y + 46], 200, 340, fill=line, width=5)
+
+def forest(t, front_fan=False, nod=0.0):
+    fr = FOREST.copy()
+    for i, (x, _) in enumerate(FAR):
+        dy = -abs(math.sin(t * 7 + i)) * 16 * nod + 2 * math.sin(t * 2 + i)
+        b = FAR_BIRDS[i]; fr.alpha_composite(b, (round(x + 70 - b.width / 2), round(FAR_GROUND - b.height + dy)))
     d = ImageDraw.Draw(fr)
-    for x in TREES:
-        d.rectangle([x - 80, 0, x + 80, GROUND + 10], fill=(132, 92, 60), outline=(60, 40, 26), width=8)   # tall trunk, crown off-screen
-        for y in range(120, GROUND, 150):
-            d.arc([x - 50, y, x + 10, y + 50], 200, 340, fill=(90, 60, 40), width=6)
+    for x, _ in FAR: trunk(d, x, 0, FAR_GROUND + 6, 46, (150, 112, 82), (90, 66, 46))
+    for i, (x, _) in enumerate(FRONT):
+        b = (FRONT_FAN if front_fan else FRONT_PEEK)[i]
+        dy = 3 * math.sin(t * 2 + i) - (abs(math.sin(t * 9)) * 10 if front_fan and i == 1 else 0)
+        fr.alpha_composite(b, (round(x + 165 - b.width / 2), round(GROUND - b.height + dy)))
+    d = ImageDraw.Draw(fr)
+    for x, _ in FRONT: trunk(d, x, 0, GROUND + 10, 80, (126, 88, 58), (60, 40, 26))
+    return fr
 
-def office_bg():
-    g = grad((246, 244, 236), (232, 230, 222)); d = ImageDraw.Draw(g)
-    d.rectangle([60, 520, 460, 820], fill=(214, 228, 240), outline=(170, 180, 190), width=10)    # window
-    d.line([(260, 520), (260, 820)], fill=(170, 180, 190), width=8)
-    d.rectangle([620, 560, 1000, 760], fill=(250, 250, 250), outline=(180, 180, 180), width=6)  # whiteboard
-    d.rectangle([0, GROUND - 20, W, H], fill=(186, 176, 164))
+# ---------- palace ----------
+ROW = [(200, LAV), (370, BLUE), (540, None), (710, MINT), (880, YEL)]
+ROW_BIRDS = [STAND if c is None else recolor(STAND, c) for _, c in ROW]
+PAL_GROUND = 1470
+
+def palace_bg():
+    g = grad((250, 236, 214), (236, 214, 186)); d = ImageDraw.Draw(g)
+    d.rectangle([0, 0, W, 260], fill=(60, 110, 100))                         # dancheong beam
+    for x in range(0, W, 120):
+        d.ellipse([x + 20, 60, x + 100, 140], fill=(230, 120, 80), outline=(250, 220, 120), width=6)
+        d.rectangle([x, 200, x + 120, 260], fill=(200, 70, 60))
+    for x in (60, W - 60):                                                    # red pillars
+        d.rectangle([x - 50, 260, x + 50, PAL_GROUND], fill=(196, 56, 46), outline=(110, 30, 24), width=6)
+    d.rectangle([330, 380, 750, 760], fill=(236, 200, 120), outline=(150, 110, 50), width=8)   # folding screen
+    for i in range(1, 4): d.line([(330 + 105 * i, 380), (330 + 105 * i, 760)], fill=(150, 110, 50), width=5)
+    d.polygon([(380, 700), (470, 560), (560, 680), (640, 590), (700, 700)], fill=(120, 150, 110))
+    d.ellipse([600, 430, 680, 510], fill=(230, 110, 80))
+    d.rectangle([0, PAL_GROUND - 20, W, H], fill=(170, 150, 120))
+    for x in range(0, W, 135): d.line([(x, PAL_GROUND - 20), (x - 60, H)], fill=(150, 130, 100), width=4)
     return g
+PALACE = palace_bg()
 
-def office_objects(fr):
-    d = ImageDraw.Draw(fr)
-    x = OBJ_X[0]   # potted plant
-    d.polygon([(x - 90, GROUND - 230), (x + 90, GROUND - 230), (x + 70, GROUND + 10), (x - 70, GROUND + 10)], fill=(200, 120, 80), outline=(100, 60, 40), width=7)
-    for a, r in [(-50, 230), (-20, 280), (10, 300), (40, 260), (70, 220), (-80, 200)]:
-        ex, ey = x + r * math.sin(math.radians(a)), GROUND - 230 - r * math.cos(math.radians(a)) * 0.9
-        d.line([(x, GROUND - 230), (ex, ey)], fill=(60, 120, 60), width=10)
-        d.ellipse([ex - 60, ey - 32, ex + 60, ey + 32], fill=(90, 160, 90), outline=(40, 90, 40), width=5)
-    x = OBJ_X[1]   # water dispenser
-    d.rounded_rectangle([x - 100, GROUND - 520, x + 100, GROUND + 10], radius=18, fill=(236, 240, 244), outline=(120, 130, 140), width=7)
-    d.ellipse([x - 80, GROUND - 760, x + 80, GROUND - 500], fill=(170, 210, 240), outline=(90, 130, 170), width=7)
-    d.rectangle([x - 30, GROUND - 400, x + 30, GROUND - 370], fill=(80, 140, 220)); d.rectangle([x + 40, GROUND - 400, x + 80, GROUND - 370], fill=(220, 80, 80))
-    return
-    x = 0   # (copy machine unused)
-    d.rounded_rectangle([x - 120, GROUND - 420, x + 120, GROUND + 10], radius=14, fill=(210, 212, 216), outline=(110, 112, 118), width=7)
-    d.rectangle([x - 100, GROUND - 470, x + 100, GROUND - 420], fill=(180, 182, 188), outline=(110, 112, 118), width=6)
-    d.rectangle([x - 80, GROUND - 300, x + 80, GROUND - 250], fill=(240, 240, 240), outline=(110, 112, 118), width=4)
+def palace(t, speaker=None, k=0.0, away=False):
+    fr = PALACE.copy()
+    for i, ((x, _), b) in enumerate(zip(ROW, ROW_BIRDS)):
+        if i == speaker: continue
+        im = b.transpose(Image.FLIP_LEFT_RIGHT) if away and i % 2 else b
+        dy = -abs(math.sin(t * 6 + i)) * 10 if away else 0
+        fr.alpha_composite(im, (round(x - im.width / 2), round(PAL_GROUND - im.height + dy)))
+    if speaker is not None:   # speaker steps forward and grows
+        x0 = ROW[speaker][0]; s = 1 + 0.75 * ease(k)
+        b = small(ROW_BIRDS[speaker], s)
+        x = x0 + (W / 2 - x0) * ease(k)
+        fr.alpha_composite(b, (round(x - b.width / 2), round(PAL_GROUND + 160 * ease(k) - b.height)))
+    return fr
 
-FOREST, OFFICE = forest_bg(), office_bg()
-NOBLE = cutout(f"{SRC}/noble.png", 520)
-PEEK = cutout(f"{SRC}/peek.png", 520)
-FREEZE = cutout(f"{SRC}/freeze.png", 480)
-DEER = cutout(f"{SRC}/deer.png", 360)
-STORK = cutout("assets/stork_lead_pearl.png", 900)
-
-def put(fr, im, cx, base=GROUND, dy=0, rot=0, flip=False):
-    if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
-    if rot: im = im.rotate(rot, resample=Image.BICUBIC, expand=True)
-    fr.alpha_composite(im, (round(cx - im.width / 2), round(base - im.height + dy)))
-
+# ---------- text helpers ----------
 def text(fr, s, y, size, fill=(255, 255, 255), a=1.0, stroke=7, scale=1.0):
     if a <= 0: return
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -88,77 +127,68 @@ def text(fr, s, y, size, fill=(255, 255, 255), a=1.0, stroke=7, scale=1.0):
            stroke_width=stroke, stroke_fill=(40, 30, 30, round(255 * a)))
     fr.alpha_composite(lay)
 
-def bubble(fr, s, cx, cy, tail, t, size=60):
+def bubble(fr, lines, cx, cy, tail, t, size=58):
     k = back(t / 0.3)
     if k <= 0.01: return
+    if isinstance(lines, str): lines = [lines]
     f = JUA(round(size * k)); d = ImageDraw.Draw(fr)
-    w = d.textlength(s, font=f) + 60 * k; h = (size + 50) * k
-    d.polygon([(cx - 20, cy + h / 2 - 6), (cx + 20, cy + h / 2 - 6), tail], fill=(255, 255, 255), outline=(40, 30, 30))
+    w = max(d.textlength(l, font=f) for l in lines) + 70 * k; lh = size * 1.25 * k; h = lh * len(lines) + 46 * k
+    d.polygon([(cx - 22, cy + h / 2 - 8), (cx + 22, cy + h / 2 - 8), tail], fill=(255, 255, 255), outline=(40, 30, 30))
     d.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], radius=round(30 * k), fill=(255, 255, 255), outline=(40, 30, 30), width=6)
-    d.polygon([(cx - 14, cy + h / 2 - 8), (cx + 14, cy + h / 2 - 8), (tail[0] * 0.15 + cx * 0.85, tail[1] * 0.15 + (cy + h / 2) * 0.85)], fill=(255, 255, 255))
-    d.text((cx, cy), s, font=f, fill=(40, 30, 30), anchor="mm")
+    d.polygon([(cx - 16, cy + h / 2 - 10), (cx + 16, cy + h / 2 - 10), (cx * 0.8 + tail[0] * 0.2, (cy + h / 2) * 0.8 + tail[1] * 0.2)], fill=(255, 255, 255))
+    for j, l in enumerate(lines):
+        d.text((cx, cy - h / 2 + 23 * k + lh * (j + 0.5)), l, font=f, fill=(40, 30, 30), anchor="mm")
 
-PEEK_DX = 175   # bird sits to the right of its tree/object: left half hidden
-
-def forest(t, lean=0.0, nod=False):
-    fr = FOREST.copy()
-    for i, x in enumerate(TREES):
-        dy = -abs(math.sin(t * 6 + i)) * 14 if nod else 2 * math.sin(t * 2 + i)
-        rot = -lean if i == 1 else 0
-        put(fr, NOBLE, x + PEEK_DX, dy=dy, rot=rot)
-    trunks(fr)
-    return fr
-
-def office(t, im=PEEK, nod=False):
-    fr = OFFICE.copy()
-    for i, x in enumerate(OBJ_X):
-        dy = -abs(math.sin(t * 6 + i)) * 12 if nod else 0
-        put(fr, im, x + PEEK_DX, dy=dy)
-    office_objects(fr)
-    return fr
-
+# ---------- scenes ----------
 def s_hook(t):
     fr = forest(t)
-    text(fr, "신라 진골들", 200, 120); text(fr, "회의하는 법", 340, 130, fill=(255, 214, 90))
+    text(fr, "신라 진골들", 230, 120); text(fr, "회의하는 법", 370, 130, fill=(255, 214, 90))
     return fr
 
 def s_whisper(t):
-    fr = forest(t, lean=8 * ease(t / 0.4))
-    bubble(fr, "요즘 그쪽 집안이 수상하오", 560, 640, (620, 900), t - 0.2)
+    fr = forest(t, front_fan=True)
+    bubble(fr, "요즘 김춘추가 수상하오", 600, 720, (860, 960), t - 0.2)
     return fr
 
-def s_deer(t):
-    fr = forest(t, nod=True)
-    e = ease(t / 0.6)
-    put(fr, DEER, W + 200 - 380 * e, base=H - 120)
-    bubble(fr, "...다 보이는데요", 720, 1300, (860, 1520), t - 0.7, size=56)
+def s_agree(t):
+    fr = forest(t, nod=1.0)
+    for j, (x, _) in enumerate(FAR[:3]):
+        bubble(fr, "맞소", x + 70, 640 - 40 * (j % 2), (x + 70, 760), t - 0.15 - 0.25 * j, size=46)
+    e = ease((t - 0.9) / 0.6)
+    if t > 0.9:
+        fr.alpha_composite(DEER, (round(W + 40 - 360 * e), H - 130 - DEER.height))
+        bubble(fr, "...다 보이는데요", 700, 1360, (880, 1560), t - 1.5, size=54)
     return fr
 
-def s_office(t):
-    if t < 0.9:   # time card
-        fr = Image.new("RGBA", (W, H), (30, 28, 34, 255))
-        text(fr, "1400년 후", H // 2 - 80, 140, a=ease(t / 0.2), scale=0.9 + 0.1 * back(t / 0.3))
+def s_card(t):
+    fr = Image.new("RGBA", (W, H), (30, 26, 30, 255))
+    text(fr, "다음 날, 궁궐", H // 2 - 80, 120, a=ease(t / 0.2), scale=0.9 + 0.1 * back(t / 0.3))
+    return fr
+
+def s_court(t):
+    fr = palace(t)
+    text(fr, "폐하, 아뢰옵니다", 420, 96, a=ease(t / 0.3))
+    return fr
+
+def slander(i, lines):
+    def f(t):
+        fr = palace(t, speaker=i, k=t / 0.5)
+        bubble(fr, lines, W // 2, 560, (W // 2, 820), t - 0.4, size=60)
         return fr
-    lt = t - 0.9
-    fr = office(lt, nod=lt > 0.8)
-    bubble(fr, "팀장님 오늘 기분 어떰?", 560, 640, (440, 900), lt - 0.3)
-    return fr
-
-def s_stork(t):
-    fr = office(t, im=FREEZE)
-    x = -300 + (W + 600) * (t / 2.6)
-    put(fr, STORK, x, base=GROUND + 40, dy=-abs(math.sin(t * 7)) * 10)
-    text(fr, "얼음", 300, 160, fill=(150, 210, 255), scale=back(t / 0.3))
-    return fr
+    return f
 
 def s_end(t):
-    fr = office(t + 3, nod=False)
-    text(fr, "1400년 지나도", 230, 110, a=ease(t / 0.3))
-    text(fr, "회의 장소는 안 바뀜", 370, 110, fill=(255, 214, 90), a=ease((t - 0.4) / 0.3))
+    fr = palace(t, away=True)
+    text(fr, "모함 사유:", 420, 110, a=ease(t / 0.3))
+    text(fr, "질투", 590, 190, fill=(255, 120, 110), scale=back((t - 0.4) / 0.35) if t > 0.4 else 0.01)
     return fr
 
-SCENES = [(1.8, s_hook), (3.0, s_whisper), (3.0, s_deer), (3.4, s_office), (2.6, s_stork), (3.0, s_end)]
-TRANS = ["cut", "fade", "cut", "cut", "flash", "fade"]
+SCENES = [(1.8, s_hook), (3.0, s_whisper), (3.4, s_agree), (1.0, s_card), (1.8, s_court),
+          (2.8, slander(1, ["김춘추가 당나라를", "너무 자주 가옵니다"])),
+          (2.6, slander(3, ["출장 보고서도", "안 냅니다"])),
+          (2.8, slander(2, ["그리고 저희보다", "인기가 많사옵니다"])),
+          (3.2, s_end)]
+TRANS = ["cut", "fade", "cut", "fade", "fade", "cut", "cut", "cut", "flash"]
 TD = 0.3
 
 def frame(k, lt):
