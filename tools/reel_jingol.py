@@ -41,7 +41,7 @@ BLUE, MINT, LAV, YEL, GRAY = (150, 196, 236), (150, 214, 184), (192, 172, 232), 
 PEEK = cutout(f"{SRC}/r_peek.png", 500)
 FAN = cutout(f"{SRC}/r_fan.png", 500)
 STAND = cutout(f"{SRC}/r_stand.png", 300)
-FSTAND = cutout(f"{SRC}/casual_stand.png", 460)   # forest: everyday clothes, standing at attention behind a too-thin tree
+CASUAL = {k: cutout(f"{SRC}/casual_{k}.png", 460) for k in ("c1", "c2", "c3", "c4")}   # forest: noble everyday clothes, each a little different, standing at attention
 DEER = cutout(f"{SRC}/deer.png", 340)
 
 def small(im, s): return im.resize((round(im.width * s), round(im.height * s)))
@@ -49,11 +49,11 @@ def small(im, s): return im.resize((round(im.width * s), round(im.height * s)))
 # ---------- forest: far birds + far trunks, then front birds + front trunks ----------
 GROUND = 1500
 FAR_GROUND = 1010
-FAR = [(340, BLUE), (500, MINT), (860, LAV), (40, YEL)]     # far tree x, bird color
-FRONT = [(240, None), (720, GRAY)]                           # None = real pink 뱁뱁이
-FAR_BIRDS = [small(recolor(FSTAND, c), 0.5) for _, c in FAR]
-FRONT_PEEK = [FSTAND if c is None else recolor(FSTAND, c) for _, c in FRONT]
-FRONT_FAN = [FAN if c is None else recolor(FAN, c) for _, c in FRONT]
+FAR = [(340, YEL, "c2"), (500, BLUE, "c4"), (860, MINT, "c3"), (40, LAV, "c1")]     # far tree x, body color, outfit
+FRONT = [(240, None, "c3"), (720, GRAY, "c1")]                           # None = real pink 뱁뱁이
+FAR_BIRDS = [small(recolor(CASUAL[v], c), 0.5) for _, c, v in FAR]
+FRONT_PEEK = [CASUAL[v] if c is None else recolor(CASUAL[v], c) for _, c, v in FRONT]
+
 
 def forest_bg():
     g = grad((206, 232, 204), (160, 204, 156)); d = ImageDraw.Draw(g)
@@ -71,18 +71,18 @@ def trunk(d, x, top, bottom, w, col, line):
 
 def forest(t, front_fan=False, nod=0.0):
     fr = FOREST.copy()
-    for i, (x, _) in enumerate(FAR):
+    for i, (x, _, _v) in enumerate(FAR):
         dy = -abs(math.sin(t * 7 + i)) * 16 * nod + 2 * math.sin(t * 2 + i)
         b = FAR_BIRDS[i]; fr.alpha_composite(b, (round(x + 62 - b.width / 2), round(FAR_GROUND - b.height + dy)))
     d = ImageDraw.Draw(fr)
-    for x, _ in FAR: trunk(d, x, 0, FAR_GROUND + 6, 30, (150, 112, 82), (90, 66, 46))
-    for i, (x, _) in enumerate(FRONT):
+    for x, _, _v in FAR: trunk(d, x, 0, FAR_GROUND + 6, 30, (150, 112, 82), (90, 66, 46))
+    for i, (x, _, _v) in enumerate(FRONT):
         b = FRONT_PEEK[i]   # same drawing throughout: no sudden beard or fan
         dy = 3 * math.sin(t * 2 + i) - (abs(math.sin(t * 9)) * 10 if front_fan and i == 1 else 0)
         sx = 40 if (front_fan and i == 1) else 0   # speaker leans out a little while talking
         fr.alpha_composite(b, (round(x + 135 + sx - b.width / 2), round(GROUND - b.height + dy)))
     d = ImageDraw.Draw(fr)
-    for x, _ in FRONT: trunk(d, x, 0, GROUND + 10, 58, (126, 88, 58), (60, 40, 26))
+    for x, _, _v in FRONT: trunk(d, x, 0, GROUND + 10, 58, (126, 88, 58), (60, 40, 26))
     return fr
 
 # ---------- palace ----------
@@ -154,7 +154,7 @@ def s_whisper(t):
 
 def s_agree(t):
     fr = forest(t, nod=1.0)
-    for j, (x, _) in enumerate(FAR[:3]):
+    for j, (x, _, _v) in enumerate(FAR[:3]):
         bubble(fr, "맞소", x + 40, 640 - 40 * (j % 2), (x + 40, 760), t - 0.15 - 0.25 * j, size=46)
     e = ease((t - 0.9) / 0.6)
     if t > 0.9:
