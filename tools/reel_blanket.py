@@ -114,7 +114,7 @@ def s_hook(t):
     fr = BED.copy()
     place(fr, IM[0], x=90, y=0, scale=1.0 + 0.04 * t); alarm_clock(fr, t)
     text(fr, "겨울 아침 이불 중독", 300, 104)
-    text(fr, "너는 몇 레벨까지 가봤니?", 440, 106, fill=(255, 214, 90))
+    text(fr, "몇 레벨까지 가봤니?", 440, 116, fill=(255, 214, 90))
     return fr
 
 def s_lv(bg, im, lv, line, entry, red=False, extra=None):
