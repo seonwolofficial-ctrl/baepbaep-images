@@ -21,6 +21,8 @@ WINGS = {
                  "움직이는 쪽 몸 옆 윤곽은 그 날개 하나만 있는 매끈한 곡선이다.",
     # nothing held: wings stay where the reference has them
     "side": "날개는 정확히 두 개이고, 참고 이미지와 같은 자리(몸 양옆)에 같은 모양으로 붙어 있다.",
+    # wings are under a blanket / inside something and not visible
+    "hidden": "날개는 두 개이고 둘 다 이불 속에 들어가 있어 보이지 않는다. 이불 밖이나 몸 옆에 날개 모양을 따로 그리지 않는다.",
     # both wings raised / spread
     "both_up": "날개는 정확히 두 개다. 참고 이미지에서 몸 양옆에 있던 그 두 날개가 그대로 위나 옆으로 펼쳐진다(왼쪽 하나 오른쪽 하나). "
                "몸 양옆 윤곽에는 그 두 날개만 있다.",
