@@ -95,7 +95,8 @@ def alarm_clock(fr, t):
     d = ImageDraw.Draw(fr)
     d.ellipse([cx - 90, cy - 90, cx + 90, cy + 90], fill=(240, 90, 80), outline=(40, 30, 30), width=8)
     d.ellipse([cx - 66, cy - 66, cx + 66, cy + 66], fill=(255, 255, 255), outline=(40, 30, 30), width=5)
-    d.line([(cx, cy), (cx, cy - 46)], fill=(40, 30, 30), width=7); d.line([(cx, cy), (cx + 32, cy)], fill=(40, 30, 30), width=7)
+    d.line([(cx, cy), (cx, cy - 50)], fill=(40, 30, 30), width=6)                       # minute hand at 12
+    d.line([(cx, cy), (cx - 32 * 0.866, cy + 32 * 0.5)], fill=(40, 30, 30), width=9)       # hour hand at 8 -> 8:00 AM
     for dx in (-60, 60): d.ellipse([cx + dx - 32, cy - 128, cx + dx + 32, cy - 72], fill=(240, 90, 80), outline=(40, 30, 30), width=6)
     for k in range(3):   # ring lines
         a0 = -150 + k * 25; r = 130 + 10 * math.sin(t * 20)
