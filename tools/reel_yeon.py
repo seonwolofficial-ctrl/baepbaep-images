@@ -99,7 +99,20 @@ def scene(k, t, dur):
     ImageDraw.Draw(fr).text((40, 1590), "@baepbaep_official", font=GAEGU, fill=(200, 200, 200, 200))
     return fr
 
-DURS = [3.0, 3.2, 3.8, 2.6, 3.4, 3.6, 3.4]
+def hook(t, dur):    # first frame must already say what this is: no fade from black
+    fr = NIGHT.copy(); wall(fr, 1500, 0.8); flag(fr, 900, 1540, 560, t, (150, 30, 30), w=190)
+    z = 1.05 + 0.05 * t / dur; im = hero.resize((round(hero.width * z), round(hero.height * z)))
+    fr.alpha_composite(im, ((W - im.width) // 2 - 40, 1510 - im.height))
+    text(fr, "사극 보다가", 330, JUA(110), fill=(255, 255, 255), stroke=6)
+    text(fr, "장군 된 뱁새", 470, JUA(130), fill=(255, 214, 90), stroke=6)
+    ImageDraw.Draw(fr).text((40, 1590), "@baepbaep_official", font=GAEGU, fill=(200, 200, 200, 200))
+    return fr
+
+_scene = scene
+def scene(k, t, dur):
+    return hook(t, dur) if k == 0 else _scene(k - 1, t, dur)
+
+DURS = [1.8, 3.0, 3.2, 3.8, 2.6, 3.4, 3.6, 3.4]
 FADE = 0.6                     # crossfade length between the serious scenes
 proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
@@ -109,13 +122,11 @@ for i in range(round(total * FPS)):
     k = max(j for j in range(len(DURS)) if starts[j] <= t)
     lt = t - starts[k]
     fr = scene(k, lt, DURS[k])
-    if k == 0 and lt < 0.8:   # fade in from black
-        fr = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), fr, ease(lt / 0.8))
-    if 1 <= k <= 4 and lt < FADE:   # crossfade from the previous scene (scene 5 cuts with a white flash instead)
+    if 1 <= k <= 5 and lt < FADE:   # crossfade from the previous scene (the sofa reveal cuts with a white flash instead)
         prev = scene(k - 1, DURS[k - 1] - FADE + lt, DURS[k - 1])
         fr = Image.blend(prev, fr, ease(lt / FADE))
-    if k == 6 and lt < 0.4:
-        prev = scene(5, DURS[5] - 0.4 + lt, DURS[5]); fr = Image.blend(prev, fr, ease(lt / 0.4))
+    if k == 7 and lt < 0.4:
+        prev = scene(6, DURS[6] - 0.4 + lt, DURS[6]); fr = Image.blend(prev, fr, ease(lt / 0.4))
     if t > total - 0.6:       # gentle fade out at the end
         fr = Image.blend(fr, Image.new("RGBA", (W, H), (255, 255, 255, 255)), 0.0)
     rgb = fr.convert("RGB"); proc.stdin.write(rgb.tobytes())
