@@ -76,9 +76,10 @@ def forest(t, front_fan=False, nod=0.0):
     d = ImageDraw.Draw(fr)
     for x, _ in FAR: trunk(d, x, 0, FAR_GROUND + 6, 46, (150, 112, 82), (90, 66, 46))
     for i, (x, _) in enumerate(FRONT):
-        b = (FRONT_FAN if front_fan else FRONT_PEEK)[i]
+        b = FRONT_FAN[i] if (front_fan and i == 1) else FRONT_PEEK[i]   # only the gray speaker raises his fan
         dy = 3 * math.sin(t * 2 + i) - (abs(math.sin(t * 9)) * 10 if front_fan and i == 1 else 0)
-        fr.alpha_composite(b, (round(x + 165 - b.width / 2), round(GROUND - b.height + dy)))
+        sx = 70 if (front_fan and i == 1) else 0   # speaker leans out so the fan clears the trunk
+        fr.alpha_composite(b, (round(x + 165 + sx - b.width / 2), round(GROUND - b.height + dy)))
     d = ImageDraw.Draw(fr)
     for x, _ in FRONT: trunk(d, x, 0, GROUND + 10, 80, (126, 88, 58), (60, 40, 26))
     return fr
@@ -147,7 +148,7 @@ def s_hook(t):
 
 def s_whisper(t):
     fr = forest(t, front_fan=True)
-    bubble(fr, "요즘 김춘추가 수상하오", 600, 720, (860, 960), t - 0.2)
+    bubble(fr, "요즘 김춘추가 수상하오", 600, 720, (900, 1090), t - 0.2)
     return fr
 
 def s_agree(t):
