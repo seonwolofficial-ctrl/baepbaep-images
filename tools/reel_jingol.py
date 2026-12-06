@@ -41,7 +41,7 @@ BLUE, MINT, LAV, YEL, GRAY = (150, 196, 236), (150, 214, 184), (192, 172, 232), 
 PEEK = cutout(f"{SRC}/r_peek.png", 500)
 FAN = cutout(f"{SRC}/r_fan.png", 500)
 STAND = cutout(f"{SRC}/r_stand.png", 300)
-FSTAND = cutout(f"{SRC}/r_stand.png", 460)   # forest: standing at attention behind a too-thin tree
+FSTAND = cutout(f"{SRC}/casual_stand.png", 460)   # forest: everyday clothes, standing at attention behind a too-thin tree
 DEER = cutout(f"{SRC}/deer.png", 340)
 
 def small(im, s): return im.resize((round(im.width * s), round(im.height * s)))
@@ -73,16 +73,16 @@ def forest(t, front_fan=False, nod=0.0):
     fr = FOREST.copy()
     for i, (x, _) in enumerate(FAR):
         dy = -abs(math.sin(t * 7 + i)) * 16 * nod + 2 * math.sin(t * 2 + i)
-        b = FAR_BIRDS[i]; fr.alpha_composite(b, (round(x + 45 - b.width / 2), round(FAR_GROUND - b.height + dy)))
+        b = FAR_BIRDS[i]; fr.alpha_composite(b, (round(x + 62 - b.width / 2), round(FAR_GROUND - b.height + dy)))
     d = ImageDraw.Draw(fr)
-    for x, _ in FAR: trunk(d, x, 0, FAR_GROUND + 6, 22, (150, 112, 82), (90, 66, 46))
+    for x, _ in FAR: trunk(d, x, 0, FAR_GROUND + 6, 30, (150, 112, 82), (90, 66, 46))
     for i, (x, _) in enumerate(FRONT):
         b = FRONT_PEEK[i]   # same drawing throughout: no sudden beard or fan
         dy = 3 * math.sin(t * 2 + i) - (abs(math.sin(t * 9)) * 10 if front_fan and i == 1 else 0)
         sx = 40 if (front_fan and i == 1) else 0   # speaker leans out a little while talking
-        fr.alpha_composite(b, (round(x + 95 + sx - b.width / 2), round(GROUND - b.height + dy)))
+        fr.alpha_composite(b, (round(x + 135 + sx - b.width / 2), round(GROUND - b.height + dy)))
     d = ImageDraw.Draw(fr)
-    for x, _ in FRONT: trunk(d, x, 0, GROUND + 10, 40, (126, 88, 58), (60, 40, 26))
+    for x, _ in FRONT: trunk(d, x, 0, GROUND + 10, 58, (126, 88, 58), (60, 40, 26))
     return fr
 
 # ---------- palace ----------
