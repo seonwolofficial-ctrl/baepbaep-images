@@ -85,7 +85,7 @@ def subway(t):
 
 BED, BED_WARM, BATH, DOOR = bedroom(), bedroom(True), bathroom(), entrance()
 IM = [cutout(f"{SRC}/b0{i}.png", 760) for i in range(8)]
-IM[1] = cutout(f"{SRC}/b01.png", 900)   # flat lump is wider than Lv.2; match head size
+IM[1] = cutout(f"{SRC}/b01.png", 690)   # match Lv.2 lump size
 
 def text(fr, s, y, size, fill=(255, 255, 255), a=1.0, stroke=7, scale=1.0):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
