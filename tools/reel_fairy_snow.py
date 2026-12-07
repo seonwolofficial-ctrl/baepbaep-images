@@ -14,8 +14,8 @@ NINE = os.environ.get("NINE") == "1"
 SRC = f"{ROOT}/posts/fairy_snow" + ("9" if NINE else "") + ("_en" if LANG == "en" else "")
 OUT = f"{ROOT}/posts/reels/reel_fairy_snow" + ("9" if NINE else "") + ("_en" if LANG == "en" else "") + ".mp4"
 TXT = {
-    "ko": ("눈사람이 녹던 날", "뱁새가 챙긴 한 가지", "뱁뱁이의 겨울 동화", "다시 만나서 반가워"),
-    "en": ("The day my snowman melted,", "I kept one thing.", "A Winter Tale by BAEPBAEP", "See You Again"),
+    "ko": ("친구는 봄에 떠났고", "뱁새는 겨울을 기다렸다", "뱁뱁이의 겨울 동화", "다시 만나서 반가워"),
+    "en": ("His friend left in spring.", "The little bird waited for winter.", "A Winter Tale by BAEPBAEP", "See You Again"),
 }[LANG]
 FONTS = "/home/claude/fonts"
 W, H, FPS = 1080, 1920, 30
@@ -26,7 +26,7 @@ HOLD = [6.5, 5.2, 5.4, 5.4, 4.6, 5.4, 5.0, 7.0] if not NINE else [6.5, 5.2, 5.4,
 TURN = 1.6                                          # 넘기는 시간
 HOOK = 2.6                                          # 훅 문구가 보이는 시간
 
-TITLE = ImageFont.truetype(f"{FONTS}/Jua-Regular.ttf", 66 if os.environ.get("LANG_OUT") != "en" else 60)
+TITLE = ImageFont.truetype(f"{FONTS}/Jua-Regular.ttf", 66 if os.environ.get("LANG_OUT") != "en" else 54)
 SMALL = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 34)
 BOOK = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 62)
 
