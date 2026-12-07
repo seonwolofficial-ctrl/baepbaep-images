@@ -16,12 +16,13 @@ TEXT = [
     (None, "dark", None),
     ("친구가 남긴 걸\n하나씩 둥지로 옮겼다", "dark", None),
     ("겨울은 다시 올 거야", "dark", None),
-    ("다시 만나서 반가워!", "dark", "(코는 새로 구함)"),
+    ("다시 만나서 반가워!", "dark", "코는 새로 구했어"),
 ]
 
 TXT_FONT = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 64)
 STAMP_FONT = ImageFont.truetype(f"{FONTS}/Gaegu-Bold.ttf", 32)
-SUB_FONT = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 38)
+SUB_FONT = ImageFont.truetype(f"{FONTS}/Gaegu-Bold.ttf", 50)
+SUB_POS = (800, 455, 5)  # 8장 작은 글씨: 뱁뱁이 머리 위(가운데 x, y, 기울기) — 뱁뱁이가 하는 말처럼
 
 
 def fit(im):
@@ -58,12 +59,16 @@ def text_layer(txt, mode, sub=None, dx=0):
     layer.alpha_composite(g)
     d.multiline_text((x, y), txt, font=TXT_FONT, fill=fill, spacing=22, align="center")
     if sub:
-        sb = d.textbbox((0, 0), sub, font=SUB_FONT)
-        sx, sy = (W - (sb[2] - sb[0])) // 2 + dx, y + (bbox[3] - bbox[1]) + 34
-        g2 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(g2).text((sx, sy), sub, font=SUB_FONT, fill=glow, stroke_width=8, stroke_fill=glow)
-        layer.alpha_composite(g2.filter(ImageFilter.GaussianBlur(7)))
-        ImageDraw.Draw(layer).text((sx, sy), sub, font=SUB_FONT, fill=fill)
+        cx, cy, ang = SUB_POS
+        sb = ImageDraw.Draw(layer).textbbox((0, 0), sub, font=SUB_FONT)
+        tw2, th2 = sb[2] - sb[0] + 60, sb[3] - sb[1] + 60
+        t = Image.new("RGBA", (tw2, th2), (0, 0, 0, 0))
+        g2 = Image.new("RGBA", (tw2, th2), (0, 0, 0, 0))
+        ImageDraw.Draw(g2).text((30 - sb[0], 30 - sb[1]), sub, font=SUB_FONT, fill=glow, stroke_width=8, stroke_fill=glow)
+        t.alpha_composite(g2.filter(ImageFilter.GaussianBlur(7)))
+        ImageDraw.Draw(t).text((30 - sb[0], 30 - sb[1]), sub, font=SUB_FONT, fill=fill)
+        t = t.rotate(ang, expand=True, resample=Image.BICUBIC)
+        layer.alpha_composite(t, (cx - t.width // 2, cy - t.height // 2))
     return layer
 
 
