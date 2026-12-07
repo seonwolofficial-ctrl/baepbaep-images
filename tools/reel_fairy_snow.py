@@ -19,16 +19,16 @@ TXT = {
 }[LANG]
 FONTS = "/home/claude/fonts"
 W, H, FPS = 1080, 1920, 30
-PW, PH = 1000, 1250                # 페이지 크기(4:5)
-PX, PY = (W - PW) // 2, 300        # 페이지 위치(아래 360px는 앱 버튼 자리)
+PW, PH = 800, 1000                 # 페이지 크기(4:5) — 키 큰 폰에서 좌우가 잘려도 안전하게
+PX, PY = (W - PW) // 2, 470        # 위 ~250px 앱 상단바, 아래 ~450px 캡션·버튼 자리 비움
 
 HOLD = [6.5, 5.2, 5.4, 5.4, 4.6, 5.4, 5.0, 7.0] if not NINE else [6.5, 5.2, 5.4, 5.4, 4.6, 5.2, 5.2, 4.6, 7.0]   # 장별 머무는 시간(1장은 훅 포함)
 TURN = 1.6                                          # 넘기는 시간
 HOOK = 2.6                                          # 훅 문구가 보이는 시간
 
-TITLE = ImageFont.truetype(f"{FONTS}/Jua-Regular.ttf", 76 if os.environ.get("LANG_OUT") != "en" else 70)
-SMALL = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 38)
-BOOK = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 72)
+TITLE = ImageFont.truetype(f"{FONTS}/Jua-Regular.ttf", 66 if os.environ.get("LANG_OUT") != "en" else 60)
+SMALL = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 34)
+BOOK = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 62)
 
 pages = [Image.open(f"{SRC}/{i:02d}.jpg").convert("RGB").resize((PW, PH), Image.LANCZOS) for i in range(1, (10 if NINE else 9))]
 
@@ -74,13 +74,13 @@ def band(t):
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     if t < HOOK:
-        text_center(d, 48, TXT[0], TITLE, (92, 60, 70), (255, 250, 244))
-        text_center(d, 146, TXT[1], TITLE, (214, 96, 104), (255, 250, 244))
+        text_center(d, 268, TXT[0], TITLE, (92, 60, 70), (255, 250, 244))
+        text_center(d, 352, TXT[1], TITLE, (214, 96, 104), (255, 250, 244))
     else:
         a = min(1, (t - HOOK) / 0.8)
         al = int(255 * a)
-        text_center(d, 62, TXT[2], SMALL, (176, 120, 120, al))
-        text_center(d, 120, TXT[3], BOOK, (96, 64, 72, al))
+        text_center(d, 290, TXT[2], SMALL, (176, 120, 120, al))
+        text_center(d, 340, TXT[3], BOOK, (96, 64, 72, al))
     return layer
 
 
