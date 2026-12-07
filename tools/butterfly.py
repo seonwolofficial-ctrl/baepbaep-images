@@ -51,3 +51,30 @@ if __name__ == "__main__":
     b = butterfly(size=int(sys.argv[5]) if len(sys.argv) > 5 else 92)
     base.alpha_composite(b, (x - b.width // 2, y - b.height // 2))
     base.convert("RGB").save(out)
+
+
+def trail(base, x, y, length=92, amp=7, seed=9):
+    """나비 뒤(왼쪽 아래)로 물결표 같은 작은 비행 자국 두 토막."""
+    import math
+    S = 4
+    W, H = base.size
+    layer = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    ux, uy = -0.80, 0.60                      # 뒤쪽 방향(왼쪽 아래)
+    px, py = -uy, ux                          # 수직 방향
+    for t0, t1 in ((0.0, 0.42), (0.58, 1.0)):
+        pts = []
+        for k in range(41):
+            t = t0 + (t1 - t0) * k / 40
+            a = amp * (1 - 0.35 * t) * math.sin(2 * math.pi * 2.0 * t)
+            pts.append(((x + ux * length * t + px * a) * S, (y + uy * length * t + py * a) * S))
+        d.line(pts, fill=(255, 255, 250, 235), width=int(4.2 * S), joint="curve")
+        for p in (pts[0], pts[-1]):
+            r = 2.1 * S
+            d.ellipse((p[0] - r, p[1] - r, p[0] + r, p[1] + r), fill=(255, 255, 250, 235))
+    layer = layer.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.5))
+    rng = np.random.default_rng(seed)
+    a = np.asarray(layer).astype(float)
+    g = rng.random((H, W))
+    a[..., 3] *= 0.72 + 0.28 * g
+    base.alpha_composite(Image.fromarray(a.astype(np.uint8), "RGBA"))
