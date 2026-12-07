@@ -54,7 +54,7 @@ def bird(fr, rot=0.0, sq=1.0, dx=0, dy=0, scale=1.25):
     fr.alpha_composite(pad, (W // 2 - im.width + round(dx), 1560 - im.height + round(dy)))
 
 BPM = 112; BEAT = 60 / BPM
-DUR = 9.0
+DUR = 12.0
 proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
 for i in range(round(DUR * FPS)):
@@ -64,13 +64,13 @@ for i in range(round(DUR * FPS)):
         bird(fr, rot=4 * math.sin(t * 18), dy=-hop)
         text(fr, "잠깐만요", 300, 130)
         text(fr, "1초만요!", 460, 150, fill=(255, 214, 90))
-    elif t < 5.4:  # the ask, swaying on the beat
+    elif t < 7.6:  # the ask, swaying on the beat
         lt = t - 1.6; ph = (lt / BEAT) % 1
         bird(fr, rot=6 * math.sin(lt / BEAT * math.pi), sq=1 - 0.04 * math.exp(-ph * 6))
         text(fr, "팔로우해 주면", 300, 110, a=ease(lt / 0.3), scale=0.85 + 0.15 * back(lt / 0.35))
         text(fr, "매일 당신 편 들어 드림", 440, 86, fill=(255, 214, 90), a=ease((lt - 0.5) / 0.3), scale=0.85 + 0.15 * back((lt - 0.5) / 0.35))
     else:          # the warm ending: hearts float up, a thank-you line
-        lt = t - 5.4
+        lt = t - 7.6
         bird(fr, rot=3 * math.sin(lt * 4), dy=-abs(math.sin(lt * 5)) * 12)
         text(fr, "팔로우해 주면", 300, 110)
         text(fr, "매일 당신 편 들어 드림", 440, 86, fill=(255, 214, 90))
