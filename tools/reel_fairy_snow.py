@@ -14,14 +14,15 @@ OUT = f"{ROOT}/posts/reels/reel_fairy_snow.mp4"
 FONTS = "/home/claude/fonts"
 W, H, FPS = 1080, 1920, 30
 PW, PH = 1000, 1250                # 페이지 크기(4:5)
-PX, PY = (W - PW) // 2, 280        # 페이지 위치(아래 360px는 앱 버튼 자리)
+PX, PY = (W - PW) // 2, 300        # 페이지 위치(아래 360px는 앱 버튼 자리)
 
-HOLD = [3.6, 3.2, 3.4, 3.4, 3.0, 3.2, 3.2, 4.2]   # 장별 머무는 시간
-TURN = 0.8                                          # 넘기는 시간
-HOOK = 1.8                                          # 훅 문구가 보이는 시간
+HOLD = [6.5, 5.2, 5.4, 5.4, 4.6, 5.4, 5.0, 7.0]   # 장별 머무는 시간(1장은 훅 포함)
+TURN = 1.6                                          # 넘기는 시간
+HOOK = 2.6                                          # 훅 문구가 보이는 시간
 
 TITLE = ImageFont.truetype(f"{FONTS}/Jua-Regular.ttf", 76)
-SMALL = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 44)
+SMALL = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 38)
+BOOK = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 72)
 
 pages = [Image.open(f"{SRC}/{i:02d}.jpg").convert("RGB").resize((PW, PH), Image.LANCZOS) for i in range(1, 9)]
 
@@ -63,15 +64,17 @@ def text_center(d, y, s, font, fill, glow=None):
 
 
 def band(t):
-    """페이지 위 띠: 처음엔 훅, 그다음엔 작은 제목."""
+    """페이지 위 띠: 처음엔 훅, 그다음엔 그림책 제목."""
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     if t < HOOK:
-        text_center(d, 40, "눈사람 친구가 녹으면", TITLE, (92, 60, 70), (255, 250, 244))
-        text_center(d, 132, "뱁새는 어떻게 할까", TITLE, (214, 96, 104), (255, 250, 244))
+        text_center(d, 48, "녹아 버린 친구를", TITLE, (92, 60, 70), (255, 250, 244))
+        text_center(d, 146, "다시 만나는 방법", TITLE, (214, 96, 104), (255, 250, 244))
     else:
-        a = min(1, (t - HOOK) / 0.4)
-        text_center(d, 120, "다시 만나서 반가워", SMALL, (120, 90, 96, int(255 * a)))
+        a = min(1, (t - HOOK) / 0.8)
+        al = int(255 * a)
+        text_center(d, 62, "뱁뱁이의 겨울 동화", SMALL, (176, 120, 120, al))
+        text_center(d, 120, "다시 만나서 반가워", BOOK, (96, 64, 72, al))
     return layer
 
 
@@ -81,7 +84,7 @@ def turn_frame(cur, nxt, p):
     ang = ease * math.pi / 2
     canvas = nxt.copy()
     w = PW * math.cos(ang)
-    lift = PH * 0.10 * math.sin(ang)            # 오른쪽 끝이 다가오며 커 보이는 원근
+    lift = PH * 0.045 * math.sin(ang)            # 오른쪽 끝이 다가오며 커 보이는 원근
     # 다음 장 위 그림자(넘어가는 종이 아래)
     sh = np.zeros((PH, PW), float)
     edge = max(w, 1)
@@ -91,7 +94,7 @@ def turn_frame(cur, nxt, p):
     sh += (xs < edge)[None, :] * 0.10 * math.sin(ang)
     arr = np.asarray(canvas).astype(float) * (1 - sh[..., None])
     canvas = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
-    if w > 2:
+    if w > 10:
         # 접히는 장: 원근 변형(왼쪽 변 고정, 오른쪽 변이 좁아지고 위아래로 벌어짐)
         quad_dst = [(0, 0), (0, PH), (w, PH + lift), (w, -lift)]
         # PIL QUAD는 출력 좌표마다 입력 사각형 네 꼭짓점을 받으므로 역방향 사상
