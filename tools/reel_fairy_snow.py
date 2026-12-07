@@ -14,8 +14,8 @@ NINE = os.environ.get("NINE") == "1"
 SRC = f"{ROOT}/posts/fairy_snow" + ("9" if NINE else "") + ("_en" if LANG == "en" else "")
 OUT = f"{ROOT}/posts/reels/reel_fairy_snow" + ("9" if NINE else "") + ("_en" if LANG == "en" else "") + ".mp4"
 TXT = {
-    "ko": ("친구는 봄에 떠났고", "뱁새는 겨울을 기다렸다", "뱁뱁이의 겨울 동화", "다시 만나서 반가워"),
-    "en": ("His friend left in spring.", "The little bird waited for winter.", "A Winter Tale by BAEPBAEP", "See You Again"),
+    "ko": ("이 작은 새가", "다음 겨울까지 지킨 것", "뱁뱁이의 겨울 동화", "다시 만나서 반가워"),
+    "en": ("What this tiny bird", "kept safe until next winter", "A Winter Tale by BAEPBAEP", "See You Again"),
 }[LANG]
 FONTS = "/home/claude/fonts"
 W, H, FPS = 1080, 1920, 30
