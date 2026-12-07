@@ -10,10 +10,11 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANG = os.environ.get("LANG_OUT", "ko")
-SRC = f"{ROOT}/posts/fairy_snow" + ("_en" if LANG == "en" else "")
-OUT = f"{ROOT}/posts/reels/reel_fairy_snow" + ("_en" if LANG == "en" else "") + ".mp4"
+NINE = os.environ.get("NINE") == "1"
+SRC = f"{ROOT}/posts/fairy_snow" + ("9" if NINE else "") + ("_en" if LANG == "en" else "")
+OUT = f"{ROOT}/posts/reels/reel_fairy_snow" + ("9" if NINE else "") + ("_en" if LANG == "en" else "") + ".mp4"
 TXT = {
-    "ko": ("녹아 버린 친구를", "다시 만나는 방법", "뱁뱁이의 겨울 동화", "다시 만나서 반가워"),
+    "ko": ("눈사람이 녹던 날", "뱁새가 챙긴 한 가지", "뱁뱁이의 겨울 동화", "다시 만나서 반가워"),
     "en": ("The day my snowman melted,", "I kept one thing.", "A Winter Tale by BAEPBAEP", "See You Again"),
 }[LANG]
 FONTS = "/home/claude/fonts"
@@ -21,7 +22,7 @@ W, H, FPS = 1080, 1920, 30
 PW, PH = 1000, 1250                # 페이지 크기(4:5)
 PX, PY = (W - PW) // 2, 300        # 페이지 위치(아래 360px는 앱 버튼 자리)
 
-HOLD = [6.5, 5.2, 5.4, 5.4, 4.6, 5.4, 5.0, 7.0]   # 장별 머무는 시간(1장은 훅 포함)
+HOLD = [6.5, 5.2, 5.4, 5.4, 4.6, 5.4, 5.0, 7.0] if not NINE else [6.5, 5.2, 5.4, 5.4, 4.6, 5.2, 5.2, 4.6, 7.0]   # 장별 머무는 시간(1장은 훅 포함)
 TURN = 1.6                                          # 넘기는 시간
 HOOK = 2.6                                          # 훅 문구가 보이는 시간
 
@@ -29,7 +30,7 @@ TITLE = ImageFont.truetype(f"{FONTS}/Jua-Regular.ttf", 76 if os.environ.get("LAN
 SMALL = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 38)
 BOOK = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 72)
 
-pages = [Image.open(f"{SRC}/{i:02d}.jpg").convert("RGB").resize((PW, PH), Image.LANCZOS) for i in range(1, 9)]
+pages = [Image.open(f"{SRC}/{i:02d}.jpg").convert("RGB").resize((PW, PH), Image.LANCZOS) for i in range(1, (10 if NINE else 9))]
 
 
 def background():

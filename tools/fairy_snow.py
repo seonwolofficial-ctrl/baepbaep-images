@@ -94,9 +94,17 @@ def stamp(im, mode):
     im.alpha_composite(layer)
 
 
+FILES = [f"s{i}.png" for i in range(1, 9)]
+if os.environ.get("NINE") == "1":
+    # 9장판: 6장 뒤에 여름(겨울은 다시 올 거야), 가을은 글 없이
+    FILES = ["s1.png", "s2.png", "s3.png", "s4.png", "s5.png", "s6.png", "summer_butterfly.png", "s7.png", "s8.png"]
+    TEXT = TEXT[:6] + [TEXT[6], (None, "dark", None), TEXT[7]]
+    OUT = OUT.replace("fairy_snow", "fairy_snow9")
+    DX = {3: DX.get(3, 0)}
+
 os.makedirs(OUT, exist_ok=True)
 for i, (txt, mode, sub) in enumerate(TEXT, 1):
-    im = fit(Image.open(f"{SRC}/s{i}.png")).convert("RGBA")
+    im = fit(Image.open(f"{SRC}/{FILES[i - 1]}")).convert("RGBA")
     im.alpha_composite(text_layer(txt, mode, sub, DX.get(i, 0)))
     stamp(im, mode)
     im.convert("RGB").save(f"{OUT}/{i:02d}.jpg", quality=92)
