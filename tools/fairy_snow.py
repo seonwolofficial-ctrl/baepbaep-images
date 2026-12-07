@@ -19,7 +19,21 @@ TEXT = [
     ("다시 만나서 반가워!", "dark", "코는 새로 구했어"),
 ]
 
-TXT_FONT = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 64)
+TEXT_EN = [
+    ("On the first snowy day,\nI made a friend.", "dark", None),
+    ("Every evening,\nwe watched the sunset together.", "dark", None),
+    ("My friend was cold,\nbut somehow warm.", "light", None),
+    ("For the first time,\nI didn't want it to get warmer.", "dark", None),
+    (None, "dark", None),
+    ("I carried home\nwhat my friend left behind.", "dark", None),
+    ("Winter will come again.", "dark", None),
+    ("Nice to see you again!", "dark", "Got you a new nose."),
+]
+LANG = os.environ.get("LANG_OUT", "ko")
+if LANG == "en":
+    TEXT, OUT = TEXT_EN, f"{ROOT}/posts/fairy_snow_en"
+
+TXT_FONT = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 58 if LANG == "en" else 64)
 STAMP_FONT = ImageFont.truetype(f"{FONTS}/Gaegu-Bold.ttf", 32)
 SUB_FONT = ImageFont.truetype(f"{FONTS}/Gaegu-Bold.ttf", 50)
 SUB_POS = (800, 455, 5)  # 8장 작은 글씨: 뱁뱁이 머리 위(가운데 x, y, 기울기) — 뱁뱁이가 하는 말처럼
@@ -38,7 +52,7 @@ def fit(im):
     return im.crop((0, y, W, y + H))
 
 
-DX = {3: -75, 7: 105}  # 달·단풍잎을 피해 글자를 옆으로
+DX = {3: -75, 7: 105} if os.environ.get("LANG_OUT", "ko") != "en" else {3: -150, 7: 105}  # 달·단풍잎을 피해 글자를 옆으로
 
 
 def text_layer(txt, mode, sub=None, dx=0):

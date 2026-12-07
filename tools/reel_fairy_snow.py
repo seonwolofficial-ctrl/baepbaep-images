@@ -9,8 +9,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = f"{ROOT}/posts/fairy_snow"
-OUT = f"{ROOT}/posts/reels/reel_fairy_snow.mp4"
+LANG = os.environ.get("LANG_OUT", "ko")
+SRC = f"{ROOT}/posts/fairy_snow" + ("_en" if LANG == "en" else "")
+OUT = f"{ROOT}/posts/reels/reel_fairy_snow" + ("_en" if LANG == "en" else "") + ".mp4"
+TXT = {
+    "ko": ("녹아 버린 친구를", "다시 만나는 방법", "뱁뱁이의 겨울 동화", "다시 만나서 반가워"),
+    "en": ("The day my snowman melted,", "I kept one thing.", "A Winter Tale by BAEPBAEP", "See You Again"),
+}[LANG]
 FONTS = "/home/claude/fonts"
 W, H, FPS = 1080, 1920, 30
 PW, PH = 1000, 1250                # 페이지 크기(4:5)
@@ -20,7 +25,7 @@ HOLD = [6.5, 5.2, 5.4, 5.4, 4.6, 5.4, 5.0, 7.0]   # 장별 머무는 시간(1장
 TURN = 1.6                                          # 넘기는 시간
 HOOK = 2.6                                          # 훅 문구가 보이는 시간
 
-TITLE = ImageFont.truetype(f"{FONTS}/Jua-Regular.ttf", 76)
+TITLE = ImageFont.truetype(f"{FONTS}/Jua-Regular.ttf", 76 if os.environ.get("LANG_OUT") != "en" else 70)
 SMALL = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 38)
 BOOK = ImageFont.truetype(f"{FONTS}/GowunDodum-Regular.ttf", 72)
 
@@ -68,13 +73,13 @@ def band(t):
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     if t < HOOK:
-        text_center(d, 48, "녹아 버린 친구를", TITLE, (92, 60, 70), (255, 250, 244))
-        text_center(d, 146, "다시 만나는 방법", TITLE, (214, 96, 104), (255, 250, 244))
+        text_center(d, 48, TXT[0], TITLE, (92, 60, 70), (255, 250, 244))
+        text_center(d, 146, TXT[1], TITLE, (214, 96, 104), (255, 250, 244))
     else:
         a = min(1, (t - HOOK) / 0.8)
         al = int(255 * a)
-        text_center(d, 62, "뱁뱁이의 겨울 동화", SMALL, (176, 120, 120, al))
-        text_center(d, 120, "다시 만나서 반가워", BOOK, (96, 64, 72, al))
+        text_center(d, 62, TXT[2], SMALL, (176, 120, 120, al))
+        text_center(d, 120, TXT[3], BOOK, (96, 64, 72, al))
     return layer
 
 
