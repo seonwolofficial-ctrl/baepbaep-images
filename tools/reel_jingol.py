@@ -41,10 +41,13 @@ BLUE, MINT, LAV, YEL, GRAY = (150, 196, 236), (150, 214, 184), (192, 172, 232), 
 PEEK = cutout(f"{SRC}/r_peek.png", 500)
 FAN = cutout(f"{SRC}/r_fan.png", 500)
 STAND = cutout(f"{SRC}/r_stand.png", 300)
-CASUAL = {k: cutout(f"{SRC}/casual_{k}.png", 460) for k in ("c1", "c2", "c3", "c4")}   # forest: noble everyday clothes, each a little different, standing at attention
-DEER = cutout(f"{SRC}/deer.png", 340)
-
 def small(im, s): return im.resize((round(im.width * s), round(im.height * s)))
+def ball_cx(im):
+    """몸통(공) 가운데 x: 옷·꼬리 폭이 달라도 새를 같은 자리에 세우려고 쓴다."""
+    al = np.asarray(im)[..., 3]; xs = np.where(al[int(al.shape[0] * 0.35)] > 128)[0]
+    return (xs.min() + xs.max()) / 2
+CASUAL = {k: small(cutout(f"{SRC}/casual_{k}.png"), 0.64) for k in ("c1", "c2", "c3", "c4")}   # forest: noble everyday clothes, each a little different, standing at attention
+DEER = cutout(f"{SRC}/deer.png", 340)
 
 # ---------- forest: far birds + far trunks, then front birds + front trunks ----------
 GROUND = 1500
@@ -73,14 +76,14 @@ def forest(t, front_fan=False, nod=0.0):
     fr = FOREST.copy()
     for i, (x, _, _v) in enumerate(FAR):
         dy = -abs(math.sin(t * 7 + i)) * 16 * nod + 2 * math.sin(t * 2 + i)
-        b = FAR_BIRDS[i]; fr.alpha_composite(b, (round(x + 62 - b.width / 2), round(FAR_GROUND - b.height + dy)))
+        b = FAR_BIRDS[i]; fr.alpha_composite(b, (round(x + 38 - ball_cx(b)), round(FAR_GROUND - b.height + dy)))
     d = ImageDraw.Draw(fr)
     for x, _, _v in FAR: trunk(d, x, 0, FAR_GROUND + 6, 30, (150, 112, 82), (90, 66, 46))
     for i, (x, _, _v) in enumerate(FRONT):
         b = FRONT_PEEK[i]   # same drawing throughout: no sudden beard or fan
         dy = 3 * math.sin(t * 2 + i) - (abs(math.sin(t * 9)) * 10 if front_fan and i == 1 else 0)
         sx = 40 if (front_fan and i == 1) else 0   # speaker leans out a little while talking
-        fr.alpha_composite(b, (round(x + 135 + sx - b.width / 2), round(GROUND - b.height + dy)))
+        fr.alpha_composite(b, (round(x + 85 + sx - ball_cx(b)), round(GROUND - b.height + dy)))
     d = ImageDraw.Draw(fr)
     for x, _, _v in FRONT: trunk(d, x, 0, GROUND + 10, 58, (126, 88, 58), (60, 40, 26))
     return fr
