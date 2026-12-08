@@ -155,10 +155,10 @@ def whisper(lines):
     return f
 
 def s_agree(t):
-    """멀리 선 진골들: 맞소 / 맞소 / 부럽소 → 앞의 뱁뱁이가 되묻는다."""
+    """멀리 선 진골들: 맞소 / 맞소 / 대단하오 → 앞의 뱁뱁이가 되묻는다."""
     fr = forest(t, nod=1.0)
-    for j, ((x, _, _v), word) in enumerate(zip(FAR[:3], ("맞소", "맞소", "부럽소"))):
-        bubble(fr, word, x + 40, 640 - 40 * (j % 2), (x + 40, 760), t - 0.15 - 0.3 * j, size=46)
+    for j, ((x, _, _v), word) in enumerate(zip(FAR[:3], ("맞소", "맞소", "대단하오"))):
+        bubble(fr, word, min(x + 40, 850), 640 - 40 * (j % 2), (x + 40, 760), t - 0.15 - 0.3 * j, size=46)
     bubble(fr, "...방금 누구요", 420, 930, (400, 1080), t - 1.7, size=54)
     return fr
 
@@ -171,7 +171,7 @@ def s_deer(t):
 
 def s_card(t):
     fr = Image.new("RGBA", (W, H), (30, 26, 30, 255))
-    text(fr, "다음 날, 화백회의", H // 2 - 80, 110, a=ease(t / 0.2), scale=0.9 + 0.1 * back(t / 0.3))
+    text(fr, "다음 날, 선덕여왕 앞", H // 2 - 80, 110, a=ease(t / 0.2), scale=0.9 + 0.1 * back(t / 0.3))
     return fr
 
 def s_court(t):
@@ -187,7 +187,7 @@ def slander(i, lines):
     return f
 
 def s_king(t):
-    """화면 밖 임금의 한마디(금색 말풍선) → 진골들 말문이 막힘."""
+    """화면 밖 선덕여왕의 한마디(금색 말풍선) → 진골들 말문이 막힘."""
     fr = palace(t)
     k = back((t - 0.2) / 0.3)
     if k > 0.01:
@@ -225,10 +225,10 @@ def s_result(t):
 
 SCENES = [(1.8, s_hook),
           (3.0, whisper("요즘 김춘추가 수상하오")),
-          (3.0, whisper(["당나라를 제 집처럼", "드나들지 않소"])),
+          (3.0, whisper(["연개소문을 만나고도", "멀쩡히 돌아왔소"])),
           (3.8, s_agree), (3.0, s_deer), (1.2, s_card), (2.0, s_court),
-          (3.0, slander(1, ["김춘추가 당나라를", "너무 자주 가옵니다"])),
-          (3.0, slander(3, ["황제랑 밥도", "먹었다 하옵니다"])),
+          (3.0, slander(1, ["김춘추가 고구려에", "다녀왔사옵니다"])),
+          (3.0, slander(3, ["연개소문이랑 독대도", "했다 하옵니다"])),
           (3.0, slander(4, ["기념품은 하나도", "안 돌렸사옵니다"])),
           (3.0, slander(2, ["그리고 저희보다", "인기가 많사옵니다"])),
           (3.2, s_king), (4.0, s_end), (3.0, s_result)]
