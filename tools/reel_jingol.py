@@ -147,24 +147,31 @@ def s_hook(t):
     text(fr, "신라 진골들", 330, 120); text(fr, "회의하는 법", 470, 130, fill=(255, 214, 90))
     return fr
 
-def s_whisper(t):
-    fr = forest(t, front_fan=True)
-    bubble(fr, "요즘 김춘추가 수상하오", 600, 720, (900, 1090), t - 0.2)
-    return fr
+def whisper(lines):
+    def f(t):
+        fr = forest(t, front_fan=True)
+        bubble(fr, lines, 600, 720, (900, 1090), t - 0.2)
+        return fr
+    return f
 
 def s_agree(t):
+    """멀리 선 진골들: 맞소 / 맞소 / 부럽소 → 앞의 뱁뱁이가 되묻는다."""
     fr = forest(t, nod=1.0)
-    for j, (x, _, _v) in enumerate(FAR[:3]):
-        bubble(fr, "맞소", x + 40, 640 - 40 * (j % 2), (x + 40, 760), t - 0.15 - 0.25 * j, size=46)
-    e = ease((t - 0.9) / 0.6)
-    if t > 0.9:
-        fr.alpha_composite(DEER, (round(W + 40 - 360 * e), H - 130 - DEER.height))
-        bubble(fr, "...다 보이는데요", 700, 1360, (880, 1560), t - 1.5, size=54)
+    for j, ((x, _, _v), word) in enumerate(zip(FAR[:3], ("맞소", "맞소", "부럽소"))):
+        bubble(fr, word, x + 40, 640 - 40 * (j % 2), (x + 40, 760), t - 0.15 - 0.3 * j, size=46)
+    bubble(fr, "...방금 누구요", 420, 930, (400, 1080), t - 1.7, size=54)
+    return fr
+
+def s_deer(t):
+    fr = forest(t)
+    e = ease(t / 0.6)
+    fr.alpha_composite(DEER, (round(W + 40 - 360 * e), H - 130 - DEER.height))
+    bubble(fr, ["저기...", "다 보이는데요"], 690, 1310, (880, 1560), t - 0.6, size=54)
     return fr
 
 def s_card(t):
     fr = Image.new("RGBA", (W, H), (30, 26, 30, 255))
-    text(fr, "다음 날, 궁궐", H // 2 - 80, 120, a=ease(t / 0.2), scale=0.9 + 0.1 * back(t / 0.3))
+    text(fr, "다음 날, 화백회의", H // 2 - 80, 110, a=ease(t / 0.2), scale=0.9 + 0.1 * back(t / 0.3))
     return fr
 
 def s_court(t):
@@ -178,6 +185,23 @@ def slander(i, lines):
         bubble(fr, lines, W // 2, 560, (W // 2, 820), t - 0.4, size=60)
         return fr
     return f
+
+def s_king(t):
+    """화면 밖 임금의 한마디(금색 말풍선) → 진골들 말문이 막힘."""
+    fr = palace(t)
+    k = back((t - 0.2) / 0.3)
+    if k > 0.01:
+        d = ImageDraw.Draw(fr); f = JUA(round(64 * k)); cx, cy = W // 2, 560
+        lines = ["...그래서", "죄가 무엇이오?"]
+        w = max(d.textlength(l, font=f) for l in lines) + 90 * k; lh = 80 * k; h = lh * 2 + 50 * k
+        d.polygon([(cx - 26, cy - h / 2 + 8), (cx + 26, cy - h / 2 + 8), (cx, cy - h / 2 - 90 * k)], fill=(255, 244, 200), outline=(150, 110, 50))
+        d.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], radius=round(34 * k), fill=(255, 244, 200), outline=(150, 110, 50), width=7)
+        d.polygon([(cx - 19, cy - h / 2 + 10), (cx + 19, cy - h / 2 + 10), (cx, cy - h / 2 - 20 * k)], fill=(255, 244, 200))
+        for j, l in enumerate(lines):
+            d.text((cx, cy - h / 2 + 25 * k + lh * (j + 0.5)), l, font=f, fill=(90, 60, 20), anchor="mm")
+    for j, i in enumerate((1, 2, 3)):
+        bubble(fr, "...", ROW[i][0], 1090, (ROW[i][0], 1180), t - 1.5 - 0.15 * j, size=44)
+    return fr
 
 def s_end(t):
     fr = palace(t, away=True)
@@ -193,12 +217,22 @@ def chorus(fr, t):
         cy = 1000 if j % 2 == 0 else 820
         bubble(fr, "참수하라!", cx, cy, (x, 1180), t - 0.12 * j, size=50)
 
-SCENES = [(1.8, s_hook), (3.0, s_whisper), (3.4, s_agree), (1.0, s_card), (1.8, s_court),
-          (2.8, slander(1, ["김춘추가 당나라를", "너무 자주 가옵니다"])),
-          (2.6, slander(3, ["출장 보고서도", "안 냅니다"])),
-          (2.8, slander(2, ["그리고 저희보다", "인기가 많사옵니다"])),
-          (3.8, s_end)]
-TRANS = ["cut", "fade", "cut", "fade", "fade", "cut", "cut", "cut", "flash"]
+def s_result(t):
+    fr = palace(t)
+    text(fr, "회의 결과:", 420, 110, a=ease(t / 0.3))
+    text(fr, "만장일치", 590, 180, fill=(255, 214, 90), scale=back((t - 0.4) / 0.35) if t > 0.4 else 0.01)
+    return fr
+
+SCENES = [(1.8, s_hook),
+          (3.0, whisper("요즘 김춘추가 수상하오")),
+          (3.0, whisper(["당나라를 제 집처럼", "드나들지 않소"])),
+          (3.8, s_agree), (3.0, s_deer), (1.2, s_card), (2.0, s_court),
+          (3.0, slander(1, ["김춘추가 당나라를", "너무 자주 가옵니다"])),
+          (3.0, slander(3, ["황제랑 밥도", "먹었다 하옵니다"])),
+          (3.0, slander(4, ["기념품은 하나도", "안 돌렸사옵니다"])),
+          (3.0, slander(2, ["그리고 저희보다", "인기가 많사옵니다"])),
+          (3.2, s_king), (4.0, s_end), (3.0, s_result)]
+TRANS = ["cut", "fade", "cut", "cut", "cut", "fade", "fade", "cut", "cut", "cut", "cut", "cut", "flash", "cut"]
 TD = 0.3
 
 def frame(k, lt):
