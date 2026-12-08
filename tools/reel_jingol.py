@@ -183,23 +183,22 @@ def s_end(t):
     fr = palace(t, away=True)
     text(fr, "모함 사유:", 420, 110, a=ease(t / 0.3))
     text(fr, "질투", 590, 190, fill=(255, 120, 110), scale=back((t - 0.4) / 0.35) if t > 0.4 else 0.01)
+    chorus(fr, t - 1.0)            # 통통 튀는 동안 다 같이 외침
     return fr
 
-def s_chorus(t):
-    """마무리: 진골들이 다 같이 똑같은 말풍선."""
-    fr = palace(t, away=False)
+def chorus(fr, t):
+    """진골들이 다 같이 똑같은 말풍선."""
     for j, (x, _) in enumerate(ROW):
         cx = min(max(x, 235), W - 235)            # 키 큰 폰에서 좌우가 잘려도 보이게
         cy = 1000 if j % 2 == 0 else 820
         bubble(fr, "참수하라!", cx, cy, (x, 1180), t - 0.12 * j, size=50)
-    return fr
 
 SCENES = [(1.8, s_hook), (3.0, s_whisper), (3.4, s_agree), (1.0, s_card), (1.8, s_court),
           (2.8, slander(1, ["김춘추가 당나라를", "너무 자주 가옵니다"])),
           (2.6, slander(3, ["출장 보고서도", "안 냅니다"])),
           (2.8, slander(2, ["그리고 저희보다", "인기가 많사옵니다"])),
-          (3.2, s_end), (2.6, s_chorus)]
-TRANS = ["cut", "fade", "cut", "fade", "fade", "cut", "cut", "cut", "flash", "cut"]
+          (3.8, s_end)]
+TRANS = ["cut", "fade", "cut", "fade", "fade", "cut", "cut", "cut", "flash"]
 TD = 0.3
 
 def frame(k, lt):
