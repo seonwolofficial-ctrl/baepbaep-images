@@ -107,12 +107,12 @@ def palace_bg():
     return g
 PALACE = palace_bg()
 
-def palace(t, speaker=None, k=0.0, away=False):
+def palace(t, speaker=None, k=0.0, away=False, hop=False):
     fr = PALACE.copy()
     for i, ((x, _), b) in enumerate(zip(ROW, ROW_BIRDS)):
         if i == speaker: continue
         im = b.transpose(Image.FLIP_LEFT_RIGHT) if away and i % 2 else b
-        dy = -abs(math.sin(t * 6 + i)) * 10 if away else 0
+        dy = -abs(math.sin(t * 6 + i)) * 10 if (away or hop) else 0
         fr.alpha_composite(im, (round(x - im.width / 2), round(PAL_GROUND - im.height + dy)))
     if speaker is not None:   # speaker steps forward and grows
         x0 = ROW[speaker][0]; s = 1 + 0.75 * ease(k)
@@ -154,12 +154,20 @@ def whisper(lines):
         return fr
     return f
 
+def s_why(t):
+    """뱁뱁이가 이유를 묻자, 이유는 내일 정하자는 진골."""
+    fr = forest(t, front_fan=t > 1.6)
+    bubble(fr, "뭐가 수상하오?", 420, 930, (400, 1080), t - 0.2, size=54)
+    bubble(fr, "...그건 내일 정하세", 600, 720, (900, 1090), t - 1.7)
+    return fr
+
 def s_agree(t):
-    """멀리 선 진골들: 맞소 / 맞소 / 대단하오 → 앞의 뱁뱁이가 되묻는다."""
+    """멀리 선 진골들: 맞소 / 맞소 / (딴소리) → 앞의 뱁뱁이가 되묻는다."""
     fr = forest(t, nod=1.0)
-    for j, ((x, _, _v), word) in enumerate(zip(FAR[:3], ("맞소", "맞소", "대단하오"))):
-        bubble(fr, word, min(x + 40, 850), 640 - 40 * (j % 2), (x + 40, 760), t - 0.15 - 0.3 * j, size=46)
-    bubble(fr, "...방금 누구요", 420, 930, (400, 1080), t - 1.7, size=54)
+    for j, (x, _, _v) in enumerate(FAR[:2]):
+        bubble(fr, "맞소", x + 40, 640 - 40 * (j % 2), (x + 40, 760), t - 0.15 - 0.3 * j, size=46)
+    bubble(fr, ["근데 점심은", "뭐 먹소"], 805, 540, (900, 760), t - 0.9, size=46)
+    bubble(fr, "...방금 누구요", 420, 930, (400, 1080), t - 2.2, size=54)
     return fr
 
 def s_deer(t):
@@ -180,9 +188,12 @@ def s_court(t):
     return fr
 
 def slander(i, lines):
+    """한 마리가 억지 이유를 대면, 나머지가 다 같이 참수하라."""
     def f(t):
-        fr = palace(t, speaker=i, k=t / 0.5)
+        fr = palace(t, speaker=i, k=t / 0.5, hop=t > 1.9)
         bubble(fr, lines, W // 2, 560, (W // 2, 820), t - 0.4, size=60)
+        for j, (cx, cy) in enumerate(((250, 905), (830, 905), (250, 1030), (830, 1030))):
+            bubble(fr, "참수하라!", cx, cy, (cx + (45 if cx < W / 2 else -45), cy + (118 if cy > 1000 else 0)), t - 1.9 - 0.1 * j, size=44)
         return fr
     return f
 
@@ -205,7 +216,7 @@ def s_king(t):
 
 def s_end(t):
     fr = palace(t, away=True)
-    text(fr, "모함 사유:", 420, 110, a=ease(t / 0.3))
+    text(fr, "진짜 사유:", 420, 110, a=ease(t / 0.3))
     text(fr, "질투", 590, 190, fill=(255, 120, 110), scale=back((t - 0.4) / 0.35) if t > 0.4 else 0.01)
     chorus(fr, t - 1.0)            # 통통 튀는 동안 다 같이 외침
     return fr
@@ -225,14 +236,12 @@ def s_result(t):
 
 SCENES = [(1.8, s_hook),
           (3.0, whisper("요즘 김춘추가 수상하오")),
-          (3.0, whisper(["연개소문을 만나고도", "멀쩡히 돌아왔소"])),
-          (3.8, s_agree), (3.0, s_deer), (1.2, s_card), (2.0, s_court),
-          (3.0, slander(1, ["김춘추가 고구려에", "다녀왔사옵니다"])),
-          (3.0, slander(3, ["연개소문이랑 독대도", "했다 하옵니다"])),
-          (3.0, slander(4, ["기념품은 하나도", "안 돌렸사옵니다"])),
-          (3.0, slander(2, ["그리고 저희보다", "인기가 많사옵니다"])),
+          (4.0, s_why), (4.4, s_agree), (3.0, s_deer), (1.2, s_card), (2.0, s_court),
+          (3.6, slander(1, ["김춘추가 김유신만", "챙기옵니다"])),
+          (3.6, slander(3, ["인사를 대충", "하옵니다"])),
+          (3.6, slander(2, ["저희보다 인기가", "많사옵니다"])),
           (3.2, s_king), (4.0, s_end), (3.0, s_result)]
-TRANS = ["cut", "fade", "cut", "cut", "cut", "fade", "fade", "cut", "cut", "cut", "cut", "cut", "flash", "cut"]
+TRANS = ["cut", "fade", "cut", "cut", "cut", "fade", "fade", "cut", "cut", "cut", "cut", "flash", "cut"]
 TD = 0.3
 
 def frame(k, lt):
