@@ -236,23 +236,24 @@ def overview(path):
 
 
 # ---------------- reel ----------------
-def reel(path, fps=30):
+def reel(path, idx=range(16), part=None, fps=30):
+    """idx: which types to visit. part: None (all), 1 or 2 (split into two reels)."""
     frames = []
-    HOOK = int(1.8 * fps)
-    for f in range(HOOK):
-        frames.append(grid_screen(cursor=0 if (f // 6) % 2 == 0 else None))
-    for k in range(16):
-        # 0.3s: cursor on this cell in the grid (helps the "select" feeling)
-        # 1.0s: cursor rests on this cell and blinks; the title shows which job it is
+    head = 'MBTI 직장 RPG' + (f' {part}편' if part else '')
+    for f in range(int(2.5 * fps)):
+        frames.append(grid_screen(cursor=idx[0] if (f // 6) % 2 == 0 else None, title=(head, '캐릭터를 선택하세요')))
+    for k in idx:
+        # 1.6s: cursor rests on this cell and blinks; the title shows which job it is
         name = DATA[k][1].replace('\n', ' ')
-        for f in range(int(1.0 * fps)):
-            frames.append(grid_screen(cursor=k if (f // 5) % 2 == 0 else None,
+        for f in range(int(1.6 * fps)):
+            frames.append(grid_screen(cursor=k if (f // 6) % 2 == 0 else None,
                                       title=(f'▶ {DATA[k][0]}', name)))
-        for t in range(int(4.0 * fps)):
+        for t in range(int(5.0 * fps)):
             frames.append(stat_screen(k, t))
-    for f in range(int(3.6 * fps)):
+    end2 = '내 유형 없으면 2편에서' if part == 1 else '댓글에 너의 직업 남기기'
+    for f in range(int(4.5 * fps)):
         frames.append(grid_screen(cursor=None, blink=(f // 10) % 2 == 0,
-                                  title=('너는 무슨 직업 나왔음?', '댓글에 너의 직업 남기기'), press=True))
+                                  title=('너는 무슨 직업 나왔음?', end2), press=True))
     proc = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                              '-s', '1080x1350', '-r', str(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast',
                              '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path], stdin=subprocess.PIPE)
@@ -273,3 +274,5 @@ if __name__ == '__main__':
     else:
         overview(out + '/mbti_rpg.jpg')
         reel(out + '/reel_mbti_rpg.mp4')
+        reel(out + '/reel_mbti_rpg_part1.mp4', list(range(8)), 1)   # SJ + SP
+        reel(out + '/reel_mbti_rpg_part2.mp4', list(range(8, 16)), 2)  # NF + NT
