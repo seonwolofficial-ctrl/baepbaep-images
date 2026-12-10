@@ -17,6 +17,20 @@ def sq(freq, dur, vol=0.18, duty=0.5, f_end=None, decay=True):
     return w * env * vol
 
 
+def noise(dur, vol=0.2, seed=7):
+    n = int(SR * dur)
+    w = np.random.default_rng(seed).choice([-1.0, 1.0], n)
+    w = np.repeat(w[::8], 8)[:n]  # chunky 8-bit noise
+    return w * np.linspace(1, 0, n) ** 2 * vol
+
+
+def punch():
+    s = noise(0.08, 0.22)
+    b = sq(95, 0.12, 0.22, 0.5, f_end=55)
+    out = np.zeros(max(len(s), len(b))); out[:len(s)] += s; out[:len(b)] += b
+    return out
+
+
 def seq(notes, step, vol=0.18, duty=0.5):
     return np.concatenate([sq(f, step, vol, duty) for f in notes])
 
@@ -30,6 +44,9 @@ SOUNDS = {
     'buzz': lambda: sq(140, 0.28, 0.17, 0.5, f_end=90, decay=False) * np.linspace(1, 0.3, int(SR * 0.28)),
     'type': lambda: sq(1600, 0.018, 0.07, 0.125),
     'blink': lambda: sq(1047, 0.05, 0.10, 0.25),
+    'bbak': lambda: np.concatenate([punch(), np.zeros(int(SR * 0.02)), punch()]),      # 0: instant double hit
+    'alarm': lambda: np.concatenate([seq([1319, 988] * 3, 0.09, 0.16, 0.25),             # 99 in the worst slot: siren
+                                     seq([784, 740, 698], 0.12, 0.16), sq(659, 0.42, 0.16, 0.5, f_end=600)]),  # + 띠로리~
     'end': lambda: seq([784, 1047, 1319, 1568, 2093], 0.09, 0.15),
 }
 

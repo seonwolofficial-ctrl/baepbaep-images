@@ -132,6 +132,26 @@ def grid_screen(cursor=None, blink=True, title=('MBTI 직장 RPG', '캐릭터를
 
 
 # ---------------- reel: stat screen ----------------
+LO0 = 48  # frame where the worst bar starts
+
+
+def lo_plan(v, skill):
+    """Worst-stat timing scaled to its value: fill frames, hit frame, shake length, typing start, screen length."""
+    fill = 0 if v == 0 else max(3, round(30 * v / 99))
+    hit = LO0 if v == 0 else LO0 + fill + 2
+    shake = 16 if v >= 90 else 8
+    typing = hit + (40 if v >= 90 else 12)
+    length = max(150, typing + 2 * len(skill) + 36)
+    return fill, hit, shake, typing, length
+
+
+def lo_value(v, t, fill):
+    if t < LO0:
+        return 0
+    if fill == 0:
+        return v
+    return min(v, int((t - LO0) / fill * v))
+
 def stat_screen(k, t):
     """k: index in DATA, t: frames since this screen started."""
     typ, job, hi, lo, skill, item = DATA[k]
@@ -177,17 +197,18 @@ def stat_screen(k, t):
 
     d.text((13, 161), '바닥', font=f9, fill=RED)
     d.text((40, 161), lo[0], font=f9, fill=BLACK)
-    v_lo = min(lo[1], max(0, int((t - 48) / 18 * lo[1]))) if t >= 48 else 0
+    fill, hit, shk, typing, _ = lo_plan(lo[1], skill)
+    v_lo = lo_value(lo[1], t, fill)
     bar(d, 13, 175, 150, v_lo / 99, RED)
-    sh = [1, -1, 1, -1, 1, 0, 0, 0][t - 66] if 66 <= t < 74 else 0
-    d.text((172 + sh, 172), f'{v_lo:>2}', font=f11b, fill=RED if t >= 66 else BLACK)
+    sh = (1 if (t - hit) % 2 == 0 else -1) if hit <= t < hit + shk else 0
+    d.text((172 + sh, 172), f'{v_lo:>2}', font=f11b, fill=RED if t >= hit else BLACK)
 
     # skill
     box(d, 4, 195, 211, 250)
     d.text((13, 203), '필살기', font=f9, fill=GRAY)
-    n = max(0, (t - 76) // 2)
+    n = max(0, (t - typing) // 2)
     shown = skill[:n]
-    if t >= 76:
+    if t >= typing:
         fs = f11b if tw(d, skill, f11b) <= 186 else f9
         d.text((14, 222), shown, font=fs, fill=BLACK)
         if n >= len(skill) and (t // 8) % 2 == 0:
@@ -272,16 +293,24 @@ def reel(path, idx=range(16), part=None, fps=30):
         at('select', len(frames) - 4)
         start = len(frames)
         skill = DATA[k][4]
-        for t in range(int(5.0 * fps)):
+        lo_v = DATA[k][3][1]
+        fill, hit, shk, typing, length = lo_plan(lo_v, skill)
+        last_px, last_tick = 0, -9
+        for t in range(length):
             if t == 3:
                 at('pop')
             if 12 <= t <= 42 and (t - 12) % 3 == 0:          # green bar ticks, rising
                 at(('tick', 400 + (t - 12) * 28))
-            if 48 <= t <= 66 and (t - 48) % 3 == 0:          # red bar ticks, falling
-                at(('tick', 700 - (t - 48) * 25))
-            if t == 66:
-                at('buzz')
-            if t >= 76 and (t - 76) % 2 == 0 and (t - 76) // 2 < len(skill) and skill[(t - 76) // 2] != ' ':
+            if fill and LO0 <= t < LO0 + fill + 1:             # red bar: one tick per visible growth step
+                px = int(148 * lo_value(lo_v, t, fill) / 99)
+                if px > last_px and t - last_tick >= (1 if lo_v < 10 else 2):
+                    up = lo_v >= 90                            # 99 in the worst slot climbs like a disaster
+                    at(('tick', 400 + px * 6 if up else 700 - px * 6))
+                    last_tick = t
+                last_px = px
+            if t == hit:
+                at('bbak' if lo_v == 0 else 'alarm' if lo_v >= 90 else 'buzz')
+            if t >= typing and (t - typing) % 2 == 0 and (t - typing) // 2 < len(skill) and skill[(t - typing) // 2] != ' ':
                 at('type')
             frames.append(stat_screen(k, t))
     end2 = '내 유형 없으면 2편에서' if part == 1 else '댓글에 너의 직업 남기기'
