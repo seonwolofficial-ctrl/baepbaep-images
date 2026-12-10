@@ -250,30 +250,59 @@ def overview(path):
 
 # ---------------- reel ----------------
 def reel(path, idx=range(16), part=None, fps=30):
-    """idx: which types to visit. part: None (all), 1 or 2 (split into two reels)."""
-    frames = []
+    """idx: which types to visit. part: None (all), 1 or 2 (split into two reels).
+    8-bit sound effects (rpg_sfx) are placed on the same frame clock and muxed in."""
+    import rpg_sfx
+    frames, ev = [], []
+
+    def at(name, frame=None):
+        ev.append(((len(frames) if frame is None else frame) / fps, name))
+
     head = 'MBTI 직장 RPG' + (f' {part}편' if part else '')
+    at('start')
     for f in range(int(2.5 * fps)):
         frames.append(grid_screen(cursor=idx[0] if (f // 6) % 2 == 0 else None, title=(head, '캐릭터를 선택하세요')))
     for k in idx:
         # 1.6s: cursor rests on this cell and blinks; the title shows which job it is
         name = DATA[k][1].replace('\n', ' ')
+        at('cursor')
         for f in range(int(1.6 * fps)):
             frames.append(grid_screen(cursor=k if (f // 6) % 2 == 0 else None,
                                       title=(f'▶ {DATA[k][0]}', name)))
+        at('select', len(frames) - 4)
+        start = len(frames)
+        skill = DATA[k][4]
         for t in range(int(5.0 * fps)):
+            if t == 3:
+                at('pop')
+            if 12 <= t <= 42 and (t - 12) % 3 == 0:          # green bar ticks, rising
+                at(('tick', 400 + (t - 12) * 28))
+            if 48 <= t <= 66 and (t - 48) % 3 == 0:          # red bar ticks, falling
+                at(('tick', 700 - (t - 48) * 25))
+            if t == 66:
+                at('buzz')
+            if t >= 76 and (t - 76) % 2 == 0 and (t - 76) // 2 < len(skill) and skill[(t - 76) // 2] != ' ':
+                at('type')
             frames.append(stat_screen(k, t))
     end2 = '내 유형 없으면 2편에서' if part == 1 else '댓글에 너의 직업 남기기'
+    at('end')
     for f in range(int(4.5 * fps)):
+        if f >= 20 and f % 20 == 0:
+            at('blink')
         frames.append(grid_screen(cursor=None, blink=(f // 10) % 2 == 0,
                                   title=('너는 무슨 직업 나왔음?', end2), press=True))
+    total = len(frames) / fps
+    wav = path[:-4] + '.wav'
+    rpg_sfx.render(ev, total, wav)
     proc = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
-                             '-s', '1080x1350', '-r', str(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast',
-                             '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path], stdin=subprocess.PIPE)
+                             '-s', '1080x1350', '-r', str(fps), '-i', '-', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast',
+                             '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest',
+                             '-movflags', '+faststart', path], stdin=subprocess.PIPE)
     for fr in frames:
         proc.stdin.write(finish(fr, 5, 1300).tobytes())
     proc.stdin.close(); proc.wait()
-    print(path, round(len(frames) / fps, 1), 's')
+    os.remove(wav)
+    print(path, round(total, 1), 's', len(ev), 'sfx')
 
 
 if __name__ == '__main__':
