@@ -243,9 +243,12 @@ def reel(path, fps=30):
         frames.append(grid_screen(cursor=0 if (f // 6) % 2 == 0 else None))
     for k in range(16):
         # 0.3s: cursor on this cell in the grid (helps the "select" feeling)
-        for f in range(int(0.3 * fps)):
-            frames.append(grid_screen(cursor=k, flash_cell=k if f >= 6 else None))
-        for t in range(int(2.6 * fps)):
+        # 1.0s: cursor rests on this cell and blinks; the title shows which job it is
+        name = DATA[k][1].replace('\n', ' ')
+        for f in range(int(1.0 * fps)):
+            frames.append(grid_screen(cursor=k if (f // 5) % 2 == 0 else None,
+                                      title=(f'▶ {DATA[k][0]}', name)))
+        for t in range(int(2.8 * fps)):
             frames.append(stat_screen(k, t))
     for f in range(int(3.6 * fps)):
         frames.append(grid_screen(cursor=None, blink=(f // 10) % 2 == 0,
