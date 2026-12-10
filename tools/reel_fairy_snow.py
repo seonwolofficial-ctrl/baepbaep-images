@@ -104,14 +104,16 @@ def turn_frame(cur, nxt, p):
         # 접히는 장: 원근 변형(왼쪽 변 고정, 오른쪽 변이 좁아지고 위아래로 벌어짐)
         quad_dst = [(0, 0), (0, PH), (w, PH + lift), (w, -lift)]
         # PIL QUAD는 출력 좌표마다 입력 사각형 네 꼭짓점을 받으므로 역방향 사상
-        src = cur
+        E = 8                                    # 가장자리 색을 바깥으로 늘려 둔다(변형 때 검은 줄이 생기지 않게)
+        src = Image.fromarray(np.pad(np.asarray(cur.convert("RGB")), ((E, E), (E, E), (0, 0)), mode="edge"))
         top_pad = int(math.ceil(lift)) + 2
         out_w, out_h = int(math.ceil(w)), PH + top_pad * 2
         coeffs = _persp((0, top_pad), (0, PH + top_pad), (w, PH + lift + top_pad), (w, -lift + top_pad),
-                        (0, 0), (0, PH), (PW, PH), (PW, 0))
+                        (E, E), (E, PH + E), (PW + E, PH + E), (PW + E, E))
         warped = src.transform((out_w, out_h), Image.PERSPECTIVE, coeffs, Image.BICUBIC)
-        mask = Image.new("L", (out_w, out_h), 0)
-        ImageDraw.Draw(mask).polygon([(0, top_pad), (0, PH + top_pad), (w, PH + lift + top_pad), (w, -lift + top_pad)], fill=255)
+        mask = Image.new("L", (out_w * 3, out_h * 3), 0)      # 3배로 그려 줄여서 가장자리를 매끈하게
+        ImageDraw.Draw(mask).polygon([(0, top_pad * 3), (0, (PH + top_pad) * 3), (w * 3, (PH + lift + top_pad) * 3), (w * 3, (-lift + top_pad) * 3)], fill=255)
+        mask = mask.resize((out_w, out_h), Image.LANCZOS)
         # 접힐수록 어두워지고, 오른쪽 끝에 빛 띠
         shade = np.linspace(1.0, 1.0 - 0.45 * math.sin(ang), out_w)[None, :, None]
         wa = np.asarray(warped).astype(float) * shade
