@@ -23,15 +23,15 @@ DATA = [
     ('ESFJ', '단톡방 사제', ('친화력', 99), ('혼밥', 0), '"다 같이 하자"', '종'),
     ('ISTP', '무소음 도적', ('손재주', 95), ('말수', 4), '17:59 은신', '렌치'),
     ('ISFP', '칼퇴 음유시인', ('감성', 99), ('야근 내성', 8), '이어폰 장착', '이어폰'),
-    ('ESTP', '회식 돌격대장', ('추진력', 99), ('보고서', 10), '2차 선빵', '마이크'),
+    ('ESTP', '회식 돌격대장', ('추진력', 99), ('보고서', 10), '"2차 가실 분?"', '마이크'),
     ('ESFP', '분위기 무희', ('텐션', 99), ('통장 잔고', 7), '"오늘 저녁 뭐 함?"', '미러볼'),
     ('INFJ', '눈치 예언자', ('분위기 감지', 99), ('속마음 표현', 20), '퇴사 3개월 전 예측', '수정구'),
-    ('INFP', '이불 마법사', ('상상력', 99), ('기상', 2), '퇴사 시뮬레이션', '별 지팡이'),
-    ('ENFJ', '동기부여\n전도사', ('리더십', 95), ('오지랖', 99), '"우리 할 수 있어"', '확성기'),
-    ('ENFP', '아이디어\n폭죽술사', ('아이디어', 99), ('마무리', 11), '일단 시작', '폭죽'),
+    ('INFP', '이불 마법사', ('상상력', 99), ('기상', 2), '퇴사(망상) 시뮬레이션', '별 지팡이'),
+    ('ENFJ', '동기부여\n전도사', ('리더십', 95), ('오지랖', 99), '"우린 할 수 있어" (내 일 아님)', '확성기'),
+    ('ENFP', '아이디어\n폭죽술사', ('아이디어', 99), ('마무리', 11), '일 벌리기 (마무리는 미래의 나)', '폭죽'),
     ('INTJ', '혼자 다 짠\n책사', ('전략', 99), ('회식 참석', 5), '플랜 B부터 Z까지', '체스 말'),
-    ('INTP', '딴생각\n연금술사', ('지식', 97), ('회의 집중력', 9), '"근데 왜요?"', '플라스크'),
-    ('ENTJ', '승진 군주', ('야망', 99), ('수면', 15), '팀장 자리 조준', '왕관'),
+    ('INTP', '딴생각\n연금술사', ('지식', 97), ('회의 집중력', 9), '"왜요?"', '플라스크'),
+    ('ENTJ', '승진 군주', ('야망', 99), ('수면', 15), '팀장 자리 찬탈', '왕관'),
     ('ENTP', '반박 검사', ('말빨', 99), ('공감', 30), '"반대로 생각해 보면"', '검'),
 ]
 
@@ -48,7 +48,20 @@ def font(name, size):
 
 f9, f11, f11b, f7 = font('Galmuri9.ttf', 10), font('Galmuri11.ttf', 12), font('Galmuri11-Bold.ttf', 12), font('Galmuri7.ttf', 8)
 STAMP = ImageFont.truetype(F + 'Gaegu-Bold.woff', 34)
-BIRD = fill_holes(pixconv.convert(os.path.join(ROOT, 'assets/turnaround/dir_front.png'), 50), PINK)
+def front_bird():
+    im = pixconv.convert(os.path.join(ROOT, 'assets/turnaround/dir_front.png'), 50)
+    px = im.load()
+    # the conversion merges the two head hairs into one blob: clear rows 0-5 and redraw two separate strands
+    for y in range(6):
+        for x in range(im.width):
+            px[x, y] = (0, 0, 0, 0)
+    for x, y in [(21, 5), (21, 4), (21, 3), (22, 2), (22, 1), (23, 0),   # long, steep strand
+                 (23, 5), (24, 4), (25, 4), (26, 3)]:                     # short, flatter strand
+        px[x, y] = (0, 0, 0, 255)
+    return fill_holes(im, PINK)
+
+
+BIRD = front_bird()
 ICON = {d[5]: icon(d[5]) for d in DATA}
 ICON2 = {k: v.resize((v.width * 2, v.height * 2), Image.NEAREST) for k, v in ICON.items()}
 
@@ -205,11 +218,11 @@ def overview(path):
         d.rectangle([x + 1, y + 1, x + cw - 2, y + 12], fill=col)
         d.text((x + 4, y + 2), typ, font=f9, fill=WHITE)
         ic = ICON[item]
-        c.paste(ic, (x + cw - ic.width - 4, y + 44 - ic.height), ic)
+        c.paste(ic, (x + cw - ic.width - 4, y + 41 - ic.height), ic)
         lines = job.split('\n')
         for j, ln in enumerate(lines):
             d.text((x + 4, y + 16 + j * 12), ln, font=f9, fill=BLACK)
-        yy = y + 46
+        yy = y + 42
         d.text((x + 4, yy), '▲', font=f7, fill=GREEN)
         d.text((x + 12, yy), f'{hi[0]} {hi[1]}', font=f7, fill=BLACK)
         d.text((x + 4, yy + 11), '▼', font=f7, fill=RED)
@@ -222,7 +235,7 @@ def overview(path):
             while words and tw(d, (l1 + ' ' + words[0]).strip(), f7) <= cw - 16:
                 l1 = (l1 + ' ' + words.pop(0)).strip()
             d.text((x + 12, yy + 24), l1, font=f7, fill=BLACK)
-            d.text((x + 12, yy + 33), ' '.join(words), font=f7, fill=BLACK)
+            d.text((x + 6, yy + 33), ' '.join(words), font=f7, fill=BLACK)  # 2nd line starts under the star for room
         else:
             d.text((x + 12, yy + 24), sk, font=f7, fill=BLACK)
     legend = [('SJ', '관리자'), ('SP', '탐험가'), ('NF', '외교관'), ('NT', '분석가')]
