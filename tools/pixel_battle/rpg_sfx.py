@@ -67,8 +67,8 @@ def render(events, total, path, music=False):
     buf *= 0.85 / peak  # effects near full scale
     if music:
         m = bgm(total)
-        m *= 0.30 / (np.abs(m).max() or 1)
-        buf = buf * 0.8 + m * duck_env(buf)
+        m *= 0.13 / (np.abs(m).max() or 1)   # steady, low level the whole time (no ducking: user preference)
+        buf = buf * 0.8 + m
         buf = np.clip(buf, -0.95, 0.95)
     pcm = (buf * 32767).astype(np.int16)
     with wave.open(path, 'wb') as w:
