@@ -322,7 +322,7 @@ def reel(path, idx=range(16), part=None, fps=30):
                                   title=('너는 무슨 직업 나왔음?', end2), press=True))
     total = len(frames) / fps
     wav = path[:-4] + '.wav'
-    rpg_sfx.render(ev, total, wav)
+    rpg_sfx.render(ev, total, wav, music=True)
     proc = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                              '-s', '1080x1350', '-r', str(fps), '-i', '-', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast',
                              '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest',
