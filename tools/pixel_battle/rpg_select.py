@@ -132,7 +132,7 @@ def stat_screen(k, t):
 
     # portrait + name box
     box(d, 4, 20, 211, 122)
-    hop = [0, -3, -4, -3, -1, 0][t - 3] if 3 <= t < 9 else 0
+    hop = [0, -2, -3, -4, -4, -3, -2, -1, 0][t - 3] if 3 <= t < 12 else 0
     bx, by = 34, 44 + hop
     d.ellipse([bx + 2, 44 + BIRD.height - 4, bx + BIRD.width - 2, 44 + BIRD.height + 3], fill=SHADOW)
     c.paste(BIRD, (bx, by), BIRD)
@@ -142,7 +142,7 @@ def stat_screen(k, t):
     d.text((12, 103), f'아이템: {item}', font=f9, fill=GRAY)
 
     if t >= 3:
-        pop = -2 if t in (3, 4) else 0
+        pop = -2 if 3 <= t < 7 else 0
         bw = tw(d, typ, f11b) + 10
         d.rectangle([100, 30 + pop, 100 + bw, 45 + pop], fill=col)
         d.text((105, 31 + pop), typ, font=f11b, fill=WHITE)
@@ -158,23 +158,23 @@ def stat_screen(k, t):
     box(d, 4, 127, 211, 190)
     d.text((13, 135), '만렙', font=f9, fill=GREEN)
     d.text((40, 135), hi[0], font=f9, fill=BLACK)
-    v_hi = min(hi[1], max(0, int((t - 6) / 10 * hi[1]))) if t >= 6 else 0
+    v_hi = min(hi[1], max(0, int((t - 12) / 30 * hi[1]))) if t >= 12 else 0
     bar(d, 13, 149, 150, v_hi / 99, GREEN)
     d.text((172, 146), f'{v_hi:>2}', font=f11b, fill=BLACK)
 
     d.text((13, 161), '바닥', font=f9, fill=RED)
     d.text((40, 161), lo[0], font=f9, fill=BLACK)
-    v_lo = min(lo[1], max(0, int((t - 17) / 7 * lo[1]))) if t >= 17 else 0
+    v_lo = min(lo[1], max(0, int((t - 48) / 18 * lo[1]))) if t >= 48 else 0
     bar(d, 13, 175, 150, v_lo / 99, RED)
-    sh = [1, -1, 1, -1, 1, 0, 0, 0][t - 24] if 24 <= t < 32 else 0
-    d.text((172 + sh, 172), f'{v_lo:>2}', font=f11b, fill=RED if t >= 24 else BLACK)
+    sh = [1, -1, 1, -1, 1, 0, 0, 0][t - 66] if 66 <= t < 74 else 0
+    d.text((172 + sh, 172), f'{v_lo:>2}', font=f11b, fill=RED if t >= 66 else BLACK)
 
     # skill
     box(d, 4, 195, 211, 250)
     d.text((13, 203), '필살기', font=f9, fill=GRAY)
-    n = max(0, t - 28)
+    n = max(0, (t - 76) // 2)
     shown = skill[:n]
-    if t >= 28:
+    if t >= 76:
         fs = f11b if tw(d, skill, f11b) <= 186 else f9
         d.text((14, 222), shown, font=fs, fill=BLACK)
         if n >= len(skill) and (t // 8) % 2 == 0:
@@ -248,7 +248,7 @@ def reel(path, fps=30):
         for f in range(int(1.0 * fps)):
             frames.append(grid_screen(cursor=k if (f // 5) % 2 == 0 else None,
                                       title=(f'▶ {DATA[k][0]}', name)))
-        for t in range(int(2.8 * fps)):
+        for t in range(int(4.0 * fps)):
             frames.append(stat_screen(k, t))
     for f in range(int(3.6 * fps)):
         frames.append(grid_screen(cursor=None, blink=(f // 10) % 2 == 0,
