@@ -8,3 +8,8 @@
 - 합치기: `ffmpeg -i 영상.mp4 -i 소리.wav -c:v copy -c:a aac -b:a 192k -shortest 결과.mp4`
 - `<dl폴더>`: `emotes/emo_03·06·07·10·15·16·17·24.png`, `fonts/`(Jua, Gaegu Bold, NanumGothicCoding Regular·Bold — Google Fonts OFL)
 - 기획·제작 기록: 프로젝트 문서 `14_월급py_글자그림_릴스_기획.md`
+
+## 「눈 내리는 창가」 (크리스마스, 2026-12-13 초안)
+- `xmas_reel.py`: 영상(36초). `python3 -I xmas_reel.py <dl폴더> <출력.mp4>` / `stills t1 t2 …`로 정지 장면. `<dl폴더>`에 `dir_back.png`(assets/turnaround) 필요
+- `xmas_music.py`: 오르골 음악(새 멜로디, 3/4박자 84BPM 16마디)
+- `xmas_window.py`: 첫 시험 장면 1장
