@@ -1,0 +1,10 @@
+# 글자 그림 릴스 「월급.py」
+
+새 AI 그림 0장. 공식 표정 그림(`assets/emotes/`)을 글자 칸으로 바꾸고, 코드 창·잔액 막대·음악까지 전부 코드로 만든다.
+
+- `ascii_art.py`: 표정 PNG → 색 입힌 글자 칸
+- `reel.py`: 영상(1080×1920, 30fps). `python3 -I reel.py <dl폴더> <출력.mp4>` / 끝에 `stills`를 붙이면 확인용 정지 장면
+- `music.py`: 8비트 배경음악·효과음 합성(샘플 없음). `python3 -I music.py <출력.wav>`
+- 합치기: `ffmpeg -i 영상.mp4 -i 소리.wav -c:v copy -c:a aac -b:a 192k -shortest 결과.mp4`
+- `<dl폴더>`: `emotes/emo_03·06·07·10·15·16·17·24.png`, `fonts/`(Jua, Gaegu Bold, NanumGothicCoding Regular·Bold — Google Fonts OFL)
+- 기획·제작 기록: 프로젝트 문서 `14_월급py_글자그림_릴스_기획.md`
