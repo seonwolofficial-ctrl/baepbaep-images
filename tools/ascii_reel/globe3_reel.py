@@ -74,14 +74,14 @@ SCRIPT = [
     ("while not christmas:", None, 0, 0),
     ("    g.render(); wait(1/30)", "wait", 0, 0),
 ]
-PRE = 3                      # 짓기 시작할 때 이미 쳐져 있는 줄 수
+PRE = 0                      # 미리 쳐져 있는 줄 없음: 빈 화면(어둠)에서 시작
 CPS = 50.0                   # 초당 글자 수
 PAUSE = 0.12
-T_PREV, LEAD = 0.8, 1.3      # 맨 앞: 완성 장면 0.8초(훅) + 0.5초 디졸브 → 영상 시각 = 대본 시각 + LEAD
+T_PREV, LEAD = 0.0, 0.0      # 미리보기 없음(사용자: 예고하지 말고 어둠에서 시작). 영상 시각 = 대본 시각
 BAR0, BAR = 0.35, 3 * 60 / 84   # 음악 마디(영상 시각): 나무 불 켜는 순간을 마디 첫 박에 맞춘다
 ZMAX = 0.07                  # 마지막에 천천히 다가가는 정도
 LINES = []                   # (글, 시작, 끝, 사건, 반복, 반복초)
-t = 0.25
+t = 0.2
 for i, (txt, ev, n, d) in enumerate(SCRIPT):
     if i < PRE:
         LINES.append((txt, -1.0, 0.0, ev, n, d)); continue
@@ -377,17 +377,17 @@ def render(t):
     for bx, by, rad, c3, ph in BOKEH:
         cx_, cy_ = int(bx / CW), int(by / CH)
         if 0 <= cx_ < C and 0 <= cy_ < R and not INSIDE[cy_, cx_]:
-            glow[cy_, cx_] += np.array(c3) * (0.45 + 0.25 * math.sin(t * 0.7 + ph)) * rad / 30 * (1 + 0.6 * on)
+            glow[cy_, cx_] += np.array(c3) * (0.45 + 0.25 * math.sin(t * 0.7 + ph)) * rad / 30 * (1 + 0.6 * on) * ease((t - EV["glass"]) / 2.5)
 
     # 유리구
-    gp = eout((t + 0.25) / 1.1)
-    ring = RING & (((ANG - 270) % 360) <= gp * 360)
+    gp = eout((t - EV["glass"]) / 1.0)
+    ring = RING & (((ANG - 270) % 360) < gp * 360)
     col[ring] = (150, 170, 220); glyph[ring] = GI[":"]
     hl = ring & (ANG > 190) & (ANG < 250)
     col[hl] = (232, 240, 255); glyph[hl] = GI["#"]
     hl2 = ring & (ANG > 15) & (ANG < 40)
     col[hl2] = (190, 205, 245); glyph[hl2] = GI["+"]
-    ia = ease((t - 0.6) / 0.8)
+    ia = ease((t - EV["glass"] - 0.5) / 0.8)
     col[INSIDE] = col[INSIDE] * (1 - ia) + np.array((16, 20, 40)) * ia
     # 받침대 + 새긴 글자
     pa = ease((t - EV["base"]) / 0.5)
@@ -619,7 +619,9 @@ def render(t):
     run = "● running" if t < EV["wait"] else "● waiting for christmas"
     d.text((CODE_X1 - 20 - d.textlength(run, font=FCN), CODE_Y0 + 10), run, font=FCN, fill=(120, 230, 140) if int(t * 2) % 2 or t < EV["wait"] else (90, 170, 110))
     started = [i for i, L in enumerate(LINES) if L[1] < 0 or t >= L[1]]
-    cur = started[-1]
+    cur = started[-1] if started else -1
+    if cur < 0 and int(t * 3) % 2 == 0:
+        d.rectangle((CODE_X0 + 60, CODE_Y0 + 49, CODE_X0 + 72, CODE_Y0 + 77), fill=(230, 233, 242))
     first = max(0, cur - SHOW + 1)
     for slot, i in enumerate(range(first, cur + 1)):
         txt, a, b, ev, n, dd = LINES[i]
