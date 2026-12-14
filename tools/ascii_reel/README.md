@@ -18,3 +18,4 @@
 - `globe_reel.py`: 코드 한 줄이 실행되는 순간 스노볼 그림이 바뀌는 릴스(35초). `<dl폴더>`에 `emotes/emo_23.png` 필요
 - `globe_music.py`: 오르골 음악 + 타자·실행·흔들기 효과음
 - v2 `globe2_reel.py`: 코드가 초당 약 38자로 바쁘게 입력되고, 줄이 끝나는 순간 그림이 바뀜(반복문은 `# 57/120` 진행 숫자). 뱁뱁이는 옆모습 작은 글자 칸, 코드에 적힌 식대로 물결 비행. `timeline` 모드로 소리용 시간표(json)를 뽑아 `globe_music.py <출력.wav> <시간표.json>`에 넣는다
+- v3 `globe3_reel.py` + `globe3_music.py` (2026-12-15, 현재 판): 맨 앞 0.8초 완성 장면(훅·반복 재생 이음매), 모두 모인 뒤 마지막에 나무 불 켜기(절정, 음악 마디에 맞춤), 눈·별은 글자만 얹기, 끝에 천천히 다가가기. 순서: `globe3_reel.py <dl> <시간표.json> timeline` → `globe3_music.py <wav> <시간표.json>` → `globe3_reel.py <dl> <mp4>` → ffmpeg로 합치기
