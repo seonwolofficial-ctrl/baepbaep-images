@@ -57,7 +57,9 @@ SCRIPT = [
     ("    tree.bulb(k, PALETTE[k % 4])", "bulbs", 16, 1.4),
     ("tree.star('#ffdc78')", "treestar", 0, 0),
     ("g.lamp(x=0.27, y=0.66); g.lamp(x=0.84, y=0.66)", "lamps", 0, 0),
-    ("g.snowman(x=0.46, kids=2)", "snowman", 0, 0),
+    ("kids = g.spawn('child', n=2, x=0.45)", "kids", 0, 0),
+    ("for part in ['base', 'body', 'head', 'hat', 'nose']:", None, 0, 0),
+    ("    kids.build('snowman', part)", "build", 5, 3.2),
     ("cat = g.spawn('cat', x=0.56, tail='swish')", "cat", 0, 0),
     ("santa = g.spawn('santa', x=0.77, sack=True)", "santa", 0, 0),
     ("santa.wave(every=1.5)", "wave", 0, 0),
@@ -70,7 +72,7 @@ SCRIPT = [
     ("    g.render(); wait(1/30)", "wait", 0, 0),
 ]
 PRE = 3                      # 첫 프레임에 이미 쳐져 있는 줄 수(셋째 줄 Glass는 0초에 실행 = 훅)
-CPS = 44.0                   # 초당 글자 수
+CPS = 47.0                   # 초당 글자 수
 PAUSE = 0.12
 LINES = []                   # (글, 시작, 끝, 사건, 반복, 반복초)
 t = 0.25
@@ -162,14 +164,13 @@ PAL = [(255, 80, 80), (255, 210, 90), (120, 220, 255), (255, 140, 200)]
 PINK, PINK_D, CREAM, BEAK, LINE = (236, 161, 156), (196, 116, 112), (254, 249, 216), (100, 52, 24), (40, 26, 30)
 # 왼쪽을 보는 모습. P 몸, C 배, B 부리, E 눈, T 꼬리, H 머리털, w 날개(몸 옆)
 BODY = [
-    "     H/       ",
-    "   PPPPPP     ",
-    " BPEPPPPPP    ",
-    "  CCPwwPPPTTT ",
-    "   CCPPPP  TT ",
+    "    H/    ",
+    "  PPPPP   ",
+    " BEPPwPTTT",
+    "  CCPPP   ",
 ]
-WING_UP = [(0, 6, "/"), (0, 7, "\\"), (1, 5, "/"), (1, 8, "\\")]
-WING_DN = [(4, 5, "\\"), (4, 8, "/"), (5, 6, "\\"), (5, 7, "/")]
+WING_UP = [(0, 5, "/"), (0, 6, "\\")]
+WING_DN = [(4, 4, "\\"), (4, 5, "/")]
 def bird_cells(face_right, wing):
     cells = []
     for r, row in enumerate(BODY):
@@ -190,7 +191,7 @@ def bird_cells(face_right, wing):
         wmax = max(len(x) for x in BODY) - 1
         cells = [(r, wmax - c, flip.get(g, g), col) for r, c, g, col in cells]
     return cells
-BIRD_W, BIRD_H = len(BODY[0]), 6
+BIRD_W, BIRD_H = len(BODY[0]), 5
 
 def bird_state(t):
     """코드에 적힌 길 그대로: x = 0.5+0.35·sin(0.6t), y = 0.28+0.06·sin(2.1t) (유리구 안 비율, 위가 0)."""
@@ -231,21 +232,36 @@ def sprite(rows, legend):
                 g_, col_ = legend[ch]
                 out.append((r, c, g_, col_))
     return out, len(rows), max(len(x) for x in rows)
-SNOWMAN = sprite([" h ", "(e)", "(o)", "(_)"], {"h": ("^", DARK), "(": ("(", WHITE), ")": (")", WHITE), "e": ("o", ORANGE), "o": ("@", WHITE), "_": ("@", WHITE)})
-def kid(coat, arm_up):
-    return sprite([" h ", "s" + "f" + ("/" if arm_up else " "), " c ", " l "], {"h": ("n", coat), "f": ("o", SKIN), "s": ("\\" if not arm_up else " ", coat), "/": ("/", coat), "c": ("#", coat), "l": ("|", DARK)})
-CAT = [sprite(["/\\  ", "(=)~"], {"/": ("/", ORANGE), "\\": ("\\", ORANGE), "(": ("(", ORANGE), ")": (")", ORANGE), "=": ("=", (255, 190, 120)), "~": ("~", ORANGE)}),
-       sprite(["/\\  ", "(=))"], {"/": ("/", ORANGE), "\\": ("\\", ORANGE), "(": ("(", ORANGE), ")": (")", ORANGE), "=": ("=", (255, 190, 120))})]
-def santa(wave):
-    rows = ["  *  " if not wave else "  * /", " /^\\ ", " (o) ", "[###]", " d d "]
-    lg = {"*": ("*", WHITE), "/": ("/", RED), "^": ("^", RED), "\\": ("\\", RED), "(": ("(", WHITE), ")": (")", WHITE), "o": ("o", SKIN),
-          "[": ("[", RED), "]": ("]", RED), "#": ("#", RED), "d": ("|", DARK)}
+SM_LG = {"[": ("[", DARK), "#": ("#", DARK), "]": ("]", DARK), "=": ("=", DARK), "(": ("(", WHITE), ")": (")", WHITE),
+         "o": ("o", DARK), ">": (">", ORANGE), "*": ("*", DARK), "_": ("_", WHITE), "@": ("@", WHITE)}
+SM_ROWS = ["  [#]  ", " ===== ", " (o o) ", " ( > ) ", "(@ * @)", "(@ * @)", "(@@@@@)"]
+SM_PARTS = {"base": [6], "body": [4, 5], "head": [2, 3], "hat": [0, 1], "nose": []}
+def snowman(nparts):
+    order = ["base", "body", "head", "hat", "nose"][:nparts]
+    rows_on = sum((SM_PARTS[p_] for p_ in order), [])
+    rows = [SM_ROWS[r] if r in rows_on else " " * 7 for r in range(7)]
+    if "head" in order and "nose" not in order:
+        rows[3] = " (   ) "
+    return sprite(rows, SM_LG)
+def kid(coat, pose):
+    # pose: 0 차렷, 1 오른쪽으로 밀기, 2 왼쪽으로 밀기, 3 손 흔들기
+    arms = {0: "/#\\", 1: " #=", 2: "=# ", 3: "/#/"}[pose]
+    rows = [" * ", " o ", arms, " # ", "/ \\"]
+    lg = {"*": ("*", WHITE), "o": ("o", SKIN), "/": ("/", coat), "\\": ("\\", coat), "#": ("#", coat), "=": ("=", SKIN)}
     sp_, h_, w_ = sprite(rows, lg)
-    sp_.append((3, 2, "=", DARK))                         # 허리띠
-    if wave:
-        sp_ = [(r, c, g, (RED if (r, c) == (0, 4) else col_)) for r, c, g, col_ in sp_]
+    sp_ = [(r, c, g, (DARK if r == 4 else col_)) for r, c, g, col_ in sp_]
+    sp_.append((0, 1, "*", WHITE)); sp_ = [(r, c, g, (coat if r == 0 and c != 1 else col_)) for r, c, g, col_ in sp_]
     return sp_, h_, w_
-SACK = sprite([" @@", "@@@"], {"@": ("@", BROWN)})
+CAT = [sprite(["/\\ /\\", "(o.o)", " (_)~"], {"/": ("/", ORANGE), "\\": ("\\", ORANGE), "(": ("(", ORANGE), ")": (")", ORANGE), "o": ("o", DARK), ".": (".", (255, 190, 150)), "_": ("_", ORANGE), "~": ("~", ORANGE)}),
+       sprite(["/\\ /\\", "(o.o)", " (_))"], {"/": ("/", ORANGE), "\\": ("\\", ORANGE), "(": ("(", ORANGE), ")": (")", ORANGE), "o": ("o", DARK), ".": (".", (255, 190, 150)), "_": ("_", ORANGE)})]
+def santa(wave):
+    rows = ["   *  ", "  /^\\ ", " (o o)" + ("/" if wave else " "), " (@@@)", "[#=#]", " # # ", " d d "]
+    lg = {"*": ("*", WHITE), "/": ("/", RED), "^": ("^", RED), "\\": ("\\", RED), "(": ("(", SKIN), ")": (")", SKIN), "o": ("o", DARK),
+          "@": ("@", WHITE), "[": ("[", RED), "]": ("]", RED), "#": ("#", RED), "=": ("=", DARK), "d": ("|", DARK)}
+    sp_, h_, w_ = sprite(rows, lg)
+    sp_ = [(r, c, g, (SKIN if (r, c) == (2, 6) else (WHITE if r == 3 and g in "()" else col_))) for r, c, g, col_ in sp_]
+    return sp_, h_, 7
+SACK = sprite([" @@ ", "@@@@", "@@@@"], {"@": ("@", BROWN)})
 def put_sprite(col, glyph, spr, cx, base, pop=1.0, seed=0):
     cells, h_, w_ = spr
     x0 = int(round(cx - w_ / 2)); y0 = base - h_ + 1
@@ -416,23 +432,6 @@ def render(t):
             sy = TREE_BASE - 2 - TH
             a = eout((t - EV["treestar"]) / 0.3)
             col[sy, TREE_X] = np.array((255, 220, 120)) * a; glyph[sy, TREE_X] = GI["*"]; glow[sy, TREE_X] += np.array((255, 200, 90)) * a * 1.4
-    # 광장 앞쪽: 눈사람과 아이들, 고양이, 산타
-    FG = TREE_BASE
-    if t >= EV["snowman"]:
-        pa = eout((t - EV["snowman"]) / 0.5)
-        put_sprite(col, glyph, SNOWMAN, fx_col(0.46), FG, pa, 1)
-        for k, (f_, coat) in enumerate(((0.41, RED), (0.51, BLUE))):
-            pk = eout((t - EV["snowman"] - 0.25 - k * 0.2) / 0.4)
-            if pk > 0:
-                hop = 1 if (math.sin(t * 5 + k * 2) > 0.6) else 0          # 신나서 폴짝
-                put_sprite(col, glyph, kid(coat, int(t * 2 + k) % 2 == 0), fx_col(f_), FG - hop, pk, 3 + k)
-    if t >= EV["cat"]:
-        put_sprite(col, glyph, CAT[int(t * 1.6) % 2], fx_col(0.56), FG, eout((t - EV["cat"]) / 0.4), 5)
-    if t >= EV["santa"]:
-        ps = eout((t - EV["santa"]) / 0.5)
-        waving = t >= EV["wave"] and ((t - EV["wave"]) % 1.5) < 0.7 and int((t - EV["wave"]) * 6) % 2 == 0
-        put_sprite(col, glyph, santa(waving), fx_col(0.77), FG, ps, 7)
-        put_sprite(col, glyph, SACK, fx_col(0.77) + 4, FG, ps, 8)
     # 눈
     if t >= EV["snow"]:
         n = int(NFLAKE * eout((t - EV["snow"]) / 1.2))
@@ -454,6 +453,32 @@ def render(t):
             if 0 <= r_ < R and 0 <= c_ < C and INSIDE[r_, c_] and not (GROUND[r_, c_] and swirl < 0.2):
                 v = 170 + 85 * dep
                 col[r_, c_] = (v, v, min(255, v + 10)); glyph[r_, c_] = GI["*" if dep > 0.88 else ("+" if dep > 0.55 else ".")]
+    # 광장 앞쪽: 아이들이 눈사람을 만듦, 고양이, 산타
+    FG = TREE_BASE
+    if t >= EV["kids"]:
+        building = EV["build"] <= t < EV["build"] + LOOP["build"][1] + 0.2
+        nparts = loop_progress("build", t) if t >= EV["build"] else 0
+        if nparts:
+            put_sprite(col, glyph, snowman(nparts), fx_col(0.45), FG, 1.0, 1)
+        for k, (f_, coat) in enumerate(((0.385, RED), (0.515, BLUE))):
+            pk = eout((t - EV["kids"] - k * 0.2) / 0.4)
+            if pk <= 0:
+                continue
+            if building:
+                pose = (1 if k == 0 else 2) if int(t * 4) % 2 == 0 else 0      # 눈덩이를 미는 중
+            elif nparts >= 5:
+                pose = 3 if int(t * 3 + k) % 2 == 0 else 0                     # 다 만들고 신나서 손 흔듦
+            else:
+                pose = 0
+            hop = 1 if (nparts >= 5 and math.sin(t * 5 + k * 2) > 0.6) else 0
+            put_sprite(col, glyph, kid(coat, pose), fx_col(f_), FG - hop, pk, 3 + k)
+    if t >= EV["cat"]:
+        put_sprite(col, glyph, CAT[int(t * 1.6) % 2], fx_col(0.575), FG, eout((t - EV["cat"]) / 0.4), 5)
+    if t >= EV["santa"]:
+        ps = eout((t - EV["santa"]) / 0.5)
+        waving = t >= EV["wave"] and ((t - EV["wave"]) % 1.5) < 0.7 and int((t - EV["wave"]) * 6) % 2 == 0
+        put_sprite(col, glyph, santa(waving), fx_col(0.785), FG, ps, 7)
+        put_sprite(col, glyph, SACK, fx_col(0.785) + 6, FG, ps, 8)
     # 뱁뱁이
     if t >= EV["bird"]:
         fx, fy, right, wing = bird_state(t)
