@@ -79,13 +79,11 @@ import json
 TL = json.load(open(sys.argv[2]))
 EXEC = sorted(TL["events"].values())
 SHAKES = [TL["events"]["shake"] + 1.2 / 3 * i for i in range(3)]
+# 타자 소리: 글자마다 '딸깍'(사용자가 좋다고 함). 줄 실행 때 울리던 '띵'은 뺌(거슬린다고 함)
 for tk in TL["clicks"]:
     tk += rng.uniform(-0.004, 0.004)
     c = np.diff(rng.uniform(-1, 1, int(0.012 * SR)), prepend=0) * np.exp(-np.arange(int(0.012 * SR)) / SR / 0.003)
     put(tk, c, 0.045)
-for e in EXEC:
-    put(e + 0.02, musicbox(f(24), 1.2, 1.0), 0.06)
-    put(e + 0.07, musicbox(f(31), 1.0, 0.8), 0.045)
 for i, SHAKE in enumerate(SHAKES):
   for k in range(10 + 6 * i):
                                   # 흔들 때 유리 방울
