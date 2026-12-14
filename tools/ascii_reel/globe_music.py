@@ -2,7 +2,7 @@
 
 3/4박자 84BPM, 16마디. 오르골 = 사인파 + 비정수배 배음(종소리) + 빠른 감쇠.
 옆에 누군가 와서 앉는 13마디부터 낮은 화음(따뜻한 첼로 같은 소리)이 더해진다.
-사용: python3 -I xmas_music.py <출력.wav>
+사용: python3 -I globe_music.py <출력.wav> <시간표.json>
 """
 import sys, wave
 import numpy as np
@@ -75,21 +75,22 @@ for b, (bar, (root, tri)) in enumerate(zip(MEL, CH)):
 
 # ---- 효과음: 타자(글자마다), 실행(작은 종), 흔들기(유리 방울 소리) ----
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
-TYPE = [(2.6, 3.8, 27), (5.4, 6.4, 22), (8.0, 9.0, 21), (12.4, 14.0, 34), (17.4, 19.0, 34), (21.0, 22.2, 24), (24.4, 25.2, 13), (28.6, 30.2, 30), (10.25, 10.8, 3)]
-EXEC = [0.0, 3.95, 6.55, 9.15, 10.95, 14.15, 19.15, 22.35, 25.35, 30.35]
-SHAKE = 25.35
-tick = np.zeros(int(0.012 * SR), np.float32)
-for a, b, n in TYPE:
-    for j in range(n):
-        tk = a + (b - a) * j / n + rng.uniform(-0.006, 0.006)
-        c = np.diff(rng.uniform(-1, 1, int(0.012 * SR)), prepend=0) * np.exp(-np.arange(int(0.012 * SR)) / SR / 0.003)
-        put(tk, c, 0.05)
+import json
+TL = json.load(open(sys.argv[2]))
+EXEC = sorted(TL["events"].values())
+SHAKES = [TL["events"]["shake"] + 1.2 / 3 * i for i in range(3)]
+for tk in TL["clicks"]:
+    tk += rng.uniform(-0.004, 0.004)
+    c = np.diff(rng.uniform(-1, 1, int(0.012 * SR)), prepend=0) * np.exp(-np.arange(int(0.012 * SR)) / SR / 0.003)
+    put(tk, c, 0.045)
 for e in EXEC:
-    put(e + 0.02, musicbox(f(24), 1.2, 1.0), 0.07)
-    put(e + 0.07, musicbox(f(31), 1.0, 0.8), 0.05)
-for k in range(26):                                   # 흔들 때 유리 방울
-    tk = SHAKE + rng.uniform(0, 1.4) ** 1.6
-    put(tk, musicbox(f(rng.choice([24, 28, 31, 36, 40]), C5), 0.7, rng.uniform(0.4, 1)), 0.05)
+    put(e + 0.02, musicbox(f(24), 1.2, 1.0), 0.06)
+    put(e + 0.07, musicbox(f(31), 1.0, 0.8), 0.045)
+for i, SHAKE in enumerate(SHAKES):
+  for k in range(10 + 6 * i):
+                                  # 흔들 때 유리 방울
+    tk = SHAKE + rng.uniform(0, 1.0) ** 1.6
+    put(tk, musicbox(f(rng.choice([24, 28, 31, 36, 40]), C5), 0.7, rng.uniform(0.4, 1)), 0.04 + 0.01 * i)
 
 # 아주 옅은 바람(눈 오는 밤)
 wind = rng.normal(0, 1, N).astype(np.float32)
