@@ -13,3 +13,7 @@
 - `xmas_reel.py`: 영상(36초). `python3 -I xmas_reel.py <dl폴더> <출력.mp4>` / `stills t1 t2 …`로 정지 장면. `<dl폴더>`에 `dir_back.png`(assets/turnaround) 필요
 - `xmas_music.py`: 오르골 음악(새 멜로디, 3/4박자 84BPM 16마디)
 - `xmas_window.py`: 첫 시험 장면 1장
+
+## 「christmas.py」 스노볼 (2026-12-14 초안)
+- `globe_reel.py`: 코드 한 줄이 실행되는 순간 스노볼 그림이 바뀌는 릴스(35초). `<dl폴더>`에 `emotes/emo_23.png` 필요
+- `globe_music.py`: 오르골 음악 + 타자·실행·흔들기 효과음
