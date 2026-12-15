@@ -881,21 +881,43 @@ def banner(t):
     a = cv2.remap(a, xs, ys2.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
     return Image.fromarray(a)
 
+SEEDS = [(random.Random(i).uniform(0, 6.28), random.Random(i + 50).uniform(0.6, 1.0)) for i in range(4)]
+def dandelion(d, cx, cy, R, t):
+    """민들레 씨앗 공: 가운데에서 뻗은 가는 털 + 끝마다 작은 솜"""
+    r = random.Random(21)
+    d.ellipse([cx - R - 18, cy - R - 18, cx + R + 18, cy + R + 18], fill=(255, 255, 255, 150))   # 은은한 솜 뭉치
+    for i in range(70):
+        a = i / 70 * 2 * math.pi + r.uniform(-0.03, 0.03)
+        rr = R * r.uniform(0.85, 1.0)
+        ex, ey = cx + math.cos(a) * rr, cy + math.sin(a) * rr
+        d.line([(cx, cy), (ex, ey)], fill=(150, 150, 150, 255), width=3)
+        for da in (-0.5, 0, 0.5):                      # 끝 솜털
+            d.line([(ex, ey), (ex + math.cos(a + da) * 16, ey + math.sin(a + da) * 16)], fill=(120, 120, 120, 255), width=3)
+    d.ellipse([cx - 14, cy - 14, cx + 14, cy + 14], fill=(150, 130, 80, 255), outline=(0, 0, 0, 255), width=4)
+
 def cheer_flag(t):
-    """원래 응원 그림에서 작은 깃발을 지우고, 긴 깃대 + 긴 깃발을 날개에 쥐여 흔듦"""
+    """원래 응원 그림에서 작은 깃발을 지우고, 날개에 민들레 꽃줄기를 쥐여 줌 (줄기는 고정, 씨앗 몇 개만 천천히 날아감)"""
     W_, H_ = 1500, 1400
     cv = Image.new('RGBA', (W_, H_), (0, 0, 0, 0)); ox, oy = 300, 420
-    hx, hy = ox + 215, oy + 430                       # 깃대를 쥔 날개 끝
-    ang = math.radians(-6)                            # 깃대 고정
-    L = 640
-    tx, ty = hx + math.sin(ang) * L, hy - math.cos(ang) * L
+    hx, hy = ox + 215, oy + 430                       # 줄기를 쥔 날개 끝
     d = ImageDraw.Draw(cv)
-    d.line([(hx - math.sin(ang) * 40, hy + math.cos(ang) * 40), (tx, ty)], fill=(110, 75, 40, 255), width=16)
-    d.ellipse([tx - 16, ty - 16, tx + 16, ty + 16], fill=(255, 205, 60, 255), outline=(0, 0, 0, 255), width=4)
+    pts = [(hx + 6 * math.sin(u * 2.2) - 30 * u, hy + 30 - 430 * u) for u in np.linspace(0, 1, 30)]
+    d.line(pts, fill=(0, 0, 0, 255), width=18, joint='curve')
+    d.line(pts, fill=(120, 180, 80, 255), width=9, joint='curve')
+    lx, ly = pts[12]                                  # 작은 잎 하나
+    leaf = [(lx, ly), (lx - 60, ly - 30), (lx - 95, ly - 10), (lx - 55, ly + 12)]
+    d.polygon(leaf, fill=(130, 190, 90, 255), outline=(0, 0, 0, 255), width=6)
+    tx, ty = pts[-1]
+    dandelion(d, tx, ty - 80, 110, t)
+    for k, (ph, sp) in enumerate(SEEDS):               # 날아가는 씨앗
+        u = ((t * 0.12 * sp + k / 4) % 1)
+        sx = tx + 60 + u * 520 + 30 * math.sin(t * 1.3 + ph)
+        sy = ty - 120 - u * 220
+        al = int(255 * min(1, 4 * (1 - u)))
+        d.line([(sx, sy), (sx, sy + 22)], fill=(140, 140, 140, al), width=3)
+        for da in (-0.9, -0.45, 0, 0.45, 0.9):
+            d.line([(sx, sy), (sx + math.sin(da) * 16, sy - math.cos(da) * 16)], fill=(120, 120, 120, al), width=3)
     cv.alpha_composite(CHEER2, (ox, oy))
-    fl = banner(t)
-    fl = fl.rotate(-math.degrees(ang) * 0.6, expand=True, resample=Image.BICUBIC)
-    cv.alpha_composite(fl, (int(tx - 4), int(ty - 30)))
     return cv, (ox + (CHEER2_BB[0] + CHEER2_BB[2]) / 2, oy + (CHEER2_BB[1] + CHEER2_BB[3]) / 2)
 
 def scene7(t):
