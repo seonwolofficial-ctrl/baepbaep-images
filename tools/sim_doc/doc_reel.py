@@ -881,18 +881,19 @@ def banner(t):
     a = cv2.remap(a, xs, ys2.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
     return Image.fromarray(a)
 
-SEEDS = [(random.Random(i).uniform(0, 6.28), random.Random(i + 50).uniform(0.6, 1.0)) for i in range(4)]
+SEEDS = [(random.Random(i).uniform(0, 6.28), random.Random(i + 50).uniform(0.7, 1.2), random.Random(i + 99).uniform(-0.9, 0.6)) for i in range(14)]
 def dandelion(d, cx, cy, R, t):
     """민들레 씨앗 공: 가운데에서 뻗은 가는 털 + 끝마다 작은 솜"""
     r = random.Random(21)
-    d.ellipse([cx - R - 18, cy - R - 18, cx + R + 18, cy + R + 18], fill=(255, 255, 255, 150))   # 은은한 솜 뭉치
-    for i in range(70):
-        a = i / 70 * 2 * math.pi + r.uniform(-0.03, 0.03)
-        rr = R * r.uniform(0.85, 1.0)
-        ex, ey = cx + math.cos(a) * rr, cy + math.sin(a) * rr
-        d.line([(cx, cy), (ex, ey)], fill=(150, 150, 150, 255), width=3)
-        for da in (-0.5, 0, 0.5):                      # 끝 솜털
-            d.line([(ex, ey), (ex + math.cos(a + da) * 16, ey + math.sin(a + da) * 16)], fill=(120, 120, 120, 255), width=3)
+    d.ellipse([cx - R - 22, cy - R - 22, cx + R + 22, cy + R + 22], fill=(255, 255, 255, 215))   # 은은한 솜 뭉치
+    for layer, (n, rmin, col, tuft) in enumerate([(100, 0.78, (205, 205, 205, 255), (175, 175, 175, 255)), (130, 0.9, (190, 190, 190, 255), (150, 150, 150, 255))]):
+        for i in range(n):
+            a = i / n * 2 * math.pi + r.uniform(-0.04, 0.04) + layer * 0.02
+            rr = R * r.uniform(rmin, 1.0)
+            ex, ey = cx + math.cos(a) * rr, cy + math.sin(a) * rr
+            d.line([(cx, cy), (ex, ey)], fill=col, width=2)
+            for da in (-0.6, -0.3, 0, 0.3, 0.6):              # 끝 솜털
+                d.line([(ex, ey), (ex + math.cos(a + da) * 18, ey + math.sin(a + da) * 18)], fill=tuft, width=2)
     d.ellipse([cx - 14, cy - 14, cx + 14, cy + 14], fill=(150, 130, 80, 255), outline=(0, 0, 0, 255), width=4)
 
 def cheer_flag(t):
@@ -901,22 +902,25 @@ def cheer_flag(t):
     cv = Image.new('RGBA', (W_, H_), (0, 0, 0, 0)); ox, oy = 300, 420
     hx, hy = ox + 215, oy + 430                       # 줄기를 쥔 날개 끝
     d = ImageDraw.Draw(cv)
-    pts = [(hx + 6 * math.sin(u * 2.2) - 30 * u, hy + 30 - 430 * u) for u in np.linspace(0, 1, 30)]
+    pts = [(hx + 6 * math.sin(u * 2.2) - 24 * u, hy + 30 - 300 * u) for u in np.linspace(0, 1, 30)]
     d.line(pts, fill=(0, 0, 0, 255), width=18, joint='curve')
     d.line(pts, fill=(120, 180, 80, 255), width=9, joint='curve')
     lx, ly = pts[12]                                  # 작은 잎 하나
     leaf = [(lx, ly), (lx - 60, ly - 30), (lx - 95, ly - 10), (lx - 55, ly + 12)]
     d.polygon(leaf, fill=(130, 190, 90, 255), outline=(0, 0, 0, 255), width=6)
     tx, ty = pts[-1]
-    dandelion(d, tx, ty - 80, 110, t)
-    for k, (ph, sp) in enumerate(SEEDS):               # 날아가는 씨앗
-        u = ((t * 0.12 * sp + k / 4) % 1)
-        sx = tx + 60 + u * 520 + 30 * math.sin(t * 1.3 + ph)
-        sy = ty - 120 - u * 220
-        al = int(255 * min(1, 4 * (1 - u)))
-        d.line([(sx, sy), (sx, sy + 22)], fill=(140, 140, 140, al), width=3)
+    dandelion(d, tx, ty - 100, 140, t)
+    hx_, hy_ = tx, ty - 100
+    for k, (ph, sp, ang0) in enumerate(SEEDS):        # 바람에 날려 오른쪽 위로 흩어지는 씨앗
+        u = ((t * 0.16 * sp + k / len(SEEDS)) % 1)
+        sx0, sy0 = hx_ + math.cos(ang0) * 120, hy_ + math.sin(ang0) * 120
+        sx = sx0 + u * 700 + 35 * math.sin(t * 1.6 + ph) * u
+        sy = sy0 - u * 200 + 25 * math.sin(t * 2.1 + ph * 2) * u
+        al = int(255 * min(1, 5 * (1 - u), 6 * u))
+        tilt = 0.5 * math.sin(t * 1.6 + ph)
+        d.line([(sx, sy), (sx - math.sin(tilt) * 24, sy + math.cos(tilt) * 24)], fill=(140, 140, 140, al), width=3)
         for da in (-0.9, -0.45, 0, 0.45, 0.9):
-            d.line([(sx, sy), (sx + math.sin(da) * 16, sy - math.cos(da) * 16)], fill=(120, 120, 120, al), width=3)
+            d.line([(sx, sy), (sx + math.sin(da + tilt) * 18, sy - math.cos(da + tilt) * 18)], fill=(115, 115, 115, al), width=2)
     cv.alpha_composite(CHEER2, (ox, oy))
     return cv, (ox + (CHEER2_BB[0] + CHEER2_BB[2]) / 2, oy + (CHEER2_BB[1] + CHEER2_BB[3]) / 2)
 
