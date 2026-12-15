@@ -15,7 +15,7 @@ PREVIEW = [float(x) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 and sy
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda n: Image.open(os.path.join(HERE, 'parts', n + '.png')).convert('RGBA')
 
-W, H, FPS, DUR = 1080, 1920, 30, 58.0
+W, H, FPS, DUR = 1080, 1920, 30, 62.5
 NOTO_B = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 NOTO_K = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
 GAEGU = '/home/claude/fonts/Gaegu-Bold.ttf'
@@ -936,19 +936,19 @@ def scene7(t):
             if y < 1100:
                 d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(255, 255, 255, int(200 * v * (k - 0.5) * 2)))
     bob = math.sin(t * 3) * 8
-    if t < 54.5:
+    if t < 57.6:
         cvf, (bcx, bcy) = cheer_flag(t)
         sc = 440 / (CHEER2_BB[3] - CHEER2_BB[1])
         cvf = cvf.resize((int(cvf.width * sc), int(cvf.height * sc)), Image.LANCZOS)
-        al = k * clamp((54.5 - t) / 0.3)
+        al = k * clamp((57.6 - t) / 0.4)
         im = cvf.copy(); im.putalpha(im.split()[3].point(lambda v: int(v * al)))
         c.alpha_composite(im, (int(500 - bcx * sc), int(800 + bob - bcy * sc)))
     brown = (74, 50, 36)
     def say(lines, cy, a, b=None, emojis=None, font=END):
         if t < a:
             return
-        al = clamp((t - a) / 0.25) * (clamp((b - t) / 0.2) if b else 1)
-        dy = (1 - ease((t - a) / 0.3)) * 12
+        al = clamp((t - a) / 0.45) * (clamp((b - t) / 0.35) if b else 1)
+        dy = (1 - ease((t - a) / 0.5)) * 12
         draw_lines(c, lines, cy, font, fill=brown, stroke=None, alpha=al, dy=dy)
         if emojis and t > a + 0.3:
             lh = font.size * 1.32
@@ -956,12 +956,12 @@ def scene7(t):
             for li, em in emojis.items():
                 lw = text_w(font, lines[li])
                 put(c, em, 540 + lw / 2 + 50, y0 + li * lh + 4, clamp((t - a - 0.3) / 0.3) * al)
-    say(['진짜인지 가짜인지', '아직 아무도 몰라요'], 1300, T0 + 0.35, T0 + 2.6)
-    say(['혹시 튜토리얼이라면,', '넘어져도 괜찮아요', '다시 하면 되니까'], 1330, T0 + 2.7, T0 + 5.3)
-    say(['진짜라면,', '오늘을 버텨 낸 당신이', '이 세상에서 제일 진짜예요'], 1330, T0 + 5.4, 54.5, emojis={2: EMO})
+    say(['진짜인지 가짜인지', '아직 아무도 몰라요'], 1300, T0 + 0.4, T0 + 3.4)
+    say(['혹시 튜토리얼이라면,', '넘어져도 괜찮아요', '다시 하면 되니까'], 1330, T0 + 3.6, T0 + 7.4)
+    say(['진짜라면,', '오늘을 버텨 낸 당신이', '이 세상에서 제일 진짜예요'], 1330, T0 + 7.6, 57.6, emojis={2: EMO})
     # 8컷: 팔로워에게 전하는 말 (글자 + 이모지)
-    say(['오늘도 봐 줘서 고마워요', '', '진짜든 가짜든,', '여기서 만난 우리는', '진짜니까'], 900, 54.7, emojis={0: HEART, 4: EMO})
-    say(['- 뱁뱁이 -'], 1330, 55.6, font=F(GAEGU, 56))
+    say(['오늘도 봐 줘서 고마워요', '', '진짜든 가짜든,', '여기서 만난 우리는', '진짜니까'], 900, 58.0, emojis={0: HEART, 4: EMO})
+    say(['- 뱁뱁이 -'], 1330, 59.4, font=F(GAEGU, 56))
     return c
 
 HEART = emoji_img('💛', 70)
