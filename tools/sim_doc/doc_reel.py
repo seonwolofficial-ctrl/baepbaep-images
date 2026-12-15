@@ -761,7 +761,6 @@ def scope_view(t):
     global BLUE_FRAMES
     if BLUE_DOT is None:
         BLUE_DOT = blue_dotbird()
-        BLUE_FRAMES = [blue_bird(k / 8) for k in range(8)]
         SKY = gradient((10, 14, 40), (30, 30, 80)).resize((1800, 1200))
         d = ImageDraw.Draw(SKY); r = random.Random(11)
         for _ in range(420):
@@ -788,9 +787,8 @@ def scope_view(t):
                 x, y = bx + r.randint(-3, 3) * q, by + r.randint(-3, 3) * q
                 d.rectangle([x, y, x + q, y + q], fill=r.choice([(255, 60, 120, 255), (60, 255, 200, 255), (255, 255, 255, 255)]))
         else:
-            h = 120 * zoom
-            fr = BLUE_FRAMES[int(t * 40) % 8]
-            im = fr.resize((int(fr.width * h / fr.height), int(h)), Image.BILINEAR)
+            h = 70 * zoom
+            im = BLUE_DOT.resize((int(BLUE_DOT.width * h / BLUE_DOT.height), int(h)), Image.NEAREST)
             view.alpha_composite(im, (int(bx - im.width / 2), int(by - im.height / 2)))
     return view
 
@@ -879,7 +877,7 @@ def banner(t):
     a = np.array(fl)
     xs = np.arange(a.shape[1])[None, :].repeat(a.shape[0], 0).astype(np.float32)
     ys = np.arange(a.shape[0])[:, None].repeat(a.shape[1], 1).astype(np.float32)
-    ys2 = ys + 22 * (xs / w_) * np.sin(xs / 70 - t * 8)
+    ys2 = ys + 10 * (xs / w_) * np.sin(xs / 70)       # 천은 살짝 굽은 모양으로 고정
     a = cv2.remap(a, xs, ys2.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
     return Image.fromarray(a)
 
@@ -888,7 +886,7 @@ def cheer_flag(t):
     W_, H_ = 1500, 1400
     cv = Image.new('RGBA', (W_, H_), (0, 0, 0, 0)); ox, oy = 300, 420
     hx, hy = ox + 215, oy + 430                       # 깃대를 쥔 날개 끝
-    ang = math.radians(-8 + 10 * math.sin(t * 4.2))   # 흔드는 각도
+    ang = math.radians(-6)                            # 깃대 고정
     L = 640
     tx, ty = hx + math.sin(ang) * L, hy - math.cos(ang) * L
     d = ImageDraw.Draw(cv)
