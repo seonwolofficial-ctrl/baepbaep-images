@@ -221,7 +221,6 @@ def scene1(t):
         im = fit('heol', 400)
         im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))))
         put(c, im, 790, 1430)
-        bubble(c, t, 1.75, 3.2, ['뱁?!'], 580, 1170, tail=(0.6, 1))
     return c
 
 # 2컷 보스트롬 3.2~11.6
@@ -275,7 +274,6 @@ def scene2(t):
         k = back((t - 10.3) / 0.3)
         im = fit('meong', 330); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))))
         put(c, im, 800, 1570)
-        bubble(c, t, 10.55, 11.6, ['뱁...'], 560, 1480, tail=(0.6, 1))
     return c
 
 # 3컷 최소 길이 11.6~18.6
@@ -324,6 +322,57 @@ def scene3(t):
                     (15.9, 18.6, ['화면의 픽셀 같다는 해석도 있다', '(아직 증명은 안 됨)'])], cy=1400)
     return c
 
+
+# ---------- 달리기: 몸·날개 레이어 + 코드로 그리는 다리(실제 걷기 동작) ----------
+RUN_BODY, RUN_WING = P('run_body'), P('run_wing')
+HIPS = [(470, 652), (660, 652)]
+def draw_leg(d, hx, hy, ang, lift):
+    L = 80
+    fx, fy = hx + L * math.sin(ang), hy + L * math.cos(ang) - lift
+    w = 11
+    d.line([(hx, hy), (fx, fy)], fill=(0, 0, 0, 255), width=w)
+    for x_, y_ in [(hx, hy), (fx, fy)]:
+        d.ellipse([x_ - w / 2, y_ - w / 2, x_ + w / 2, y_ + w / 2], fill=(0, 0, 0, 255))
+    toe_tilt = ang * 0.6
+    for ta, tl in [(-0.15, 32), (0.35, 34), (0.85, 30), (math.pi + 0.5, 18)]:
+        a_ = ta - toe_tilt
+        tx, ty = fx + math.cos(a_) * tl, fy + math.sin(a_) * tl
+        d.line([(fx, fy), (tx, ty)], fill=(0, 0, 0, 255), width=w - 1)
+        d.ellipse([tx - 5, ty - 5, tx + 5, ty + 5], fill=(0, 0, 0, 255))
+
+def runner(phase, moving, squash=0.0):
+    """phase: 걸음 위상(라디안). moving=False면 서 있는 자세."""
+    import cv2
+    cv = Image.new('RGBA', (1024, 1024), (0, 0, 0, 0))
+    d = ImageDraw.Draw(cv)
+    bob = -abs(math.sin(phase)) * 16 if moving else 0
+    for k, (hx, hy) in enumerate(HIPS):
+        if moving:
+            p = phase + k * math.pi
+            ang = 0.62 * math.sin(p)
+            lift = max(0.0, math.cos(p)) * 22
+        else:
+            ang, lift = (0.12, 0) if k == 0 else (-0.12, 0)
+        draw_leg(d, hx, hy + bob * 0.3, ang, lift)
+    body = RUN_BODY
+    cv.alpha_composite(body, (0, int(bob)))
+    flap = math.sin(phase * 2) * 13 if moving else 0
+    wing = RUN_WING.rotate(flap, center=(432, 440 + bob), resample=Image.BICUBIC)
+    cv.alpha_composite(wing, (0, int(bob)))
+    if moving:
+        cv = cv.rotate(-5, center=(580, 560), resample=Image.BICUBIC)
+    if squash:
+        w_, h_ = int(1024 * (1 - 0.18 * squash)), int(1024 * (1 + 0.1 * squash))
+        cv = cv.resize((w_, h_), Image.BICUBIC)
+    # 흰 테두리(스티커)
+    al = np.array(cv.split()[3])
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19))
+    dil = cv2.GaussianBlur(cv2.dilate((al > 40).astype(np.uint8) * 255, k), (5, 5), 0)
+    base = Image.new('RGBA', cv.size, (255, 255, 255, 0)); base.putalpha(Image.fromarray(dil))
+    base.alpha_composite(cv)
+    return base
+RUN_S = 0.64           # 1024 캔버스 → 화면 배율
+
 # 4컷 제한속도 18.6~26.6
 def gauge(c, v, t, warn):
     cx, cy, R = 540, 640, 230
@@ -352,11 +401,11 @@ def scene4(t):
     moving = t < hit
     tt = min(t, hit)
     d.rectangle([0, 1130, W, 1190], fill=(40, 40, 60, 255))
-    off = (tt * 1400) % 160
+    off = (tt * 260) % 160
     for k in range(-1, 9):
         x = k * 160 - off
         d.rectangle([x, 1155, x + 80, 1165], fill=(230, 230, 120, 255))
-    if moving and t > 19.0:
+    if False:
         r = random.Random(int(t * 30))
         for _ in range(9):
             y = r.randint(700, 1120); x = r.randint(-100, 900)
@@ -375,30 +424,37 @@ def scene4(t):
     if t >= hit:
         v = 0.965 * (1 - ease((t - hit) / 1.2))
     gauge(c, v, t, 22.9 < t < 24.4)
-    # 뱁뱁이
-    bx = 470 if t < 19.2 else 470 + 120 * ease((t - 19.2) / 3.5)
-    by = 935
-    sx = sy = 1.0
-    if moving:
-        by += -abs(math.sin(t * 14)) * 22
+    # 뱁뱁이: 실제로 달려서 화면을 가로지름
+    t_run = 19.2
+    if t < t_run:
+        bx, phase, mv = 290, 0.0, False
+    elif t < hit:
+        u = (t - t_run) / (hit - t_run)
+        bx = 290 + 355 * u ** 1.5
+        phase = 2 * math.pi * (2.2 * (t - t_run) + 1.6 * (t - t_run) ** 2 / (hit - t_run))
+        mv = True
     else:
         k = clamp((t - hit) / 0.35)
-        sx = 1 - 0.18 * math.sin(k * math.pi); sy = 1 + 0.1 * math.sin(k * math.pi)
-        bx -= 50 * ease(k)
-    im = fit('run', 430)
-    if sx != 1:
-        im = im.resize((int(im.width * sx), int(im.height * sy)))
-    put(c, im, bx, by)
+        bx = 645 - 60 * ease(k)
+        phase, mv = 0.0, False
+    sq = math.sin(clamp((t - hit) / 0.35) * math.pi) if t >= hit else 0.0
+    rimg = runner(phase, mv, sq)
+    rimg = rimg.resize((int(rimg.width * RUN_S), int(rimg.height * RUN_S)), Image.BILINEAR)
+    by = 985
+    put(c, rimg, bx, by)
+    if mv:                                         # 몸 뒤 속도선
+        r = random.Random(int(t * 15))
+        for j in range(4):
+            y = by - 60 + j * 45 + r.randint(-6, 6)
+            x1 = bx - 330 - r.randint(0, 60)
+            d.line([(x1, y), (x1 + 120 + r.randint(0, 60), y)], fill=(255, 255, 255, 200), width=6)
     if t >= hit:
         fl = clamp(1 - (t - hit) / 0.5)
         d.line([(835, 640), (835, 1180)], fill=(150, 220, 255, int(255 * fl)), width=12)
         for k in range(3):                         # 머리 위 별
             ang = t * 5 + k * 2.09
-            sx_, sy_ = bx + math.cos(ang) * 120, by - 230 + math.sin(ang) * 30
+            sx_, sy_ = bx + 30 + math.cos(ang) * 120, by - 150 + math.sin(ang) * 30
             star(d, sx_, sy_, 26)
-        bubble(c, t, 23.95, 25.4, ['뱁...'], bx - 170, by - 330, tail=(0.6, 1))
-    else:
-        bubble(c, t, 19.5, 21.2, ['뱁뱁뱁뱁!'], 330, 650, tail=(0.6, 1))
     subtitle(c, t, [(18.7, 20.4, ['우주에는 제한속도가 있다']),
                     (20.4, 22.4, ['빛, 초속 약 30만 km']),
                     (22.4, 24.6, ['어떤 정보도 이보다 빨리 전달될 수 없다', '컴퓨터의 처리 속도 한계와 닮았다는 해석']),
@@ -509,29 +565,21 @@ def frame(t):
 # ---------- 소리 시간표 ----------
 ev(0.0, 'glitch', dur=0.75); ev(2.2, 'glitch', dur=0.15)
 ev(0.55, 'hit_low')
-ev(1.45, 'pop'); ev(1.75, 'baep', text='뱁?!', mood='surprise')
 for a, n in GRID_N[1:]:
     ev(a, 'tick', n=n)
-ev(9.6, 'blink'); ev(10.3, 'pop'); ev(10.55, 'baep', text='뱁...', mood='down')
 ev(11.9, 'whoosh', dur=2.3)
 for a in (14.25, 14.6, 14.95, 15.3):
     ev(a, 'pyo')
 ev(15.7, 'whoosh_down', dur=0.7)
-ev(16.75, 'baep', text='뱁…?', mood='question')
 ev(18.7, 'clock')
 ev(19.0, 'run', dur=4.6)
-ev(19.5, 'baep', text='뱁뱁뱁뱁!', mood='excited')
 ev(19.4, 'rise', dur=3.4)
 ev(22.95, 'beep'); ev(23.28, 'beep')
 ev(23.6, 'thud'); ev(23.65, 'stars', dur=1.3)
-ev(23.95, 'baep', text='뱁...', mood='down')
-ev(32.0, 'baep', text='뱁뱁, 뱁뱁뱁', mood='whisper')
 ev(33.6, 'silence', dur=0.55)
 ev(34.15, 'ddiriri')
-ev(39.4, 'baep', text='뱁! 뱁뱁!', mood='excited')
 ev(41.45, 'stamp')
 ev(43.6, 'warm_in')
-ev(49.0, 'baep', text='뱁뱁', mood='warm')
 for a, b, fn in SCENES[1:6]:
     ev(a, 'cut')
 
