@@ -176,8 +176,9 @@ def bubble(canvas, t, a, b, lines, cx, cy, tail=(0, 1), font=BUB):
 def top_label(canvas, warm=False):
     d = ImageDraw.Draw(canvas)
     col = (90, 62, 40, 170) if warm else (255, 255, 255, 140)
-    d.text((60, 214), '뱁뱁이 다큐  |  시뮬레이션 가설', font=LABEL, fill=col, anchor='lm')
-    d.line([(60, 240), (300, 240)], fill=col, width=3)
+    txt = '뱁뱁이 다큐  |  우리가 사는 세상은 시뮬레이션일까?'
+    d.text((60, 214), txt, font=LABEL, fill=col, anchor='lm')
+    d.line([(60, 242), (60 + text_w(LABEL, txt), 242)], fill=col, width=3)
 
 def stamp(canvas, warm=False):
     d = ImageDraw.Draw(canvas)
@@ -324,47 +325,77 @@ def scene3(t):
 
 
 # ---------- 달리기: 몸·날개 레이어 + 코드로 그리는 다리(실제 걷기 동작) ----------
-RUN_BODY, RUN_WING = P('run_body'), P('run_wing')
-HIPS = [(470, 652), (660, 652)]
-def draw_leg(d, hx, hy, ang, lift):
-    L = 80
+RUN_BODY, RUN_WING = P('run_body_noeyes'), P('run_wing')
+EYE_L, EYE_R = P('run_eyeL'), P('run_eyeR')
+HIPS = [(478, 650), (652, 650)]
+def draw_leg(d, hx, hy, ang, lift, col=(0, 0, 0, 255)):
+    L = 46
     fx, fy = hx + L * math.sin(ang), hy + L * math.cos(ang) - lift
     w = 11
-    d.line([(hx, hy), (fx, fy)], fill=(0, 0, 0, 255), width=w)
+    d.line([(hx, hy), (fx, fy)], fill=col, width=w)
     for x_, y_ in [(hx, hy), (fx, fy)]:
-        d.ellipse([x_ - w / 2, y_ - w / 2, x_ + w / 2, y_ + w / 2], fill=(0, 0, 0, 255))
+        d.ellipse([x_ - w / 2, y_ - w / 2, x_ + w / 2, y_ + w / 2], fill=col)
     toe_tilt = ang * 0.6
-    for ta, tl in [(-0.15, 32), (0.35, 34), (0.85, 30), (math.pi + 0.5, 18)]:
+    for ta, tl in [(-0.15, 24), (0.35, 26), (0.85, 22), (math.pi + 0.5, 13)]:
         a_ = ta - toe_tilt
         tx, ty = fx + math.cos(a_) * tl, fy + math.sin(a_) * tl
-        d.line([(fx, fy), (tx, ty)], fill=(0, 0, 0, 255), width=w - 1)
-        d.ellipse([tx - 5, ty - 5, tx + 5, ty + 5], fill=(0, 0, 0, 255))
+        d.line([(fx, fy), (tx, ty)], fill=col, width=w - 2)
+        d.ellipse([tx - 4.5, ty - 4.5, tx + 4.5, ty + 4.5], fill=col)
 
-def runner(phase, moving, squash=0.0):
+def draw_eyes(cv, d, expr, phase, t, bob):
+    cL, cR = (594, 415 + bob), (725, 422 + bob)
+    if expr == 'det':                     # 원래 눈, 발 디딜 때마다 살짝 찡그림
+        sq = 1 - 0.22 * abs(math.cos(phase))
+        for im, (x0, y0) in [(EYE_L, (568, 388)), (EYE_R, (701, 396))]:
+            e = im.resize((im.width, max(1, int(im.height * sq))))
+            cv.alpha_composite(e, (x0, int(y0 + bob + (im.height - e.height) / 2)))
+    elif expr == 'strain':                # > <  힘주는 눈 + 이마 땀
+        k = 3 * math.sin(phase * 2)
+        w = 10
+        d.line([(cL[0] - 16, cL[1] - 15 + k), (cL[0] + 14, cL[1]), (cL[0] - 16, cL[1] + 15 - k)], fill=(0, 0, 0, 255), width=w, joint='curve')
+        d.line([(cR[0] + 16, cR[1] - 15 + k), (cR[0] - 14, cR[1]), (cR[0] + 16, cR[1] + 15 - k)], fill=(0, 0, 0, 255), width=w, joint='curve')
+    elif expr == 'dizzy':                 # 뱅글뱅글 눈
+        for cx_, cy_ in (cL, cR):
+            pts = []
+            for i in range(60):
+                th = i / 59 * 4 * math.pi + t * 9
+                r_ = 2 + 18 * i / 59
+                pts.append((cx_ + math.cos(th) * r_, cy_ + math.sin(th) * r_))
+            d.line(pts, fill=(0, 0, 0, 255), width=6)
+
+def sweat(d, t, bob):
+    for j in range(3):                    # 머리 뒤로 날아가는 땀방울
+        u = ((t * 2.2 + j / 3) % 1)
+        x = 470 - 160 * u; y = 300 + bob - 40 * j + 60 * u * u
+        s_ = 14 * (1 - 0.4 * u)
+        d.polygon([(x + s_ * 1.6, y), (x, y - s_ * 0.8), (x - s_ * 0.6, y), (x, y + s_ * 0.8)], fill=(120, 200, 255, int(255 * (1 - u))))
+        d.ellipse([x - s_ * 0.9, y - s_ * 0.8, x + s_ * 0.7, y + s_ * 0.8], fill=(120, 200, 255, int(255 * (1 - u))))
+
+def runner(phase, moving, squash=0.0, expr='det', t=0.0):
     """phase: 걸음 위상(라디안). moving=False면 서 있는 자세."""
     import cv2
     cv = Image.new('RGBA', (1024, 1024), (0, 0, 0, 0))
     d = ImageDraw.Draw(cv)
-    bob = -abs(math.sin(phase)) * 16 if moving else 0
+    bob = -abs(math.sin(phase)) * 14 if moving else 0
     for k, (hx, hy) in enumerate(HIPS):
         if moving:
             p = phase + k * math.pi
-            ang = 0.62 * math.sin(p)
-            lift = max(0.0, math.cos(p)) * 22
+            draw_leg(d, hx, hy + bob * 0.3, 0.75 * math.sin(p - 0.7), max(0.0, math.cos(p - 0.7)) * 16, (0, 0, 0, 90))  # 잔상
+            draw_leg(d, hx, hy + bob * 0.3, 0.75 * math.sin(p), max(0.0, math.cos(p)) * 16)
         else:
-            ang, lift = (0.12, 0) if k == 0 else (-0.12, 0)
-        draw_leg(d, hx, hy + bob * 0.3, ang, lift)
-    body = RUN_BODY
-    cv.alpha_composite(body, (0, int(bob)))
-    flap = math.sin(phase * 2) * 13 if moving else 0
+            draw_leg(d, hx, hy, 0.12 if k == 0 else -0.12, 0)
+    cv.alpha_composite(RUN_BODY, (0, int(bob)))
+    draw_eyes(cv, d, expr, phase, t, int(bob))
+    if expr == 'strain':
+        sweat(d, t, bob)
+    flap = math.sin(t * 2 * math.pi * 7) * 28 if moving else (math.sin(t * 20) * 6 if expr == 'dizzy' else 0)
     wing = RUN_WING.rotate(flap, center=(432, 440 + bob), resample=Image.BICUBIC)
     cv.alpha_composite(wing, (0, int(bob)))
     if moving:
-        cv = cv.rotate(-5, center=(580, 560), resample=Image.BICUBIC)
+        cv = cv.rotate(-6, center=(580, 560), resample=Image.BICUBIC)
     if squash:
         w_, h_ = int(1024 * (1 - 0.18 * squash)), int(1024 * (1 + 0.1 * squash))
         cv = cv.resize((w_, h_), Image.BICUBIC)
-    # 흰 테두리(스티커)
     al = np.array(cv.split()[3])
     k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19))
     dil = cv2.GaussianBlur(cv2.dilate((al > 40).astype(np.uint8) * 255, k), (5, 5), 0)
@@ -431,16 +462,17 @@ def scene4(t):
     elif t < hit:
         u = (t - t_run) / (hit - t_run)
         bx = 290 + 355 * u ** 1.5
-        phase = 2 * math.pi * (2.2 * (t - t_run) + 1.6 * (t - t_run) ** 2 / (hit - t_run))
+        phase = 2 * math.pi * (5.0 * (t - t_run) + 2.0 * (t - t_run) ** 2 / (hit - t_run))
         mv = True
     else:
         k = clamp((t - hit) / 0.35)
         bx = 645 - 60 * ease(k)
         phase, mv = 0.0, False
     sq = math.sin(clamp((t - hit) / 0.35) * math.pi) if t >= hit else 0.0
-    rimg = runner(phase, mv, sq)
+    expr = 'dizzy' if t >= hit + 0.1 else ('strain' if t >= 20.8 else 'det')
+    rimg = runner(phase, mv, sq, expr, t)
     rimg = rimg.resize((int(rimg.width * RUN_S), int(rimg.height * RUN_S)), Image.BILINEAR)
-    by = 985
+    by = 999
     put(c, rimg, bx, by)
     if mv:                                         # 몸 뒤 속도선
         r = random.Random(int(t * 15))
