@@ -320,28 +320,67 @@ def lv_bird(t):
     im = Image.new('RGBA', (2 * LENS_R, 2 * LENS_R), (24, 30, 64, 255))
     b = fit('front', 480); im.alpha_composite(b, (LENS_R - b.width // 2, LENS_R - b.height // 2 + 10))
     return im
+def draw_feather(img, x0, y0, ang, sc):
+    """진짜 새 깃털: 깃대(아래 깃촉) + 좌우 폭이 다른 깃판 + 갈라진 틈 + 아래쪽 솜털"""
+    S = 420
+    f = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(f)
+    base, tip = (S * 0.5, S * 0.93), (S * 0.52, S * 0.05)
+    def spine(u):                                   # 살짝 휜 깃대
+        x = base[0] + (tip[0] - base[0]) * u + 28 * math.sin(u * math.pi) * 0.8
+        y = base[1] + (tip[1] - base[1]) * u
+        return x, y
+    def width(u, side):
+        if u < 0.18:
+            return 0
+        k = (u - 0.18) / 0.82
+        k = min(1.0, max(0.0, k))
+        w = (math.sin(min(1, k * 1.25) * math.pi / 2) ** 0.8) * max(0.0, 1 - k ** 3) ** 0.5
+        return w * (62 if side > 0 else 40)
+    notch = {1: (0.52, 0.6), -1: (0.70, 0.77)}     # 깃판이 갈라진 자리
+    for side in (1, -1):
+        pts = []
+        for i in range(0, 61):
+            u = 0.18 + 0.82 * i / 60
+            sx, sy = spine(u)
+            w = width(u, side)
+            n0, n1 = notch[side]
+            if n0 < u < n1:
+                w *= 0.55 + 0.45 * abs((u - (n0 + n1) / 2) / ((n1 - n0) / 2))
+            pts.append((sx + side * w, sy - w * 0.35))
+        poly = [spine(0.18)] + pts + [spine(1.0)]
+        d.polygon(poly, fill=(248, 200, 194, 255))
+        d.line(pts, fill=(222, 146, 142, 255), width=5)
+        for i in range(4, 60, 4):                   # 깃가지: 깃대에서 끝 쪽으로 비스듬히
+            u = 0.18 + 0.82 * i / 60
+            sx, sy = spine(u)
+            ex, ey = pts[i]
+            d.line([(sx, sy), ((sx + ex) / 2 + side * 4, (sy + ey) / 2 - 6), (ex, ey)], fill=(236, 172, 166, 255), width=3)
+    for k in range(9):                              # 아래쪽 보송한 솜털
+        u = 0.12 + k * 0.012
+        sx, sy = spine(u)
+        for side in (1, -1):
+            d.arc([sx - 30 if side < 0 else sx, sy - 22, sx + 30 if side > 0 else sx, sy + 22], 180 if side < 0 else 270, 270 if side < 0 else 360, fill=(255, 236, 232, 255), width=4)
+    d.line([spine(i / 40) for i in range(0, 41)], fill=(214, 136, 132, 255), width=7)
+    d.line([spine(0.0), (base[0], base[1] + 18)], fill=(255, 246, 238, 255), width=9)   # 깃촉
+    f = f.rotate(ang, expand=True, resample=Image.BICUBIC)
+    if sc != 1:
+        f = f.resize((int(f.width * sc), int(f.height * sc)), Image.LANCZOS)
+    img.alpha_composite(f, (int(x0 - f.width / 2), int(y0 - f.height / 2)))
+
 def lv_feather(t):
     S = 2 * LENS_R
-    im = Image.new('RGBA', (S, S), (253, 226, 222, 255))
-    puff = Image.new('RGBA', (S, S), (253, 226, 222, 0)); pd = ImageDraw.Draw(puff)
+    im = Image.new('RGBA', (S, S), (253, 228, 224, 255))
+    puff = Image.new('RGBA', (S, S), (253, 228, 224, 0)); pd = ImageDraw.Draw(puff)
     r = random.Random(8)
-    for _ in range(40):                               # 몽글몽글 솜털
+    for _ in range(36):                               # 배경: 몽글몽글 솜털
         x, y, rr = r.uniform(-40, S + 40), r.uniform(-40, S + 40), r.uniform(60, 130)
-        col = r.choice([(255, 236, 232), (246, 196, 190), (250, 212, 206), (255, 246, 236)])
-        pd.ellipse([x - rr, y - rr, x + rr, y + rr], fill=col + (200,))
+        col = r.choice([(255, 238, 234), (248, 206, 200), (252, 218, 212), (255, 246, 238)])
+        pd.ellipse([x - rr, y - rr, x + rr, y + rr], fill=col + (190,))
     im.alpha_composite(puff.filter(ImageFilter.GaussianBlur(18)))
+    draw_feather(im, 270, 360, 24, 1.5)
+    draw_feather(im, 500, 400, -20, 1.55)
     d = ImageDraw.Draw(im)
-    for (x, y, ang) in [(250, 250, -30), (520, 330, 20), (330, 540, 10), (560, 590, -25)]:   # 둥근 깃털 몇 개
-        f = Image.new('RGBA', (220, 300), (0, 0, 0, 0)); fd = ImageDraw.Draw(f)
-        fd.ellipse([20, 10, 200, 260], fill=(255, 250, 244, 235), outline=(232, 170, 165, 255), width=6)
-        fd.line([(110, 40), (110, 290)], fill=(232, 170, 165, 255), width=6)
-        for k in range(6):
-            yk = 70 + k * 30
-            fd.arc([110, yk - 30, 190, yk + 30], 200, 300, fill=(240, 190, 184, 255), width=4)
-            fd.arc([30, yk - 30, 110, yk + 30], 240, 340, fill=(240, 190, 184, 255), width=4)
-        f = f.rotate(ang, expand=True, resample=Image.BICUBIC)
-        im.alpha_composite(f, (int(x - f.width / 2), int(y - f.height / 2)))
-    for _ in range(10):                               # 반짝이
+    for _ in range(9):                                # 반짝이
         x, y, sz = r.uniform(80, 680), r.uniform(80, 680), r.uniform(10, 16)
         d.polygon([(x, y - sz), (x + sz * 0.3, y - sz * 0.3), (x + sz, y), (x + sz * 0.3, y + sz * 0.3), (x, y + sz), (x - sz * 0.3, y + sz * 0.3), (x - sz, y), (x - sz * 0.3, y - sz * 0.3)], fill=(255, 255, 255, 240))
     return im
@@ -454,7 +493,7 @@ def scene3(t):
 
 
 # ---------- 달리기: 몸·날개 레이어 + 코드로 그리는 다리(실제 걷기 동작) ----------
-RUN_BODY, RUN_WING = P('run_body_noeyes'), P('run_wing')
+RUN_BODY, RUN_WING = P('run_body2_noeyes'), P('run_farwing')
 EYE_L, EYE_R = P('run_eyeL'), P('run_eyeR')
 HIPS = [(478, 650), (652, 650)]
 def draw_leg(d, hx, hy, ang, lift, col=(0, 0, 0, 255)):
@@ -513,13 +552,13 @@ def runner(phase, moving, squash=0.0, expr='det', t=0.0):
             draw_leg(d, hx, hy + bob * 0.3, 0.75 * math.sin(p), max(0.0, math.cos(p)) * 16)
         else:
             draw_leg(d, hx, hy, 0.12 if k == 0 else -0.12, 0)
+    flap = math.sin(t * 2 * math.pi * 7) * 30 if moving else (math.sin(t * 20) * 8 if expr == 'dizzy' else 0)
+    wing = RUN_WING.rotate(flap, center=(398, 398), resample=Image.BICUBIC)   # 뒤쪽 날개: 몸 뒤에서 파닥
+    cv.alpha_composite(wing, (0, int(bob)))
     cv.alpha_composite(RUN_BODY, (0, int(bob)))
     draw_eyes(cv, d, expr, phase, t, int(bob))
     if expr == 'strain':
         sweat(d, t, bob)
-    flap = math.sin(t * 2 * math.pi * 7) * 28 if moving else (math.sin(t * 20) * 6 if expr == 'dizzy' else 0)
-    wing = RUN_WING.rotate(flap, center=(432, 440 + bob), resample=Image.BICUBIC)
-    cv.alpha_composite(wing, (0, int(bob)))
     if moving:
         cv = cv.rotate(-6, center=(580, 560), resample=Image.BICUBIC)
     if squash:
@@ -611,7 +650,7 @@ def scene4(t):
             d.line([(x1, y), (x1 + 120 + r.randint(0, 60), y)], fill=(255, 255, 255, 200), width=6)
     if t >= hit:
         fl = clamp(1 - (t - hit) / 0.5)
-        d.line([(835, 640), (835, 1180)], fill=(150, 220, 255, int(255 * fl)), width=12)
+        d.line([(835, 720), (835, 1180)], fill=(150, 220, 255, int(255 * fl)), width=12)
         for k in range(3):                         # 머리 위 별
             ang = t * 5 + k * 2.09
             sx_, sy_ = bx + 30 + math.cos(ang) * 120, by - 150 + math.sin(ang) * 30
@@ -664,19 +703,20 @@ def scope_view(t):
     global BLUE_FRAMES
     if BLUE_DOT is None:
         BLUE_DOT = blue_dotbird()
+        def blueify(im):
+            a = np.array(im).astype(int)
+            m = (a[..., 0] > 150) & (a[..., 0] - a[..., 2] > 40) & (a[..., 1] < 215) & (a[..., 3] > 0)
+            r_, g_, b_ = a[..., 0].copy(), a[..., 1].copy(), a[..., 2].copy()
+            a[m, 0] = (b_[m] * 0.55).astype(int); a[m, 1] = np.minimum(255, g_[m] + 25); a[m, 2] = r_[m]
+            return Image.fromarray(a.astype(np.uint8))
+        bbody, bwing = blueify(P('run_body2')), blueify(P('run_farwing'))
         BLUE_FRAMES = []
-        bw, bh = BLUE_DOT.size
-        for up in (True, False):                     # 날개 위·아래 두 장 (도트)
-            fr = Image.new('RGBA', (bw + 16, bh + 8), (0, 0, 0, 0))
-            fr.alpha_composite(BLUE_DOT, (8, 4))
-            fd = ImageDraw.Draw(fr)
-            sy = 4 + int(bh * 0.45)
-            for side in (-1, 1):
-                x0 = 8 + (2 if side < 0 else bw - 3)
-                tip = (x0 + side * 9, sy - 9) if up else (x0 + side * 9, sy + 6)
-                poly = [(x0, sy - 2), tip, (x0 + side * 2, sy + 4)]
-                fd.polygon(poly, fill=(95, 145, 215, 255), outline=(0, 0, 0, 255))
-            BLUE_FRAMES.append(fr)
+        for k in range(6):                         # 뒤쪽 날개가 위아래로 (원래 날개만 움직임)
+            cv = Image.new('RGBA', (1024, 1024), (0, 0, 0, 0))
+            cv.alpha_composite(bwing.rotate(32 * math.sin(k / 6 * 2 * math.pi), center=(398, 398), resample=Image.BICUBIC))
+            cv.alpha_composite(bbody)
+            cv = cv.crop((180, 230, 830, 700))
+            BLUE_FRAMES.append(cv)
         SKY = gradient((10, 14, 40), (30, 30, 80)).resize((1800, 1200))
         d = ImageDraw.Draw(SKY); r = random.Random(11)
         for _ in range(420):
@@ -703,9 +743,9 @@ def scope_view(t):
                 x, y = bx + r.randint(-3, 3) * q, by + r.randint(-3, 3) * q
                 d.rectangle([x, y, x + q, y + q], fill=r.choice([(255, 60, 120, 255), (60, 255, 200, 255), (255, 255, 255, 255)]))
         else:
-            h = 70 * zoom
-            fr = BLUE_FRAMES[int(t * 10) % 2]
-            im = fr.resize((int(fr.width * h / BLUE_DOT.height), int(fr.height * h / BLUE_DOT.height)), Image.NEAREST)
+            h = 64 * zoom
+            fr = BLUE_FRAMES[int(t * 30) % 6]
+            im = fr.resize((int(fr.width * h / fr.height), int(h)), Image.BILINEAR)
             view.alpha_composite(im, (int(bx - im.width / 2), int(by - im.height / 2)))
     return view
 
@@ -791,29 +831,31 @@ def scene7(t):
             v = 0.5 + 0.5 * math.sin(t * 2 + ph)
             if y < 1100:
                 d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(255, 255, 255, int(200 * v * (k - 0.5) * 2)))
+    bob = math.sin(t * 3) * 8
     if t < 54.5:
-        bird = cheer_frame(t)
-        bird = bird.rotate(math.sin(t * 3.2) * 2.5, center=(700, 900), resample=Image.BICUBIC)
-        s_ = 0.6
-        bird = bird.resize((int(bird.width * s_), int(bird.height * s_)), Image.LANCZOS)
-        bob = -abs(math.sin(t * 3.2)) * 12
-        put(c, bird, 540, 690 + bob, k * clamp((54.5 - t) / 0.3))
+        put(c, fit('cheer', 440, plain=True), 540, 740 + bob, k * clamp((54.5 - t) / 0.3))
     brown = (74, 50, 36)
-    def say(lines, cy, a, b=None, emoji=False, font=END):
+    def say(lines, cy, a, b=None, emojis=None, font=END):
         if t < a:
             return
         al = clamp((t - a) / 0.25) * (clamp((b - t) / 0.2) if b else 1)
-        draw_lines(c, lines, cy, font, fill=brown, stroke=None, alpha=al, dy=(1 - ease((t - a) / 0.3)) * 12)
-        if emoji and t > a + 0.3:
-            lw = text_w(font, lines[-1]); lh = font.size * 1.32
-            put(c, EMO, 540 + lw / 2 + 50, cy + lh * (len(lines) - 1) / 2 + 4, clamp((t - a - 0.3) / 0.3) * al)
-    say(['진짜인지 가짜인지', '아직 아무도 몰라요'], 1330, T0 + 0.35, T0 + 2.6)
-    say(['혹시 튜토리얼이라면,', '넘어져도 괜찮아요', '다시 하면 되니까'], 1360, T0 + 2.7, T0 + 5.3)
-    say(['진짜라면,', '오늘을 버텨 낸 당신이', '이 세상에서 제일 진짜예요'], 1360, T0 + 5.4, 54.5, emoji=True)
-    # 8컷: 팔로워에게 전하는 말 (글자만)
-    say(['오늘도 봐 줘서 고마워요', '', '진짜든 가짜든,', '여기서 만난 우리는', '진짜니까'], 900, 54.7)
+        dy = (1 - ease((t - a) / 0.3)) * 12
+        draw_lines(c, lines, cy, font, fill=brown, stroke=None, alpha=al, dy=dy)
+        if emojis and t > a + 0.3:
+            lh = font.size * 1.32
+            y0 = cy - lh * (len(lines) - 1) / 2 + dy
+            for li, em in emojis.items():
+                lw = text_w(font, lines[li])
+                put(c, em, 540 + lw / 2 + 50, y0 + li * lh + 4, clamp((t - a - 0.3) / 0.3) * al)
+    say(['진짜인지 가짜인지', '아직 아무도 몰라요'], 1300, T0 + 0.35, T0 + 2.6)
+    say(['혹시 튜토리얼이라면,', '넘어져도 괜찮아요', '다시 하면 되니까'], 1330, T0 + 2.7, T0 + 5.3)
+    say(['진짜라면,', '오늘을 버텨 낸 당신이', '이 세상에서 제일 진짜예요'], 1330, T0 + 5.4, 54.5, emojis={2: EMO})
+    # 8컷: 팔로워에게 전하는 말 (글자 + 이모지)
+    say(['오늘도 봐 줘서 고마워요', '', '진짜든 가짜든,', '여기서 만난 우리는', '진짜니까'], 900, 54.7, emojis={0: HEART, 4: EMO})
     say(['- 뱁뱁이 -'], 1330, 55.6, font=F(GAEGU, 56))
     return c
+
+HEART = emoji_img('💛', 70)
 
 SCENES = [(0, 3.2, scene1), (3.2, 11.6, scene2), (11.6, 18.6, scene3), (18.6, 26.6, scene4),
           (26.6, 36.2, scene5), (36.2, 45.6, scene6), (45.6, DUR, scene7)]
