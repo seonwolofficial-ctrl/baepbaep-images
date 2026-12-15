@@ -223,9 +223,9 @@ def scene1(t):
         tilt = math.sin(t * 2.4) * 3
         im = im.rotate(tilt, expand=True, resample=Image.BICUBIC)
         im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))))
-        put(c, im, 780, 1440)
+        put(c, im, 800, 1440)
         d = ImageDraw.Draw(c)
-        for j, (x, y, r) in enumerate([(640, 1330, 13), (590, 1300, 19), (470, 1290, 0)]):
+        for j, (x, y, r) in enumerate([(600, 1300, 13), (545, 1270, 19), (400, 1240, 0)]):
             if t > 1.75 + j * 0.15:
                 if r:
                     d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, 235), outline=(0, 0, 0, 255), width=4)
@@ -698,25 +698,70 @@ def blue_dotbird():
 BLUE_DOT = None
 SKY = None
 BLUE_FRAMES = None
+
+_WING = {}
+def wing_layer(col):
+    """날개 한 장: 둥근 몸통 + 끝 깃 세 개를 합친 모양에 바깥 테두리를 자동으로 두름. 뿌리 = (360, 150)"""
+    if col in _WING:
+        return _WING[col]
+    import cv2
+    m = Image.new('L', (420, 300), 0); md = ImageDraw.Draw(m)
+    md.ellipse([140, 98, 385, 202], fill=255)
+    for x, y, r in [(150, 112, 44), (128, 152, 44), (150, 194, 40)]:
+        md.ellipse([x - r, y - r, x + r, y + r], fill=255)
+    mk = np.array(m)
+    ring = cv2.dilate(mk, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21)))
+    a = np.zeros((300, 420, 4), np.uint8)
+    a[ring > 0] = (0, 0, 0, 255)
+    a[mk > 0] = col
+    im = Image.fromarray(a); d = ImageDraw.Draw(im)
+    _WING[col] = im
+    return im
+
+def blue_bird(ph):
+    """지나가던 파랑새(익명 새, 코드로 그림): 몸은 고정, 두 날개가 어깨에서 위아래로 파닥"""
+    S = 800
+    cv = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    BL, BODY, DARK, CREAM = (0, 0, 0, 255), (120, 190, 240, 255), (88, 150, 212, 255), (254, 249, 216, 255)
+    cx, cy = 430, 420
+    flap = 40 * math.sin(ph * 2 * math.pi)
+    def put_wing(col, root, ang, sc):
+        w = wing_layer(col)
+        if sc != 1:
+            w = w.resize((int(w.width * sc), int(w.height * sc)), Image.LANCZOS)
+        big = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+        rx, ry = 360 * sc, 150 * sc
+        big.alpha_composite(w, (int(root[0] - rx), int(root[1] - ry)))
+        big = big.rotate(-ang, center=root, resample=Image.BICUBIC)
+        cv.alpha_composite(big)
+    d = ImageDraw.Draw(cv)
+    tail = [(cx - 150, cy + 5), (cx - 265, cy - 35), (cx - 240, cy + 20), (cx - 268, cy + 72), (cx - 140, cy + 62)]
+    d.polygon(tail, fill=BODY, outline=BL, width=10)
+    put_wing(DARK, (cx - 20, cy - 90), flap + 14, 0.68)    # 먼 쪽 날개 (몸 뒤)
+    d = ImageDraw.Draw(cv)
+    d.ellipse([cx - 170, cy - 140, cx + 170, cy + 140], fill=BODY)
+    belly = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    ImageDraw.Draw(belly).ellipse([cx - 70, cy + 5, cx + 175, cy + 150], fill=CREAM)
+    m = Image.new('L', (S, S), 0); ImageDraw.Draw(m).ellipse([cx - 168, cy - 138, cx + 168, cy + 138], fill=255)
+    cv.paste(belly, (0, 0), Image.fromarray(np.minimum(np.array(belly.split()[3]), np.array(m))))
+    d = ImageDraw.Draw(cv)
+    d.ellipse([cx - 170, cy - 140, cx + 170, cy + 140], outline=BL, width=12)
+    d.line([(cx + 20, cy - 138), (cx + 2, cy - 185)], fill=BL, width=9)
+    d.line([(cx + 38, cy - 136), (cx + 50, cy - 180)], fill=BL, width=9)
+    d.ellipse([cx + 62, cy - 62, cx + 92, cy - 30], fill=BL)
+    d.ellipse([cx + 70, cy - 56, cx + 80, cy - 46], fill=(255, 255, 255, 255))
+    d.ellipse([cx + 82, cy - 14, cx + 122, cy + 6], fill=(255, 170, 190, 200))
+    beak = [(cx + 152, cy - 30), (cx + 205, cy - 8), (cx + 152, cy + 14), (cx + 138, cy - 8)]
+    d.polygon(beak, fill=(100, 52, 24, 255), outline=BL, width=7)
+    put_wing(BODY, (cx - 10, cy - 5), flap, 0.78)          # 가까운 쪽 날개 (몸 위)
+    return cv.crop((60, 120, 760, 720))          # 고정 틀 (몸이 튀지 않게)
+
 def scope_view(t):
     global BLUE_DOT, SKY
     global BLUE_FRAMES
     if BLUE_DOT is None:
         BLUE_DOT = blue_dotbird()
-        def blueify(im):
-            a = np.array(im).astype(int)
-            m = (a[..., 0] > 150) & (a[..., 0] - a[..., 2] > 40) & (a[..., 1] < 215) & (a[..., 3] > 0)
-            r_, g_, b_ = a[..., 0].copy(), a[..., 1].copy(), a[..., 2].copy()
-            a[m, 0] = (b_[m] * 0.55).astype(int); a[m, 1] = np.minimum(255, g_[m] + 25); a[m, 2] = r_[m]
-            return Image.fromarray(a.astype(np.uint8))
-        bbody, bwing = blueify(P('run_body2')), blueify(P('run_farwing'))
-        BLUE_FRAMES = []
-        for k in range(6):                         # 뒤쪽 날개가 위아래로 (원래 날개만 움직임)
-            cv = Image.new('RGBA', (1024, 1024), (0, 0, 0, 0))
-            cv.alpha_composite(bwing.rotate(32 * math.sin(k / 6 * 2 * math.pi), center=(398, 398), resample=Image.BICUBIC))
-            cv.alpha_composite(bbody)
-            cv = cv.crop((180, 230, 830, 700))
-            BLUE_FRAMES.append(cv)
+        BLUE_FRAMES = [blue_bird(k / 8) for k in range(8)]
         SKY = gradient((10, 14, 40), (30, 30, 80)).resize((1800, 1200))
         d = ImageDraw.Draw(SKY); r = random.Random(11)
         for _ in range(420):
@@ -743,8 +788,8 @@ def scope_view(t):
                 x, y = bx + r.randint(-3, 3) * q, by + r.randint(-3, 3) * q
                 d.rectangle([x, y, x + q, y + q], fill=r.choice([(255, 60, 120, 255), (60, 255, 200, 255), (255, 255, 255, 255)]))
         else:
-            h = 64 * zoom
-            fr = BLUE_FRAMES[int(t * 30) % 6]
+            h = 120 * zoom
+            fr = BLUE_FRAMES[int(t * 40) % 8]
             im = fr.resize((int(fr.width * h / fr.height), int(h)), Image.BILINEAR)
             view.alpha_composite(im, (int(bx - im.width / 2), int(by - im.height / 2)))
     return view
@@ -820,6 +865,41 @@ def cheer_frame(t):
         cv.alpha_composite(fl, pos)
     return cv
 
+
+CHEER2 = P('cheer2_full')
+CHEER2_BB = CHEER2.getbbox()
+BANNER_F = F(NOTO_K, 84)
+def banner(t):
+    """옆으로 긴 깃발 천: 「위로와 공감」, 깃대 쪽은 고정되고 끝으로 갈수록 크게 펄럭임"""
+    import cv2
+    w_, h_ = 560, 170
+    fl = Image.new('RGBA', (w_ + 30, h_ + 80), (0, 0, 0, 0)); fd = ImageDraw.Draw(fl)
+    fd.rectangle([8, 40, 8 + w_, 40 + h_], fill=(255, 214, 90, 255), outline=(0, 0, 0, 255), width=10)
+    fd.text((8 + w_ / 2, 40 + h_ / 2), '위로와 공감', font=BANNER_F, fill=(70, 45, 30), anchor='mm')
+    a = np.array(fl)
+    xs = np.arange(a.shape[1])[None, :].repeat(a.shape[0], 0).astype(np.float32)
+    ys = np.arange(a.shape[0])[:, None].repeat(a.shape[1], 1).astype(np.float32)
+    ys2 = ys + 22 * (xs / w_) * np.sin(xs / 70 - t * 8)
+    a = cv2.remap(a, xs, ys2.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    return Image.fromarray(a)
+
+def cheer_flag(t):
+    """원래 응원 그림에서 작은 깃발을 지우고, 긴 깃대 + 긴 깃발을 날개에 쥐여 흔듦"""
+    W_, H_ = 1500, 1400
+    cv = Image.new('RGBA', (W_, H_), (0, 0, 0, 0)); ox, oy = 300, 420
+    hx, hy = ox + 215, oy + 430                       # 깃대를 쥔 날개 끝
+    ang = math.radians(-8 + 10 * math.sin(t * 4.2))   # 흔드는 각도
+    L = 640
+    tx, ty = hx + math.sin(ang) * L, hy - math.cos(ang) * L
+    d = ImageDraw.Draw(cv)
+    d.line([(hx - math.sin(ang) * 40, hy + math.cos(ang) * 40), (tx, ty)], fill=(110, 75, 40, 255), width=16)
+    d.ellipse([tx - 16, ty - 16, tx + 16, ty + 16], fill=(255, 205, 60, 255), outline=(0, 0, 0, 255), width=4)
+    cv.alpha_composite(CHEER2, (ox, oy))
+    fl = banner(t)
+    fl = fl.rotate(-math.degrees(ang) * 0.6, expand=True, resample=Image.BICUBIC)
+    cv.alpha_composite(fl, (int(tx - 4), int(ty - 30)))
+    return cv, (ox + (CHEER2_BB[0] + CHEER2_BB[2]) / 2, oy + (CHEER2_BB[1] + CHEER2_BB[3]) / 2)
+
 def scene7(t):
     T0 = 45.6
     k = ease((t - T0) / 0.45)
@@ -833,7 +913,12 @@ def scene7(t):
                 d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(255, 255, 255, int(200 * v * (k - 0.5) * 2)))
     bob = math.sin(t * 3) * 8
     if t < 54.5:
-        put(c, fit('cheer', 440, plain=True), 540, 740 + bob, k * clamp((54.5 - t) / 0.3))
+        cvf, (bcx, bcy) = cheer_flag(t)
+        sc = 440 / (CHEER2_BB[3] - CHEER2_BB[1])
+        cvf = cvf.resize((int(cvf.width * sc), int(cvf.height * sc)), Image.LANCZOS)
+        al = k * clamp((54.5 - t) / 0.3)
+        im = cvf.copy(); im.putalpha(im.split()[3].point(lambda v: int(v * al)))
+        c.alpha_composite(im, (int(500 - bcx * sc), int(800 + bob - bcy * sc)))
     brown = (74, 50, 36)
     def say(lines, cy, a, b=None, emojis=None, font=END):
         if t < a:
