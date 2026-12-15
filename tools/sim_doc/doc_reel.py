@@ -1,0 +1,552 @@
+"""뱁뱁이 다큐: 이 세상은 가짜일까? (시뮬레이션 가설 릴스, 약 52초)
+
+새 AI 그림 0장. 기존 그림(표정·8방향·알람 편 질주·생일 편 망원경)을 코드로 잘라 쓰고,
+배경·자막·계기판·로또·도장은 전부 코드로 그린다.
+사용: python3 doc_reel.py <출력폴더> [preview 초,초,...]
+  출력: <폴더>/video.mp4(소리 없음), <폴더>/timeline.json(소리 시간표)
+"""
+import sys, os, json, math, random, subprocess
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+OUT = sys.argv[1]
+os.makedirs(OUT, exist_ok=True)
+PREVIEW = [float(x) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 and sys.argv[2] == 'preview' else None
+HERE = os.path.dirname(os.path.abspath(__file__))
+P = lambda n: Image.open(os.path.join(HERE, 'parts', n + '.png')).convert('RGBA')
+
+W, H, FPS, DUR = 1080, 1920, 30, 52.5
+NOTO_B = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
+NOTO_K = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
+GAEGU = '/home/claude/fonts/Gaegu-Bold.ttf'
+EMOJI = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
+F = lambda p, s: ImageFont.truetype(p, s)
+SUB, SUB_SMALL, LABEL = F(NOTO_B, 56), F(NOTO_B, 40), F(NOTO_B, 32)
+BUB, END, STAMP = F(GAEGU, 66), F(GAEGU, 78), F(GAEGU, 34)
+WARN, GAUGE, BIGQ = F(NOTO_K, 46), F(NOTO_B, 30), F(NOTO_K, 120)
+
+EVENTS = []          # 소리 시간표
+def ev(t, kind, **kw):
+    EVENTS.append(dict(t=round(t, 3), kind=kind, **kw))
+
+def clamp(x, a=0.0, b=1.0):
+    return max(a, min(b, x))
+
+def ease(x):
+    x = clamp(x); return x * x * (3 - 2 * x)
+
+def back(x):  # 살짝 튀어나왔다 들어가는 등장
+    x = clamp(x); c = 1.7
+    return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+
+# ---------- 캐릭터: 어두운 배경에서도 보이게 흰 테두리(스티커) ----------
+def sticker(img, edge=9):
+    a = np.array(img.split()[3])
+    pad = edge + 4
+    big = Image.new('RGBA', (img.width + 2 * pad, img.height + 2 * pad), (0, 0, 0, 0))
+    big.alpha_composite(img, (pad, pad))
+    al = np.array(big.split()[3])
+    import cv2
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * edge + 1, 2 * edge + 1))
+    dil = cv2.dilate((al > 40).astype(np.uint8) * 255, k)
+    dil = cv2.GaussianBlur(dil, (5, 5), 0)
+    base = Image.new('RGBA', big.size, (255, 255, 255, 0))
+    base.putalpha(Image.fromarray(dil))
+    base.alpha_composite(big)
+    return base
+
+CH = {k: sticker(P(k)) for k in ['heol', 'meong', 'cheer', 'front', 'scope', 'run', 'lotto']}
+CH_PLAIN = {k: P(k) for k in ['cheer']}
+_cache = {}
+def fit(name, h, plain=False):
+    key = (name, int(h), plain)
+    if key not in _cache:
+        src = (CH_PLAIN if plain else CH)[name]
+        s = h / src.height
+        _cache[key] = src.resize((max(1, int(src.width * s)), int(h)), Image.LANCZOS)
+    return _cache[key]
+
+def put(canvas, img, cx, cy, alpha=1.0):
+    if alpha <= 0:
+        return
+    if alpha < 1:
+        img = img.copy(); img.putalpha(img.split()[3].point(lambda v: int(v * alpha)))
+    canvas.alpha_composite(img, (int(cx - img.width / 2), int(cy - img.height / 2)))
+
+# ---------- 배경 ----------
+rng = random.Random(7)
+def gradient(top, bot):
+    g = np.linspace(0, 1, H)[:, None, None]
+    arr = (np.array(top)[None, None] * (1 - g) + np.array(bot)[None, None] * g)
+    arr = np.repeat(arr, W, axis=1).astype(np.uint8)
+    return Image.fromarray(arr, 'RGB').convert('RGBA')
+
+SPACE = gradient((6, 8, 20), (18, 22, 52))
+STARS = [(rng.uniform(0, W), rng.uniform(0, H), rng.choice([1.2, 1.6, 2.2, 3.0]), rng.uniform(0, 6.28)) for _ in range(170)]
+_d = ImageDraw.Draw(SPACE)
+for x, y, r, _ in STARS[:120]:
+    v = rng.randint(120, 230)
+    _d.ellipse([x - r / 2, y - r / 2, x + r / 2, y + r / 2], fill=(v, v, min(255, v + 20), 255))
+glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+ImageDraw.Draw(glow).ellipse([-300, 700, 900, 1500], fill=(60, 50, 120, 70))
+SPACE.alpha_composite(glow.filter(ImageFilter.GaussianBlur(160)))
+
+def twinkle(canvas, t, strength=1.0):
+    d = ImageDraw.Draw(canvas)
+    for x, y, r, ph in STARS[120:]:
+        v = (0.5 + 0.5 * math.sin(t * 2.3 + ph)) * strength
+        if v < 0.15:
+            continue
+        rr = r * (0.8 + 0.6 * v)
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(255, 255, 235, int(230 * v)))
+
+WARM = gradient((255, 246, 214), (255, 226, 150))
+
+ROOM = gradient((10, 8, 18), (22, 16, 30))
+_lamp = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+_ld = ImageDraw.Draw(_lamp)
+_ld.polygon([(470, 300), (610, 300), (930, 1250), (150, 1250)], fill=(255, 210, 130, 70))
+_ld.ellipse([140, 1150, 940, 1350], fill=(255, 205, 120, 90))
+ROOM.alpha_composite(_lamp.filter(ImageFilter.GaussianBlur(40)))
+_ld = ImageDraw.Draw(ROOM)
+_ld.line([(540, 0), (540, 250)], fill=(70, 60, 70, 255), width=6)
+_ld.polygon([(460, 310), (620, 310), (580, 240), (500, 240)], fill=(60, 52, 66, 255), outline=(20, 16, 24, 255))
+_ld.ellipse([515, 292, 565, 322], fill=(255, 240, 200, 255))
+
+# ---------- 글자 ----------
+def text_w(font, s):
+    l, t_, r, b = font.getbbox(s); return r - l
+
+def draw_lines(canvas, lines, cy, font, fill=(255, 255, 255), stroke=(0, 0, 0), sw=5, alpha=1.0, gap=1.32, dy=0):
+    if alpha <= 0:
+        return
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    lh = font.size * gap
+    y0 = cy - lh * (len(lines) - 1) / 2 + dy
+    for i, ln in enumerate(lines):
+        y = y0 + i * lh
+        if '^' in ln:                      # 위첨자: "10^-35^m"
+            parts = ln.split('^')
+            small = F(font.path, int(font.size * 0.6))
+            total = sum(text_w(small if j % 2 else font, s) for j, s in enumerate(parts))
+            x = W / 2 - total / 2
+            for j, s in enumerate(parts):
+                f_ = small if j % 2 else font
+                yy = y - font.size * 0.32 if j % 2 else y
+                d.text((x, yy), s, font=f_, fill=fill, anchor='lm', stroke_width=sw if stroke else 0, stroke_fill=stroke)
+                x += text_w(f_, s)
+        else:
+            d.text((W / 2, y), ln, font=font, fill=fill, anchor='mm', stroke_width=sw if stroke else 0, stroke_fill=stroke)
+    if alpha < 1:
+        layer.putalpha(layer.split()[3].point(lambda v: int(v * alpha)))
+    canvas.alpha_composite(layer)
+
+def subtitle(canvas, t, cues, cy=1390, font=SUB, **kw):
+    """cues: [(시작, 끝, [줄...])] 0.18초 페이드"""
+    for a, b, lines in cues:
+        if a <= t < b:
+            al = min(clamp((t - a) / 0.18), clamp((b - t) / 0.18))
+            draw_lines(canvas, lines, cy, font, alpha=al, dy=(1 - ease((t - a) / 0.25)) * 14, **kw)
+
+def bubble(canvas, t, a, b, lines, cx, cy, tail=(0, 1), font=BUB):
+    if not (a <= t < b):
+        return
+    s = back((t - a) / 0.22) if t - a < 0.22 else 1.0
+    al = clamp((b - t) / 0.15)
+    lh = font.size * 1.15
+    tw = max(text_w(font, ln) for ln in lines)
+    bw, bh = tw + 70, lh * len(lines) + 46
+    layer = Image.new('RGBA', (int(bw) + 80, int(bh) + 80), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    ox, oy = 40, 30
+    tx = ox + bw / 2 + tail[0] * bw * 0.3
+    if tail[1] > 0:
+        d.polygon([(tx - 22, oy + bh - 8), (tx + 22, oy + bh - 8), (tx - 6 + tail[0] * 30, oy + bh + 36)], fill=(255, 255, 255), outline=(0, 0, 0))
+    d.rounded_rectangle([ox, oy, ox + bw, oy + bh], 34, fill=(255, 255, 255), outline=(0, 0, 0), width=6)
+    if tail[1] > 0:
+        d.polygon([(tx - 18, oy + bh - 10), (tx + 18, oy + bh - 10), (tx - 6 + tail[0] * 30, oy + bh + 28)], fill=(255, 255, 255))
+        d.line([(tx - 20, oy + bh - 3), (tx - 6 + tail[0] * 30, oy + bh + 33), (tx + 20, oy + bh - 3)], fill=(0, 0, 0), width=6)
+    for i, ln in enumerate(lines):
+        d.text((ox + bw / 2, oy + 23 + lh * (i + 0.5)), ln, font=font, fill=(30, 24, 20), anchor='mm')
+    if s != 1:
+        layer = layer.resize((max(1, int(layer.width * s)), max(1, int(layer.height * s))), Image.BICUBIC)
+    put(canvas, layer, cx, cy, al)
+
+def top_label(canvas, warm=False):
+    d = ImageDraw.Draw(canvas)
+    col = (90, 62, 40, 170) if warm else (255, 255, 255, 140)
+    d.text((60, 214), '뱁뱁이 다큐  |  시뮬레이션 가설', font=LABEL, fill=col, anchor='lm')
+    d.line([(60, 240), (300, 240)], fill=col, width=3)
+
+def stamp(canvas, warm=False):
+    d = ImageDraw.Draw(canvas)
+    col = (60, 44, 30, 120) if warm else (255, 255, 255, 140)
+    d.text((40, 1830), '@baepbaep_official', font=STAMP, fill=col, anchor='ls')
+
+def emoji_img(ch, size):
+    f = ImageFont.truetype(EMOJI, 109)
+    im = Image.new('RGBA', (140, 140), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((70, 70), ch, font=f, embedded_color=True, anchor='mm')
+    im = im.crop(im.getbbox())
+    return im.resize((size, size), Image.LANCZOS)
+
+# ================= 장면 =================
+# 1컷 훅 0~3.2
+def scene1(t):
+    c = SPACE.copy() if t > 0.55 else Image.new('RGBA', (W, H), (0, 0, 0, 255))
+    if t > 0.55:
+        twinkle(c, t, clamp((t - 0.55) / 0.6))
+        star_fade = Image.new('RGBA', (W, H), (0, 0, 0, int(255 * (1 - clamp((t - 0.55) / 0.5)))))
+        c.alpha_composite(star_fade)
+    if t < 0.75:                                   # 화면 깨짐
+        r = random.Random(int(t * 30))
+        d = ImageDraw.Draw(c)
+        for _ in range(14):
+            y = r.randint(0, H); hh = r.randint(4, 60)
+            col = r.choice([(255, 40, 80), (40, 220, 255), (240, 240, 240), (120, 255, 120)])
+            d.rectangle([r.randint(-200, 600), y, r.randint(500, 1300), y + hh], fill=col + (r.randint(60, 200),))
+    if t > 0.3:
+        al = clamp((t - 0.3) / 0.2)
+        jit = (random.Random(int(t * 30)).randint(-14, 14) if (t < 0.8 or 2.2 < t < 2.35) else 0)
+        draw_lines(c, ['과학자들이 진짜로 연구하는 질문'], 640, SUB_SMALL, alpha=al, sw=3, fill=(200, 210, 255))
+        if t > 0.55:
+            a2 = clamp((t - 0.55) / 0.15)
+            if jit:                                # 색 번짐
+                draw_lines(c, ['이 세상은', '가짜일까?'], 880 + 0, BIGQ, fill=(255, 40, 90), stroke=None, alpha=a2 * 0.6, dy=jit)
+                draw_lines(c, ['이 세상은', '가짜일까?'], 880, BIGQ, fill=(40, 220, 255), stroke=None, alpha=a2 * 0.6, dy=-jit)
+            draw_lines(c, ['이 세상은', '가짜일까?'], 880, BIGQ, alpha=a2, sw=6)
+    if t > 1.45:
+        k = back((t - 1.45) / 0.3)
+        im = fit('heol', 400)
+        im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))))
+        put(c, im, 790, 1430)
+        bubble(c, t, 1.75, 3.2, ['뱁?!'], 580, 1170, tail=(0.6, 1))
+    return c
+
+# 2컷 보스트롬 3.2~11.6
+def mini_world(size):
+    s = 600
+    im = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    sky = gradient((120, 190, 255), (200, 235, 255)).resize((s, s))
+    m = Image.new('L', (s, s), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, s - 1, s - 1], 60, fill=255)
+    im.paste(sky, (0, 0), m)
+    d.ellipse([-120, 410, 720, 900], fill=(120, 200, 110, 255))
+    d.ellipse([430, 70, 530, 170], fill=(255, 220, 90, 255))
+    b = P('front'); b = b.resize((int(b.width * 300 / b.height), 300), Image.LANCZOS)
+    im.alpha_composite(b, (s // 2 - b.width // 2, 230))
+    d.rounded_rectangle([0, 0, s - 1, s - 1], 60, outline=(255, 255, 255, 255), width=14)
+    return im.resize((size, size), Image.LANCZOS)
+
+GRID_N = [(3.2, 1), (6.3, 2), (7.1, 4), (7.9, 8)]
+TILES = {n: mini_world(int(640 / n - (6 if n > 1 else 0) * (1 if n < 8 else 0.5))) for _, n in GRID_N}
+GOLD = (5, 2)
+def scene2(t):
+    c = SPACE.copy(); twinkle(c, t)
+    n, ta = 1, 3.2
+    for a, k in GRID_N:
+        if t >= a:
+            n, ta = k, a
+    pop = back((t - ta) / 0.3)
+    area = 640; cx, cy = 540, 800
+    tile = TILES[n]
+    step = area / n
+    for i in range(n):
+        for j in range(n):
+            x = cx - area / 2 + step * (i + 0.5); y = cy - area / 2 + step * (j + 0.5)
+            im = tile
+            if pop < 1 or pop > 1:
+                ss = max(0.05, pop)
+                im = tile.resize((max(1, int(tile.width * ss)), max(1, int(tile.height * ss))))
+            dim = 0.45 if (t > 9.6 and n == 8 and (i, j) != GOLD) else 1.0
+            put(c, im, x, y, dim)
+    if t > 9.6 and n == 8:
+        x = cx - area / 2 + step * (GOLD[0] + 0.5); y = cy - area / 2 + step * (GOLD[1] + 0.5)
+        if int((t - 9.6) * 4) % 2 == 0 or t > 10.4:
+            d = ImageDraw.Draw(c)
+            d.rounded_rectangle([x - step / 2 - 4, y - step / 2 - 4, x + step / 2 + 4, y + step / 2 + 4], 12, outline=(255, 210, 60, 255), width=7)
+        draw_lines(c, ['진짜는?'], y - step / 2 - 46, SUB_SMALL, fill=(255, 215, 80), alpha=clamp((t - 9.7) / 0.2), sw=4)
+    subtitle(c, t, [(3.35, 5.4, ['2003년, 철학자 닉 보스트롬']),
+                    (5.4, 7.75, ['세상을 통째로 흉내 낼 수 있는 문명이라면', '그런 세상을 하나만 만들진 않을 것']),
+                    (7.75, 9.6, ['그러면 가짜 세상이', '진짜보다 훨씬 많아진다']),
+                    (9.6, 11.6, ['우리가 진짜일 확률은?'])], cy=1300)
+    if t > 10.3:
+        k = back((t - 10.3) / 0.3)
+        im = fit('meong', 330); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))))
+        put(c, im, 800, 1570)
+        bubble(c, t, 10.55, 11.6, ['뱁...'], 560, 1480, tail=(0.6, 1))
+    return c
+
+# 3컷 최소 길이 11.6~18.6
+FRONT_H = 640
+DOT_SMALL = None
+def dot_bird():
+    global DOT_SMALL
+    if DOT_SMALL is None:
+        src = P('front')
+        w = 34; h = int(src.height * w / src.width)
+        sm = src.resize((w, h), Image.BOX)
+        a = np.array(sm); a[..., 3] = np.where(a[..., 3] > 110, 255, 0)
+        DOT_SMALL = Image.fromarray(a)
+    return DOT_SMALL
+
+def scene3(t):
+    c = SPACE.copy(); twinkle(c, t)
+    cx, cy = 540, 820
+    focus = (0.0, 0.08)    # 얼굴 쪽(부리)으로 확대
+    if t < 15.7:
+        z = 1 + 2.6 * ease((t - 11.9) / 2.3)
+        layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        im = fit('front', FRONT_H * z)
+        fx = cx - focus[0] * im.width * (z - 1) / z
+        fy = cy - focus[1] * im.height * (z - 1) / z - 60 * (z - 1)
+        put(layer, im, fx, fy + 60 * (z - 1))
+        steps = [(14.25, 6), (14.6, 14), (14.95, 26), (15.3, 44)]
+        blk = 1
+        for a, bsz in steps:
+            if t >= a:
+                blk = bsz
+        if blk > 1:
+            sm = layer.resize((W // blk, H // blk), Image.BOX)
+            layer = sm.resize((W // blk * blk, H // blk * blk), Image.NEAREST)
+        c.alpha_composite(layer)
+    else:
+        z = 3.6 - 2.6 * ease((t - 15.7) / 0.7)
+        sm = dot_bird()
+        h = FRONT_H * z
+        im = sm.resize((int(sm.width * h / sm.height), int(h)), Image.NEAREST)
+        put(c, im, cx, cy + 40 * (z - 1))
+        bubble(c, t, 16.75, 18.6, ['나 저화질이었음?'], 600, 420, tail=(0.1, 1))
+    band = Image.new('RGBA', (W, 260), (6, 8, 20, 150)); c.alpha_composite(band, (0, 1270))
+    subtitle(c, t, [(11.7, 14.0, ['우주에는 지금 물리학으로', '더 작게 설명할 수 없는 크기가 있다']),
+                    (14.0, 15.9, ['플랑크 길이, 약 1.6×10^-35^m']),
+                    (15.9, 18.6, ['화면의 픽셀 같다는 해석도 있다', '(아직 증명은 안 됨)'])], cy=1400)
+    return c
+
+# 4컷 제한속도 18.6~26.6
+def gauge(c, v, t, warn):
+    cx, cy, R = 540, 640, 230
+    d = ImageDraw.Draw(c)
+    d.pieslice([cx - R - 18, cy - R - 18, cx + R + 18, cy + R + 18], 180, 360, fill=(15, 18, 40, 230), outline=(255, 255, 255, 200), width=5)
+    d.arc([cx - R + 14, cy - R + 14, cx + R - 14, cy + R - 14], 330, 360, fill=(255, 60, 70, 255), width=18)
+    labels = [(0.0, '0'), (0.25, '자전거'), (0.5, 'KTX'), (0.75, '로켓'), (1.0, '빛')]
+    for f_, s in labels:
+        ang = math.pi * (1 - f_)
+        x1, y1 = cx + math.cos(ang) * (R - 30), cy - math.sin(ang) * (R - 30)
+        x2, y2 = cx + math.cos(ang) * (R - 6), cy - math.sin(ang) * (R - 6)
+        d.line([(x1, y1), (x2, y2)], fill=(255, 255, 255, 230), width=5)
+        lx, ly = cx + math.cos(ang) * (R + 62), cy - math.sin(ang) * (R + 62) - 8
+        d.text((lx, ly), s, font=WARN if s == '빛' else GAUGE, fill=(255, 90, 90) if s == '빛' else (230, 235, 255), anchor='mm')
+    ang = math.pi * (1 - v)
+    d.line([(cx, cy), (cx + math.cos(ang) * (R - 40), cy - math.sin(ang) * (R - 40))], fill=(255, 210, 60, 255), width=10)
+    d.ellipse([cx - 18, cy - 18, cx + 18, cy + 18], fill=(255, 210, 60, 255))
+    if warn and int(t * 6) % 2 == 0:
+        d.rounded_rectangle([170, cy + 40, 910, cy + 140], 20, fill=(220, 30, 50, 240), outline=(255, 255, 255), width=5)
+        d.text((cx, cy + 90), '⚠ 제한속도 초과 불가', font=WARN, fill=(255, 255, 255), anchor='mm')
+
+def scene4(t):
+    c = SPACE.copy(); twinkle(c, t)
+    d = ImageDraw.Draw(c)
+    hit = 23.6
+    moving = t < hit
+    tt = min(t, hit)
+    d.rectangle([0, 1130, W, 1190], fill=(40, 40, 60, 255))
+    off = (tt * 1400) % 160
+    for k in range(-1, 9):
+        x = k * 160 - off
+        d.rectangle([x, 1155, x + 80, 1165], fill=(230, 230, 120, 255))
+    if moving and t > 19.0:
+        r = random.Random(int(t * 30))
+        for _ in range(9):
+            y = r.randint(700, 1120); x = r.randint(-100, 900)
+            d.line([(x, y), (x + r.randint(120, 300), y)], fill=(255, 255, 255, 120), width=4)
+    # 시계 18:00
+    if t > 18.7:
+        al = int(255 * clamp((t - 18.7) / 0.2))
+        d.rounded_rectangle([760, 300, 1020, 380], 16, fill=(0, 0, 0, al), outline=(120, 255, 160, al), width=4)
+        d.text((890, 340), '18:00 퇴근', font=SUB_SMALL, fill=(120, 255, 160, al), anchor='mm')
+    # 속도계
+    v = 0.0
+    if t > 19.4:
+        v = 0.965 * ease((t - 19.4) / 3.4)
+    if 22.8 < t < hit:
+        v = 0.965 + 0.02 * math.sin(t * 60)
+    if t >= hit:
+        v = 0.965 * (1 - ease((t - hit) / 1.2))
+    gauge(c, v, t, 22.9 < t < 24.4)
+    # 뱁뱁이
+    bx = 470 if t < 19.2 else 470 + 120 * ease((t - 19.2) / 3.5)
+    by = 935
+    sx = sy = 1.0
+    if moving:
+        by += -abs(math.sin(t * 14)) * 22
+    else:
+        k = clamp((t - hit) / 0.35)
+        sx = 1 - 0.18 * math.sin(k * math.pi); sy = 1 + 0.1 * math.sin(k * math.pi)
+        bx -= 50 * ease(k)
+    im = fit('run', 430)
+    if sx != 1:
+        im = im.resize((int(im.width * sx), int(im.height * sy)))
+    put(c, im, bx, by)
+    if t >= hit:
+        fl = clamp(1 - (t - hit) / 0.5)
+        d.line([(835, 640), (835, 1180)], fill=(150, 220, 255, int(255 * fl)), width=12)
+        for k in range(3):                         # 머리 위 별
+            ang = t * 5 + k * 2.09
+            sx_, sy_ = bx + math.cos(ang) * 120, by - 230 + math.sin(ang) * 30
+            star(d, sx_, sy_, 26)
+        bubble(c, t, 23.95, 25.4, ['뱁...'], bx - 170, by - 330, tail=(0.6, 1))
+    else:
+        bubble(c, t, 19.5, 21.2, ['뱁뱁뱁뱁!'], 330, 650, tail=(0.6, 1))
+    subtitle(c, t, [(18.7, 20.4, ['우주에는 제한속도가 있다']),
+                    (20.4, 22.4, ['빛, 초속 약 30만 km']),
+                    (22.4, 24.6, ['어떤 정보도 이보다 빨리 전달될 수 없다', '컴퓨터의 처리 속도 한계와 닮았다는 해석']),
+                    (24.6, 26.6, ['퇴근하는 뱁새도 예외 없음'])], cy=1400)
+    return c
+
+def star(d, x, y, r):
+    pts = []
+    for i in range(10):
+        rr = r if i % 2 == 0 else r * 0.45
+        a = -math.pi / 2 + i * math.pi / 5
+        pts.append((x + math.cos(a) * rr, y + math.sin(a) * rr))
+    d.polygon(pts, fill=(255, 220, 60, 255), outline=(0, 0, 0, 255))
+
+# 5컷 측정(로또) 26.6~36.2
+def scene5(t):
+    c = ROOM.copy()
+    if not (33.6 <= t < 34.15):
+        pass
+    im = fit('lotto', 560)
+    bob = math.sin(t * 2.2) * 5
+    put(c, im, 540, 960 + bob)
+    subtitle(c, t, [(26.7, 28.9, ['양자 세계의 입자는', "측정하기 전엔 '확률'로만 존재한다"]),
+                    (28.9, 30.6, ['측정하는 순간, 하나로 정해진다']),
+                    (30.6, 32.0, ['게임이 볼 때만 화면을 그리는 것과', '닮았다는 해석'])], cy=1420)
+    bubble(c, t, 32.0, 33.6, ['확인하는 순간', '꽝으로 정해지니까 안 봄'], 540, 520, tail=(0, 1))
+    if t >= 34.15:
+        k = back((t - 34.15) / 0.25)
+        f_ = F(NOTO_K, int(84 * k)) if k > 0.05 else None
+        if f_:
+            draw_lines(c, ['(이미 꽝임)'], 1430, f_, fill=(255, 235, 120), sw=6)
+    return c
+
+# 6컷 검증 시도 36.2~43.6
+def scene6(t):
+    c = SPACE.copy(); twinkle(c, t, 1.3)
+    d = ImageDraw.Draw(c)
+    ga = clamp((t - 38.3) / 0.8) * (1 - clamp((t - 41.4) / 0.6) * 0.5)
+    if ga > 0:                                    # 격자
+        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for x in range(0, W + 1, 90):
+            dl.line([(x, 260), (x, 1100)], fill=(120, 200, 255, int(70 * ga)), width=2)
+        for y in range(260, 1101, 90):
+            dl.line([(0, y), (W, y)], fill=(120, 200, 255, int(70 * ga)), width=2)
+        c.alpha_composite(lay)
+    d.ellipse([-400, 1080, 1480, 1900], fill=(12, 14, 28, 255))
+    put(c, fit('scope', 560), 470, 900)
+    subtitle(c, t, [(36.3, 38.3, ['2012년, 물리학자들이', '확인할 방법을 제안했다']),
+                    (38.3, 41.3, ['세상이 격자 위에서 계산된다면', '우주에서 날아오는 가장 센 입자에', '흔적이 남을 수 있다'])], cy=1430)
+    bubble(c, t, 39.4, 41.3, ['버그 찾으면', '신고하려고'], 780, 470, tail=(-0.4, 1))
+    if t >= 41.45:
+        k = clamp((t - 41.45) / 0.14)
+        s = 2.2 - 1.2 * k
+        lay = Image.new('RGBA', (900, 260), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.rounded_rectangle([20, 20, 880, 240], 26, outline=(230, 40, 50, 255), width=12, fill=(255, 245, 240, 235))
+        dl.text((450, 95), '결과', font=F(NOTO_K, 52), fill=(230, 40, 50), anchor='mm')
+        dl.text((450, 175), '아직 아무도 못 찾음', font=F(NOTO_K, 72), fill=(230, 40, 50), anchor='mm')
+        lay = lay.rotate(7, expand=True, resample=Image.BICUBIC)
+        lay = lay.resize((int(lay.width * s), int(lay.height * s)))
+        shake = (random.Random(int(t * 30)).randint(-10, 10) if t < 41.75 else 0)
+        put(c, lay, 540 + shake, 1430 + shake, clamp(k * 2))
+    return c
+
+# 7컷 위로 43.6~52.5
+EMO = emoji_img('🐣', 74)
+def scene7(t):
+    k = ease((t - 43.6) / 0.45)
+    sp = SPACE.copy(); twinkle(sp, t)
+    c = Image.blend(sp, WARM, k)
+    if k > 0.5:                                   # 반짝이
+        d = ImageDraw.Draw(c)
+        for x, y, r, ph in STARS[120:160]:
+            v = 0.5 + 0.5 * math.sin(t * 2 + ph)
+            if y < 1100:
+                d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(255, 255, 255, int(200 * v * (k - 0.5) * 2)))
+    bob = math.sin(t * 3) * 8
+    put(c, fit('cheer', 470, plain=True), 540, 760 + bob, k)
+    brown = (74, 50, 36)
+    def say(lines, cy, a, b=None):
+        if t < a:
+            return
+        al = clamp((t - a) / 0.25) * (clamp((b - t) / 0.2) if b else 1)
+        draw_lines(c, lines, cy, END, fill=brown, stroke=None, alpha=al, dy=(1 - ease((t - a) / 0.3)) * 12)
+    say(['그러니까,', '아직 아무도 모른다는 뜻'], 1290, 43.95, 46.0)
+    say(['만약 튜토리얼이라면,', '대충 해도 되고'], 1210, 46.1)
+    say(['진짜라면,', '이미 충분히 잘하고 있어요'], 1440, 48.6)
+    if t > 48.9:
+        line_w = text_w(END, '이미 충분히 잘하고 있어요')
+        put(c, EMO, 540 + line_w / 2 + 50, 1440 + END.size * 1.32 / 2 + 4, clamp((t - 48.9) / 0.3))
+    return c
+
+SCENES = [(0, 3.2, scene1), (3.2, 11.6, scene2), (11.6, 18.6, scene3), (18.6, 26.6, scene4),
+          (26.6, 36.2, scene5), (36.2, 43.6, scene6), (43.6, DUR, scene7)]
+
+def frame(t):
+    for a, b, fn in SCENES:
+        if a <= t < b:
+            c = fn(t); break
+    warm = t >= 44.0
+    top_label(c, warm)
+    stamp(c, warm)
+    # 장면 사이 짧은 암전(7컷은 페이드로 넘어가니 제외)
+    for a, b, fn in SCENES[1:6]:
+        if abs(t - a) < 0.12:
+            c.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(255 * (1 - abs(t - a) / 0.12)))))
+    return c.convert('RGB')
+
+# ---------- 소리 시간표 ----------
+ev(0.0, 'glitch', dur=0.75); ev(2.2, 'glitch', dur=0.15)
+ev(0.55, 'hit_low')
+ev(1.45, 'pop'); ev(1.75, 'baep', text='뱁?!', mood='surprise')
+for a, n in GRID_N[1:]:
+    ev(a, 'tick', n=n)
+ev(9.6, 'blink'); ev(10.3, 'pop'); ev(10.55, 'baep', text='뱁...', mood='down')
+ev(11.9, 'whoosh', dur=2.3)
+for a in (14.25, 14.6, 14.95, 15.3):
+    ev(a, 'pyo')
+ev(15.7, 'whoosh_down', dur=0.7)
+ev(16.75, 'baep', text='뱁…?', mood='question')
+ev(18.7, 'clock')
+ev(19.0, 'run', dur=4.6)
+ev(19.5, 'baep', text='뱁뱁뱁뱁!', mood='excited')
+ev(19.4, 'rise', dur=3.4)
+ev(22.95, 'beep'); ev(23.28, 'beep')
+ev(23.6, 'thud'); ev(23.65, 'stars', dur=1.3)
+ev(23.95, 'baep', text='뱁...', mood='down')
+ev(32.0, 'baep', text='뱁뱁, 뱁뱁뱁', mood='whisper')
+ev(33.6, 'silence', dur=0.55)
+ev(34.15, 'ddiriri')
+ev(39.4, 'baep', text='뱁! 뱁뱁!', mood='excited')
+ev(41.45, 'stamp')
+ev(43.6, 'warm_in')
+ev(49.0, 'baep', text='뱁뱁', mood='warm')
+for a, b, fn in SCENES[1:6]:
+    ev(a, 'cut')
+
+if __name__ == '__main__':
+    json.dump({'dur': DUR, 'events': EVENTS}, open(os.path.join(OUT, 'timeline.json'), 'w'), ensure_ascii=False, indent=1)
+    if PREVIEW:
+        for s in PREVIEW:
+            frame(s).save(os.path.join(OUT, f'still_{s:05.2f}.jpg'), quality=85)
+        sys.exit()
+    n = int(DUR * FPS)
+    p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', os.path.join(OUT, 'video.mp4')], stdin=subprocess.PIPE)
+    for i in range(n):
+        p.stdin.write(frame(i / FPS).tobytes())
+        if i % 150 == 0:
+            print('frame', i, '/', n, flush=True)
+    p.stdin.close(); p.wait()
+    print('done')
