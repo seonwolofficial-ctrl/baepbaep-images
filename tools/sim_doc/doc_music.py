@@ -170,6 +170,9 @@ def fx(e):
                 ff = f * (1 + 0.025 * np.sin(2 * np.pi * 6 * tt)) * (1 - 0.04 * tt / d)
             put(t, lp(osc(ff, 'square'), 3500) * env(len(tt), 0.004, 0.06), 0.11)
             t += d
+    elif k == 'fall':                                   # 삐유웅 (김빠지는 소리)
+        tt = T(0.7); f = 1400 * np.exp(-tt * 2.6) + 180
+        put(t0, lp(osc(f * (1 + 0.03 * np.sin(2 * np.pi * 9 * tt)), 'tri'), 4000) * env(len(tt), 0.005, 0.15), 0.16)
     elif k == 'cut':
         put(t0 - 0.05, lp(noise(0.12), 900) * np.sin(np.linspace(0, np.pi, int(0.12 * SR))), 0.05)
 

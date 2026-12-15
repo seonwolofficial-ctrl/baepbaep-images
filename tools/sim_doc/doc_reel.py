@@ -15,7 +15,7 @@ PREVIEW = [float(x) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 and sy
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda n: Image.open(os.path.join(HERE, 'parts', n + '.png')).convert('RGBA')
 
-W, H, FPS, DUR = 1080, 1920, 30, 52.5
+W, H, FPS, DUR = 1080, 1920, 30, 54.5
 NOTO_B = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 NOTO_K = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
 GAEGU = '/home/claude/fonts/Gaegu-Bold.ttf'
@@ -277,7 +277,6 @@ def scene2(t):
         put(c, im, 800, 1570)
     return c
 
-# 3컷 최소 길이 11.6~18.6
 FRONT_H = 640
 DOT_SMALL = None
 def dot_bird():
@@ -290,37 +289,134 @@ def dot_bird():
         DOT_SMALL = Image.fromarray(a)
     return DOT_SMALL
 
+# 3컷 최소 길이 11.6~18.6: 계속 확대해 들어가다 맨 끝에서 "공사 중" 발견
+LENS_C, LENS_R = (540, 790), 380
+def lens_mask():
+    m = Image.new('L', (2 * LENS_R, 2 * LENS_R), 0)
+    ImageDraw.Draw(m).ellipse([0, 0, 2 * LENS_R - 1, 2 * LENS_R - 1], fill=255)
+    return m
+LMASK = lens_mask()
+
+def lv_bird(t):
+    im = Image.new('RGBA', (2 * LENS_R, 2 * LENS_R), (24, 30, 64, 255))
+    b = fit('front', 480); im.alpha_composite(b, (LENS_R - b.width // 2, LENS_R - b.height // 2 + 10))
+    return im
+def lv_feather(t):
+    im = Image.new('RGBA', (2 * LENS_R, 2 * LENS_R), (236, 164, 157, 255)); d = ImageDraw.Draw(im)
+    r = random.Random(3)
+    for k in range(-6, 16):
+        x0 = k * 70
+        pts = [(x0 + 200 * math.sin(y / 260) + y * 0.35, y) for y in range(-20, 2 * LENS_R + 40, 20)]
+        d.line(pts, fill=(205, 120, 115, 255), width=9)
+        for y in range(0, 2 * LENS_R, 26):
+            px = x0 + 200 * math.sin(y / 260) + y * 0.35
+            d.line([(px, y), (px + 34, y - 22)], fill=(215, 135, 128, 255), width=4)
+    return im
+def lv_cell(t):
+    im = Image.new('RGBA', (2 * LENS_R, 2 * LENS_R), (250, 214, 205, 255)); d = ImageDraw.Draw(im)
+    r = random.Random(5)
+    for i in range(-1, 5):
+        for j in range(-1, 5):
+            cx_, cy_ = i * 190 + (j % 2) * 95 + r.randint(-15, 15), j * 170 + r.randint(-15, 15)
+            pts = [(cx_ + math.cos(a) * (88 + r.randint(-8, 8)), cy_ + math.sin(a) * (80 + r.randint(-8, 8))) for a in np.linspace(0, 2 * math.pi, 9)[:-1]]
+            d.polygon(pts, fill=(244, 186, 178, 255), outline=(200, 120, 118, 255), width=6)
+            d.ellipse([cx_ - 22, cy_ - 22, cx_ + 22, cy_ + 22], fill=(190, 100, 120, 255))
+    return im
+def lv_atom(t):
+    im = Image.new('RGBA', (2 * LENS_R, 2 * LENS_R), (12, 16, 40, 255)); d = ImageDraw.Draw(im)
+    c = LENS_R
+    for k, ang in enumerate([0, 60, 120]):
+        orb = Image.new('RGBA', im.size, (0, 0, 0, 0)); od = ImageDraw.Draw(orb)
+        od.ellipse([c - 300, c - 110, c + 300, c + 110], outline=(120, 200, 255, 200), width=5)
+        e = t * 3 + k * 2.1
+        ex, ey = c + 300 * math.cos(e), c + 110 * math.sin(e)
+        od.ellipse([ex - 18, ey - 18, ex + 18, ey + 18], fill=(140, 230, 255, 255))
+        im.alpha_composite(orb.rotate(ang, center=(c, c), resample=Image.BICUBIC))
+    d.ellipse([c - 34, c - 34, c + 34, c + 34], fill=(255, 120, 110, 255))
+    return im
+def lv_nucleus(t):
+    im = Image.new('RGBA', (2 * LENS_R, 2 * LENS_R), (12, 16, 40, 255)); d = ImageDraw.Draw(im)
+    r = random.Random(9); c = LENS_R
+    balls = [(c + r.uniform(-150, 150), c + r.uniform(-150, 150), r.random() < 0.5) for _ in range(16)]
+    for x, y, p in sorted(balls, key=lambda b: b[1]):
+        col = (240, 90, 90) if p else (150, 170, 210)
+        d.ellipse([x - 72, y - 72, x + 72, y + 72], fill=col + (255,), outline=(0, 0, 0, 255), width=5)
+        d.ellipse([x - 40, y - 46, x - 10, y - 18], fill=(255, 255, 255, 120))
+    return im
+def lv_foam(t):
+    im = Image.new('RGBA', (2 * LENS_R, 2 * LENS_R), (10, 12, 30, 255)); d = ImageDraw.Draw(im)
+    r = random.Random(int(t * 12))
+    for _ in range(70):
+        x, y, s = r.uniform(0, 2 * LENS_R), r.uniform(0, 2 * LENS_R), r.uniform(20, 110)
+        d.ellipse([x - s, y - s, x + s, y + s], outline=(160, 150, 255, r.randint(40, 140)), width=4)
+    d.text((LENS_R, LENS_R), '???', font=F(NOTO_K, 120), fill=(220, 220, 255, 230), anchor='mm')
+    return im
+CONE = emoji_img('🚧', 120) if True else None
+def lv_sign(t):
+    im = Image.new('RGBA', (2 * LENS_R, 2 * LENS_R), (18, 18, 28, 255)); d = ImageDraw.Draw(im)
+    def tape(y, ang):
+        tp = Image.new('RGBA', (1400, 70), (0, 0, 0, 0)); td = ImageDraw.Draw(tp)
+        for k in range(0, 1400, 60):
+            td.polygon([(k, 0), (k + 30, 0), (k + 60, 70), (k + 30, 70)], fill=(20, 20, 20, 255))
+            td.polygon([(k + 30, 0), (k + 60, 0), (k + 90, 70), (k + 60, 70)], fill=(250, 205, 40, 255))
+        tp = tp.rotate(ang, expand=True, resample=Image.BICUBIC)
+        im.alpha_composite(tp, (LENS_R - tp.width // 2, y - tp.height // 2))
+    tape(LENS_R + 230, 8); tape(LENS_R - 250, -6)
+    d.rounded_rectangle([LENS_R - 290, LENS_R - 170, LENS_R + 290, LENS_R + 150], 26, fill=(255, 250, 235, 255), outline=(240, 130, 30, 255), width=14)
+    d.text((LENS_R, LENS_R - 60), '여기부터는', font=F(NOTO_K, 66), fill=(40, 30, 25), anchor='mm')
+    d.text((LENS_R, LENS_R + 30), '아직 공사 중', font=F(NOTO_K, 76), fill=(230, 90, 20), anchor='mm')
+    d.text((LENS_R, LENS_R + 112), '- 우주 관리팀 -', font=F(NOTO_B, 34), fill=(120, 100, 90), anchor='mm')
+    im.alpha_composite(CONE, (LENS_R - 60, LENS_R - 330))
+    return im
+
+LEVELS = [(11.6, lv_bird, '뱁뱁이  ·  약 10cm'), (12.5, lv_feather, '깃털  ·  약 1mm'), (13.3, lv_cell, '세포  ·  약 0.01mm'),
+          (14.1, lv_atom, '원자  ·  약 10^-10^m'), (14.9, lv_nucleus, '원자핵  ·  약 10^-15^m'),
+          (15.6, lv_foam, '더, 더 작게'), (16.2, lv_sign, '플랑크 길이  ·  약 1.6×10^-35^m')]
+_lvcache = {}
+def circ(im):
+    a = np.array(im); a[..., 3] = np.minimum(a[..., 3], np.array(LMASK)); return Image.fromarray(a)
+def lv_img(i, t):
+    fn = LEVELS[i][1]
+    if fn in (lv_atom, lv_foam):
+        return circ(fn(t))
+    if i not in _lvcache:
+        _lvcache[i] = circ(fn(t))
+    return _lvcache[i]
+
 def scene3(t):
     c = SPACE.copy(); twinkle(c, t)
-    cx, cy = 540, 820
-    focus = (0.0, 0.08)    # 얼굴 쪽(부리)으로 확대
-    if t < 15.7:
-        z = 1 + 2.6 * ease((t - 11.9) / 2.3)
-        layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        im = fit('front', FRONT_H * z)
-        fx = cx - focus[0] * im.width * (z - 1) / z
-        fy = cy - focus[1] * im.height * (z - 1) / z - 60 * (z - 1)
-        put(layer, im, fx, fy + 60 * (z - 1))
-        steps = [(14.25, 6), (14.6, 14), (14.95, 26), (15.3, 44)]
-        blk = 1
-        for a, bsz in steps:
-            if t >= a:
-                blk = bsz
-        if blk > 1:
-            sm = layer.resize((W // blk, H // blk), Image.BOX)
-            layer = sm.resize((W // blk * blk, H // blk * blk), Image.NEAREST)
-        c.alpha_composite(layer)
-    else:
-        z = 3.6 - 2.6 * ease((t - 15.7) / 0.7)
-        sm = dot_bird()
-        h = FRONT_H * z
-        im = sm.resize((int(sm.width * h / sm.height), int(h)), Image.NEAREST)
-        put(c, im, cx, cy + 40 * (z - 1))
-        bubble(c, t, 16.75, 18.6, ['나 저화질이었음?'], 600, 420, tail=(0.1, 1))
-    band = Image.new('RGBA', (W, 260), (6, 8, 20, 150)); c.alpha_composite(band, (0, 1270))
-    subtitle(c, t, [(11.7, 14.0, ['우주에는 지금 물리학으로', '더 작게 설명할 수 없는 크기가 있다']),
-                    (14.0, 15.9, ['플랑크 길이, 약 1.6×10^-35^m']),
-                    (15.9, 18.6, ['화면의 픽셀 같다는 해석도 있다', '(아직 증명은 안 됨)'])], cy=1400)
+    i = max(k for k, (a, _, _) in enumerate(LEVELS) if t >= a)
+    lens = Image.new('RGBA', (2 * LENS_R, 2 * LENS_R), (0, 0, 0, 0))
+    nxt = LEVELS[i + 1][0] if i + 1 < len(LEVELS) else 99
+    tr = 0.45
+    u = clamp((t - (nxt - tr)) / tr)          # 다음 단계로 빨려 들어가는 정도
+    slow = 1 + 0.25 * clamp((t - LEVELS[i][0]) / max(0.1, nxt - LEVELS[i][0] - tr))
+    cur = lv_img(i, t)
+    s1 = slow * (1 + 5 * u * u)
+    im = cur.resize((int(cur.width * s1), int(cur.height * s1)), Image.BILINEAR)
+    if u > 0:
+        im.putalpha(im.split()[3].point(lambda v: int(v * (1 - u))))
+    lens.alpha_composite(im, (LENS_R - im.width // 2, LENS_R - im.height // 2))
+    if u > 0 and i + 1 < len(LEVELS):
+        nx = lv_img(i + 1, t); s2 = 0.15 + 0.85 * u
+        im2 = nx.resize((max(1, int(nx.width * s2)), max(1, int(nx.height * s2))), Image.BILINEAR)
+        im2.putalpha(im2.split()[3].point(lambda v: int(v * u)))
+        lens.alpha_composite(im2, (LENS_R - im2.width // 2, LENS_R - im2.height // 2))
+    if i == len(LEVELS) - 1:                       # 공사 중 팻말: 쿵 하고 등장
+        k = back((t - LEVELS[i][0]) / 0.3)
+        if k < 1:
+            lens = Image.new('RGBA', lens.size, (18, 18, 28, 255))
+            s = lv_img(i, t).resize((max(1, int(2 * LENS_R * k)), max(1, int(2 * LENS_R * k))))
+            lens.alpha_composite(s, (LENS_R - s.width // 2, LENS_R - s.height // 2))
+    out = Image.new('RGBA', lens.size, (0, 0, 0, 0)); out.paste(lens, (0, 0), LMASK)
+    c.alpha_composite(out, (LENS_C[0] - LENS_R, LENS_C[1] - LENS_R))
+    d = ImageDraw.Draw(c)
+    d.ellipse([LENS_C[0] - LENS_R - 6, LENS_C[1] - LENS_R - 6, LENS_C[0] + LENS_R + 6, LENS_C[1] + LENS_R + 6], outline=(220, 225, 255, 255), width=8)
+    li = i + 1 if (u > 0.5 and i + 1 < len(LEVELS)) else i
+    draw_lines(c, [LEVELS[li][2]], LENS_C[1] + LENS_R + 52, SUB_SMALL, fill=(180, 230, 255), sw=3)
+    subtitle(c, t, [(11.7, 14.1, ['더 작게, 더 작게 들어가 보면']),
+                    (14.1, 16.2, ['지금 물리학으로는', '더 작게 설명할 수 없는 크기가 나온다']),
+                    (16.6, 18.6, ['화면의 픽셀 같은 최소 단위라는', '해석도 있다 (아직 증명은 안 됨)'])], cy=1420)
     return c
 
 
@@ -520,72 +616,117 @@ def scene5(t):
             draw_lines(c, ['(이미 꽝임)'], 1430, f_, fill=(255, 235, 120), sw=6)
     return c
 
-# 6컷 검증 시도 36.2~43.6
+# 6컷 검증 시도 36.2~45.6: 망원경으로 버그 찾기 → 지나가던 새
+def blue_dotbird():
+    sm = dot_bird()
+    a = np.array(sm).astype(int)
+    pinkm = (a[..., 0] > 180) & (a[..., 1] < 200) & (a[..., 3] > 0) & (a[..., 0] - a[..., 2] > 40)
+    a[pinkm, 0], a[pinkm, 1], a[pinkm, 2] = 130, 180, 235
+    return Image.fromarray(a.astype(np.uint8))
+BLUE_DOT = None
+SKY = None
+def scope_view(t):
+    global BLUE_DOT, SKY
+    if BLUE_DOT is None:
+        BLUE_DOT = blue_dotbird()
+        SKY = gradient((10, 14, 40), (30, 30, 80)).resize((1800, 1200))
+        d = ImageDraw.Draw(SKY); r = random.Random(11)
+        for _ in range(420):
+            x, y, s = r.uniform(0, 1800), r.uniform(0, 1200), r.choice([1.5, 2, 3, 4])
+            v = r.randint(150, 255); d.ellipse([x - s, y - s, x + s, y + s], fill=(v, v, 255, 255))
+    pan = 120 * math.sin((t - 40.8) * 0.9)
+    zoom = 1.0 + 1.6 * ease((t - 41.9) / 0.7)
+    tx, ty = 1180, 560                              # 버그가 있는 하늘 위치
+    view = Image.new('RGBA', (2 * LENS_R, 2 * LENS_R), (0, 0, 0, 255))
+    tx = tx + 40 * max(0.0, t - 41.0)
+    cx_ = 900 + pan + (tx - 900 - pan) * clamp((t - 41.9) / 0.7)
+    cy_ = 600 + (ty - 600) * clamp((t - 41.9) / 0.7)
+    w = 2 * LENS_R / zoom
+    crop = SKY.crop((int(cx_ - w / 2), int(cy_ - w / 2), int(cx_ + w / 2), int(cy_ + w / 2))).resize(view.size, Image.BILINEAR)
+    view.alpha_composite(crop)
+    # 버그(사실은 멀리 있는 새): 처음엔 깨진 픽셀 덩어리, 확대하면 파란 새
+    bx = (tx - (cx_ - w / 2)) * zoom
+    by = (ty - (cy_ - w / 2)) * zoom + math.sin(t * 10) * 4 * zoom
+    if t >= 41.4:
+        if t < 42.6:
+            r = random.Random(int(t * 12)); d = ImageDraw.Draw(view)
+            for _ in range(10):
+                q = 9 * zoom
+                x, y = bx + r.randint(-3, 3) * q, by + r.randint(-3, 3) * q
+                d.rectangle([x, y, x + q, y + q], fill=r.choice([(255, 60, 120, 255), (60, 255, 200, 255), (255, 255, 255, 255)]))
+        else:
+            h = 70 * zoom
+            im = BLUE_DOT.resize((int(BLUE_DOT.width * h / BLUE_DOT.height), int(h)), Image.NEAREST)
+            view.alpha_composite(im, (int(bx - im.width / 2), int(by - im.height / 2)))
+    return view
+
 def scene6(t):
     c = SPACE.copy(); twinkle(c, t, 1.3)
     d = ImageDraw.Draw(c)
-    ga = clamp((t - 38.3) / 0.8) * (1 - clamp((t - 41.4) / 0.6) * 0.5)
-    if ga > 0:                                    # 격자
-        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
-        for x in range(0, W + 1, 90):
-            dl.line([(x, 260), (x, 1100)], fill=(120, 200, 255, int(70 * ga)), width=2)
-        for y in range(260, 1101, 90):
-            dl.line([(0, y), (W, y)], fill=(120, 200, 255, int(70 * ga)), width=2)
-        c.alpha_composite(lay)
-    d.ellipse([-400, 1080, 1480, 1900], fill=(12, 14, 28, 255))
-    put(c, fit('scope', 560), 470, 900)
-    subtitle(c, t, [(36.3, 38.3, ['2012년, 물리학자들이', '확인할 방법을 제안했다']),
-                    (38.3, 41.3, ['세상이 격자 위에서 계산된다면', '우주에서 날아오는 가장 센 입자에', '흔적이 남을 수 있다'])], cy=1430)
-    bubble(c, t, 39.4, 41.3, ['버그 찾으면', '신고하려고'], 780, 470, tail=(-0.4, 1))
-    if t >= 41.45:
-        k = clamp((t - 41.45) / 0.14)
-        s = 2.2 - 1.2 * k
-        lay = Image.new('RGBA', (900, 260), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
-        dl.rounded_rectangle([20, 20, 880, 240], 26, outline=(230, 40, 50, 255), width=12, fill=(255, 245, 240, 235))
-        dl.text((450, 95), '결과', font=F(NOTO_K, 52), fill=(230, 40, 50), anchor='mm')
-        dl.text((450, 175), '아직 아무도 못 찾음', font=F(NOTO_K, 72), fill=(230, 40, 50), anchor='mm')
-        lay = lay.rotate(7, expand=True, resample=Image.BICUBIC)
-        lay = lay.resize((int(lay.width * s), int(lay.height * s)))
-        shake = (random.Random(int(t * 30)).randint(-10, 10) if t < 41.75 else 0)
-        put(c, lay, 540 + shake, 1430 + shake, clamp(k * 2))
+    if t < 40.8:
+        d.ellipse([-400, 1080, 1480, 1900], fill=(12, 14, 28, 255))
+        put(c, fit('scope', 560), 470, 900)
+        subtitle(c, t, [(36.3, 38.3, ['2012년, 물리학자들이', '확인할 방법을 제안했다']),
+                        (38.3, 40.8, ['세상이 격자 위에서 계산된다면', '우주에서 날아오는 가장 센 입자에', '흔적이 남을 수 있다'])], cy=1430)
+        bubble(c, t, 39.0, 40.8, ['버그 찾으면', '신고하려고'], 780, 470, tail=(-0.4, 1))
+    else:
+        k = ease((t - 40.8) / 0.3)
+        view = scope_view(t)
+        out = Image.new('RGBA', view.size, (0, 0, 0, 0)); out.paste(view, (0, 0), LMASK)
+        c = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+        s = 0.6 + 0.4 * k
+        out = out.resize((int(out.width * s), int(out.height * s)))
+        put(c, out, LENS_C[0], LENS_C[1])
+        d = ImageDraw.Draw(c)
+        rr = LENS_R * s
+        d.ellipse([LENS_C[0] - rr - 6, LENS_C[1] - rr - 6, LENS_C[0] + rr + 6, LENS_C[1] + rr + 6], outline=(150, 120, 60, 255), width=14)
+        d.line([(LENS_C[0] - 24, LENS_C[1]), (LENS_C[0] + 24, LENS_C[1])], fill=(255, 255, 255, 120), width=3)
+        d.line([(LENS_C[0], LENS_C[1] - 24), (LENS_C[0], LENS_C[1] + 24)], fill=(255, 255, 255, 120), width=3)
+        bubble(c, t, 41.6, 42.75, ['찾았다!! 버그다!!'], 540, 1300, tail=(0, -1))
+        if t >= 42.8:
+            kk = back((t - 42.8) / 0.25)
+            if kk > 0.05:
+                draw_lines(c, ['(아님. 지나가던 새)'], 1330, F(NOTO_K, int(70 * kk)), fill=(255, 235, 120), sw=6)
+        subtitle(c, t, [(44.0, 45.6, ['진짜 흔적은', '아직 아무도 못 찾았다'])], cy=1500)
     return c
 
-# 7컷 위로 43.6~52.5
+# 7컷 위로 45.6~54.5
 EMO = emoji_img('🐣', 74)
 def scene7(t):
-    k = ease((t - 43.6) / 0.45)
+    T0 = 45.6
+    k = ease((t - T0) / 0.45)
     sp = SPACE.copy(); twinkle(sp, t)
     c = Image.blend(sp, WARM, k)
-    if k > 0.5:                                   # 반짝이
+    if k > 0.5:
         d = ImageDraw.Draw(c)
         for x, y, r, ph in STARS[120:160]:
             v = 0.5 + 0.5 * math.sin(t * 2 + ph)
             if y < 1100:
                 d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(255, 255, 255, int(200 * v * (k - 0.5) * 2)))
     bob = math.sin(t * 3) * 8
-    put(c, fit('cheer', 470, plain=True), 540, 760 + bob, k)
+    put(c, fit('cheer', 440, plain=True), 540, 740 + bob, k)
     brown = (74, 50, 36)
-    def say(lines, cy, a, b=None):
+    def say(lines, cy, a, b=None, emoji=False):
         if t < a:
             return
         al = clamp((t - a) / 0.25) * (clamp((b - t) / 0.2) if b else 1)
         draw_lines(c, lines, cy, END, fill=brown, stroke=None, alpha=al, dy=(1 - ease((t - a) / 0.3)) * 12)
-    say(['그러니까,', '아직 아무도 모른다는 뜻'], 1290, 43.95, 46.0)
-    say(['만약 튜토리얼이라면,', '대충 해도 되고'], 1210, 46.1)
-    say(['진짜라면,', '이미 충분히 잘하고 있어요'], 1440, 48.6)
-    if t > 48.9:
-        line_w = text_w(END, '이미 충분히 잘하고 있어요')
-        put(c, EMO, 540 + line_w / 2 + 50, 1440 + END.size * 1.32 / 2 + 4, clamp((t - 48.9) / 0.3))
+        if emoji and t > a + 0.3:
+            lw = text_w(END, lines[-1]); lh = END.size * 1.32
+            put(c, EMO, 540 + lw / 2 + 50, cy + lh * (len(lines) - 1) / 2 + 4, clamp((t - a - 0.3) / 0.3))
+    say(['진짜인지 가짜인지', '아직 아무도 몰라요'], 1300, T0 + 0.35, T0 + 2.6)
+    say(['혹시 튜토리얼이라면,', '넘어져도 괜찮아요', '다시 하면 되니까'], 1330, T0 + 2.7, T0 + 5.3)
+    say(['진짜라면,', '오늘을 버텨 낸 당신이', '이 세상에서 제일 진짜예요'], 1330, T0 + 5.4, emoji=True)
     return c
 
 SCENES = [(0, 3.2, scene1), (3.2, 11.6, scene2), (11.6, 18.6, scene3), (18.6, 26.6, scene4),
-          (26.6, 36.2, scene5), (36.2, 43.6, scene6), (43.6, DUR, scene7)]
+          (26.6, 36.2, scene5), (36.2, 45.6, scene6), (45.6, DUR, scene7)]
 
 def frame(t):
     for a, b, fn in SCENES:
         if a <= t < b:
             c = fn(t); break
-    warm = t >= 44.0
+    warm = t >= 46.0
     top_label(c, warm)
     stamp(c, warm)
     # 장면 사이 짧은 암전(7컷은 페이드로 넘어가니 제외)
@@ -597,12 +738,13 @@ def frame(t):
 # ---------- 소리 시간표 ----------
 ev(0.0, 'glitch', dur=0.75); ev(2.2, 'glitch', dur=0.15)
 ev(0.55, 'hit_low')
+ev(1.45, 'pop')
 for a, n in GRID_N[1:]:
     ev(a, 'tick', n=n)
-ev(11.9, 'whoosh', dur=2.3)
-for a in (14.25, 14.6, 14.95, 15.3):
-    ev(a, 'pyo')
-ev(15.7, 'whoosh_down', dur=0.7)
+ev(9.6, 'blink'); ev(10.3, 'pop')
+for a, _, _ in LEVELS[1:]:
+    ev(a - 0.45, 'whoosh', dur=0.6)
+ev(LEVELS[-1][0], 'thud')
 ev(18.7, 'clock')
 ev(19.0, 'run', dur=4.6)
 ev(19.4, 'rise', dur=3.4)
@@ -610,10 +752,15 @@ ev(22.95, 'beep'); ev(23.28, 'beep')
 ev(23.6, 'thud'); ev(23.65, 'stars', dur=1.3)
 ev(33.6, 'silence', dur=0.55)
 ev(34.15, 'ddiriri')
-ev(41.45, 'stamp')
-ev(43.6, 'warm_in')
+ev(39.0, 'pop')
+ev(40.8, 'whoosh', dur=0.5)
+ev(41.4, 'glitch', dur=0.5); ev(41.6, 'pop')
+ev(41.9, 'whoosh', dur=0.7)
+ev(42.8, 'fall')
+ev(45.6, 'warm_in')
 for a, b, fn in SCENES[1:6]:
     ev(a, 'cut')
+
 
 if __name__ == '__main__':
     json.dump({'dur': DUR, 'events': EVENTS}, open(os.path.join(OUT, 'timeline.json'), 'w'), ensure_ascii=False, indent=1)
