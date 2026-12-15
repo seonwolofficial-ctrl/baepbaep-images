@@ -15,7 +15,7 @@ PREVIEW = [float(x) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 and sy
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda n: Image.open(os.path.join(HERE, 'parts', n + '.png')).convert('RGBA')
 
-W, H, FPS, DUR = 1080, 1920, 30, 54.5
+W, H, FPS, DUR = 1080, 1920, 30, 58.0
 NOTO_B = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 NOTO_K = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
 GAEGU = '/home/claude/fonts/Gaegu-Bold.ttf'
@@ -55,7 +55,7 @@ def sticker(img, edge=9):
     base.alpha_composite(big)
     return base
 
-CH = {k: sticker(P(k)) for k in ['heol', 'meong', 'cheer', 'front', 'scope', 'run', 'lotto']}
+CH = {k: sticker(P(k)) for k in ['think', 'meong', 'cheer', 'front', 'scope', 'run', 'lotto']}
 CH_PLAIN = {k: P(k) for k in ['cheer']}
 _cache = {}
 def fit(name, h, plain=False):
@@ -219,9 +219,28 @@ def scene1(t):
             draw_lines(c, ['이 세상은', '가짜일까?'], 880, BIGQ, alpha=a2, sw=6)
     if t > 1.45:
         k = back((t - 1.45) / 0.3)
-        im = fit('heol', 400)
+        im = fit('think', 380)
+        tilt = math.sin(t * 2.4) * 3
+        im = im.rotate(tilt, expand=True, resample=Image.BICUBIC)
         im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))))
-        put(c, im, 790, 1430)
+        put(c, im, 780, 1440)
+        d = ImageDraw.Draw(c)
+        for j, (x, y, r) in enumerate([(640, 1330, 13), (590, 1300, 19), (470, 1290, 0)]):
+            if t > 1.75 + j * 0.15:
+                if r:
+                    d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, 235), outline=(0, 0, 0, 255), width=4)
+                else:                                  # 생각 구름: 토성 + 물음표
+                    kk = back((t - 1.75 - j * 0.15) / 0.25)
+                    cl = Image.new('RGBA', (300, 200), (0, 0, 0, 0)); cd = ImageDraw.Draw(cl)
+                    for bx_, by_, br in [(80, 110, 62), (150, 80, 72), (220, 110, 62), (150, 135, 60)]:
+                        cd.ellipse([bx_ - br, by_ - br, bx_ + br, by_ + br], fill=(255, 255, 255, 255), outline=(0, 0, 0, 255), width=5)
+                    for bx_, by_, br in [(80, 110, 57), (150, 80, 67), (220, 110, 57), (150, 135, 55)]:
+                        cd.ellipse([bx_ - br, by_ - br, bx_ + br, by_ + br], fill=(255, 255, 255, 255))
+                    cd.ellipse([95, 75, 155, 135], fill=(255, 205, 110, 255), outline=(0, 0, 0, 255), width=4)
+                    cd.ellipse([70, 98, 180, 114], outline=(0, 0, 0, 255), width=4)
+                    cd.text((210, 105), '?', font=F(NOTO_K, 86), fill=(60, 60, 90), anchor='mm')
+                    cl = cl.resize((max(1, int(300 * kk)), max(1, int(200 * kk))))
+                    put(c, cl, x - 40, y - 40)
     return c
 
 # 2컷 보스트롬 3.2~11.6
@@ -302,15 +321,29 @@ def lv_bird(t):
     b = fit('front', 480); im.alpha_composite(b, (LENS_R - b.width // 2, LENS_R - b.height // 2 + 10))
     return im
 def lv_feather(t):
-    im = Image.new('RGBA', (2 * LENS_R, 2 * LENS_R), (236, 164, 157, 255)); d = ImageDraw.Draw(im)
-    r = random.Random(3)
-    for k in range(-6, 16):
-        x0 = k * 70
-        pts = [(x0 + 200 * math.sin(y / 260) + y * 0.35, y) for y in range(-20, 2 * LENS_R + 40, 20)]
-        d.line(pts, fill=(205, 120, 115, 255), width=9)
-        for y in range(0, 2 * LENS_R, 26):
-            px = x0 + 200 * math.sin(y / 260) + y * 0.35
-            d.line([(px, y), (px + 34, y - 22)], fill=(215, 135, 128, 255), width=4)
+    S = 2 * LENS_R
+    im = Image.new('RGBA', (S, S), (253, 226, 222, 255))
+    puff = Image.new('RGBA', (S, S), (253, 226, 222, 0)); pd = ImageDraw.Draw(puff)
+    r = random.Random(8)
+    for _ in range(40):                               # 몽글몽글 솜털
+        x, y, rr = r.uniform(-40, S + 40), r.uniform(-40, S + 40), r.uniform(60, 130)
+        col = r.choice([(255, 236, 232), (246, 196, 190), (250, 212, 206), (255, 246, 236)])
+        pd.ellipse([x - rr, y - rr, x + rr, y + rr], fill=col + (200,))
+    im.alpha_composite(puff.filter(ImageFilter.GaussianBlur(18)))
+    d = ImageDraw.Draw(im)
+    for (x, y, ang) in [(250, 250, -30), (520, 330, 20), (330, 540, 10), (560, 590, -25)]:   # 둥근 깃털 몇 개
+        f = Image.new('RGBA', (220, 300), (0, 0, 0, 0)); fd = ImageDraw.Draw(f)
+        fd.ellipse([20, 10, 200, 260], fill=(255, 250, 244, 235), outline=(232, 170, 165, 255), width=6)
+        fd.line([(110, 40), (110, 290)], fill=(232, 170, 165, 255), width=6)
+        for k in range(6):
+            yk = 70 + k * 30
+            fd.arc([110, yk - 30, 190, yk + 30], 200, 300, fill=(240, 190, 184, 255), width=4)
+            fd.arc([30, yk - 30, 110, yk + 30], 240, 340, fill=(240, 190, 184, 255), width=4)
+        f = f.rotate(ang, expand=True, resample=Image.BICUBIC)
+        im.alpha_composite(f, (int(x - f.width / 2), int(y - f.height / 2)))
+    for _ in range(10):                               # 반짝이
+        x, y, sz = r.uniform(80, 680), r.uniform(80, 680), r.uniform(10, 16)
+        d.polygon([(x, y - sz), (x + sz * 0.3, y - sz * 0.3), (x + sz, y), (x + sz * 0.3, y + sz * 0.3), (x, y + sz), (x - sz * 0.3, y + sz * 0.3), (x - sz, y), (x - sz * 0.3, y - sz * 0.3)], fill=(255, 255, 255, 240))
     return im
 def lv_cell(t):
     im = Image.new('RGBA', (2 * LENS_R, 2 * LENS_R), (250, 214, 205, 255)); d = ImageDraw.Draw(im)
@@ -625,10 +658,25 @@ def blue_dotbird():
     return Image.fromarray(a.astype(np.uint8))
 BLUE_DOT = None
 SKY = None
+BLUE_FRAMES = None
 def scope_view(t):
     global BLUE_DOT, SKY
+    global BLUE_FRAMES
     if BLUE_DOT is None:
         BLUE_DOT = blue_dotbird()
+        BLUE_FRAMES = []
+        bw, bh = BLUE_DOT.size
+        for up in (True, False):                     # 날개 위·아래 두 장 (도트)
+            fr = Image.new('RGBA', (bw + 16, bh + 8), (0, 0, 0, 0))
+            fr.alpha_composite(BLUE_DOT, (8, 4))
+            fd = ImageDraw.Draw(fr)
+            sy = 4 + int(bh * 0.45)
+            for side in (-1, 1):
+                x0 = 8 + (2 if side < 0 else bw - 3)
+                tip = (x0 + side * 9, sy - 9) if up else (x0 + side * 9, sy + 6)
+                poly = [(x0, sy - 2), tip, (x0 + side * 2, sy + 4)]
+                fd.polygon(poly, fill=(95, 145, 215, 255), outline=(0, 0, 0, 255))
+            BLUE_FRAMES.append(fr)
         SKY = gradient((10, 14, 40), (30, 30, 80)).resize((1800, 1200))
         d = ImageDraw.Draw(SKY); r = random.Random(11)
         for _ in range(420):
@@ -656,7 +704,8 @@ def scope_view(t):
                 d.rectangle([x, y, x + q, y + q], fill=r.choice([(255, 60, 120, 255), (60, 255, 200, 255), (255, 255, 255, 255)]))
         else:
             h = 70 * zoom
-            im = BLUE_DOT.resize((int(BLUE_DOT.width * h / BLUE_DOT.height), int(h)), Image.NEAREST)
+            fr = BLUE_FRAMES[int(t * 10) % 2]
+            im = fr.resize((int(fr.width * h / BLUE_DOT.height), int(fr.height * h / BLUE_DOT.height)), Image.NEAREST)
             view.alpha_composite(im, (int(bx - im.width / 2), int(by - im.height / 2)))
     return view
 
@@ -690,8 +739,47 @@ def scene6(t):
         subtitle(c, t, [(44.0, 45.6, ['진짜 흔적은', '아직 아무도 못 찾았다'])], cy=1500)
     return c
 
-# 7컷 위로 45.6~54.5
+# 7컷 위로 45.6~54.5 + 8컷 팔로워 메시지 54.5~58
 EMO = emoji_img('🐣', 74)
+CHEER2 = P('cheer2_full')
+FLAG_F = F(NOTO_K, 96)
+def flag_cloth(text, col, t, ph, flip):
+    w_, h_ = 320, 210
+    fl = Image.new('RGBA', (w_ + 20, h_ + 70), (0, 0, 0, 0)); fd = ImageDraw.Draw(fl)
+    fd.rectangle([6, 35, 6 + w_, 35 + h_], fill=col + (255,), outline=(0, 0, 0, 255), width=9)
+    a = np.array(fl)
+    import cv2
+    xs = np.arange(a.shape[1])[None, :].repeat(a.shape[0], 0).astype(np.float32)
+    ys = np.arange(a.shape[0])[:, None].repeat(a.shape[1], 1).astype(np.float32)
+    ys2 = ys + 16 * (xs / w_) * np.sin(xs / 60 - t * 7 + ph)
+    a = cv2.remap(a, xs, ys2.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    im = Image.fromarray(a)
+    if flip:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    cxp = im.width / 2
+    dy = 8 * math.sin(cxp / 60 - t * 7 + ph) * 0.5
+    ImageDraw.Draw(im).text((cxp, 35 + h_ / 2 + dy), text, font=FLAG_F, fill=(70, 45, 30), anchor='mm')
+    return im
+
+def cheer_frame(t):
+    cv = Image.new('RGBA', (1400, 1300), (0, 0, 0, 0)); ox, oy = 190, 260
+    d = ImageDraw.Draw(cv)
+    poles = [((215, 428), -16 + 7 * math.sin(t * 3.2), '위로', (255, 214, 90), True),
+             ((752, 586), 20 - 7 * math.sin(t * 3.2), '공감', (160, 215, 255), False)]
+    flags = []
+    for (hx, hy), ang, txt, col, left in poles:
+        L = 430
+        r_ = math.radians(ang)
+        tx_, ty_ = ox + hx + math.sin(r_) * L, oy + hy - math.cos(r_) * L
+        d.line([(ox + hx, oy + hy + 20), (tx_, ty_)], fill=(110, 75, 40, 255), width=14)
+        d.ellipse([tx_ - 14, ty_ - 14, tx_ + 14, ty_ + 14], fill=(255, 205, 60, 255), outline=(0, 0, 0, 255), width=4)
+        fl = flag_cloth(txt, col, t, 0 if left else 1.5, left)
+        flags.append((fl, (int(tx_ - fl.width + 8) if left else int(tx_ - 8), int(ty_ - 22))))
+    cv.alpha_composite(CHEER2, (ox, oy))
+    for fl, pos in flags:
+        cv.alpha_composite(fl, pos)
+    return cv
+
 def scene7(t):
     T0 = 45.6
     k = ease((t - T0) / 0.45)
@@ -703,20 +791,28 @@ def scene7(t):
             v = 0.5 + 0.5 * math.sin(t * 2 + ph)
             if y < 1100:
                 d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(255, 255, 255, int(200 * v * (k - 0.5) * 2)))
-    bob = math.sin(t * 3) * 8
-    put(c, fit('cheer', 440, plain=True), 540, 740 + bob, k)
+    if t < 54.5:
+        bird = cheer_frame(t)
+        bird = bird.rotate(math.sin(t * 3.2) * 2.5, center=(700, 900), resample=Image.BICUBIC)
+        s_ = 0.6
+        bird = bird.resize((int(bird.width * s_), int(bird.height * s_)), Image.LANCZOS)
+        bob = -abs(math.sin(t * 3.2)) * 12
+        put(c, bird, 540, 690 + bob, k * clamp((54.5 - t) / 0.3))
     brown = (74, 50, 36)
-    def say(lines, cy, a, b=None, emoji=False):
+    def say(lines, cy, a, b=None, emoji=False, font=END):
         if t < a:
             return
         al = clamp((t - a) / 0.25) * (clamp((b - t) / 0.2) if b else 1)
-        draw_lines(c, lines, cy, END, fill=brown, stroke=None, alpha=al, dy=(1 - ease((t - a) / 0.3)) * 12)
+        draw_lines(c, lines, cy, font, fill=brown, stroke=None, alpha=al, dy=(1 - ease((t - a) / 0.3)) * 12)
         if emoji and t > a + 0.3:
-            lw = text_w(END, lines[-1]); lh = END.size * 1.32
-            put(c, EMO, 540 + lw / 2 + 50, cy + lh * (len(lines) - 1) / 2 + 4, clamp((t - a - 0.3) / 0.3))
-    say(['진짜인지 가짜인지', '아직 아무도 몰라요'], 1300, T0 + 0.35, T0 + 2.6)
-    say(['혹시 튜토리얼이라면,', '넘어져도 괜찮아요', '다시 하면 되니까'], 1330, T0 + 2.7, T0 + 5.3)
-    say(['진짜라면,', '오늘을 버텨 낸 당신이', '이 세상에서 제일 진짜예요'], 1330, T0 + 5.4, emoji=True)
+            lw = text_w(font, lines[-1]); lh = font.size * 1.32
+            put(c, EMO, 540 + lw / 2 + 50, cy + lh * (len(lines) - 1) / 2 + 4, clamp((t - a - 0.3) / 0.3) * al)
+    say(['진짜인지 가짜인지', '아직 아무도 몰라요'], 1330, T0 + 0.35, T0 + 2.6)
+    say(['혹시 튜토리얼이라면,', '넘어져도 괜찮아요', '다시 하면 되니까'], 1360, T0 + 2.7, T0 + 5.3)
+    say(['진짜라면,', '오늘을 버텨 낸 당신이', '이 세상에서 제일 진짜예요'], 1360, T0 + 5.4, 54.5, emoji=True)
+    # 8컷: 팔로워에게 전하는 말 (글자만)
+    say(['오늘도 봐 줘서 고마워요', '', '진짜든 가짜든,', '여기서 만난 우리는', '진짜니까'], 900, 54.7)
+    say(['- 뱁뱁이 -'], 1330, 55.6, font=F(GAEGU, 56))
     return c
 
 SCENES = [(0, 3.2, scene1), (3.2, 11.6, scene2), (11.6, 18.6, scene3), (18.6, 26.6, scene4),
