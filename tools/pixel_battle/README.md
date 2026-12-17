@@ -18,3 +18,10 @@
 ## 글꼴 (저장소에 넣지 않음, `fonts/`에 내려받기)
 - Galmuri11.ttf, Galmuri9.ttf, Galmuri11-Bold.ttf — https://github.com/quiple/galmuri (SIL OFL 1.1)
 - Gaegu-Bold.ttf — https://github.com/google/fonts/tree/main/ofl/gaegu (SIL OFL 1.1)
+
+## 산타 뱁뱁이 선물 수레 릴스 (2026-12-18, 브랜치 `santa-cart`)
+- 기획: 프로젝트 문서 `25_산타_선물수레_릴스_기획.md`. 새 AI 그림 0장, PixelLab 0회.
+- `santa_parts.py` 부품: 산타 모자 뱁뱁이(공식 옆모습 `dir_side_left.png` 코드 변환 + 부리 수정 + 코드 모자, 걷는 다리), 선물 상자 7종, 손수레, 지친 뱁뱁이(공식 표정 10 「출근 싫어」 코드 변환)
+- `santa_reel.py` 영상: `python3 santa_reel.py <폴더>` / 장면별 정지 화면만: 뒤에 `preview`
+- `santa_sfx.py` 소리: 새로 쓴 8비트 멜로디(120BPM), 방울·발소리·삐걱·부웅·오르골 두 마디. 샘플 없음
+- 글자는 ITEMS·TICKERS·DISC 상수에서 고친다
