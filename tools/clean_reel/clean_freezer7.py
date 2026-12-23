@@ -84,10 +84,11 @@ def door(c,t):
     f=phi(t);r=math.radians(f);x=HX-DW*math.cos(r);e=46*math.sin(r);out=f<60;K.rnd.seed(9)
     shape(c,[(x,MID+4-e),(HX,MID+4),(HX,BOT-4),(x,BOT-4+e)],(155+int(10*math.sin(r)),184+int(8*math.sin(r)),196+int(6*math.sin(r))) if out else (240,244,245),r=16 if f>3 else 24,wob=1.2)
     if out:k=x+52*math.cos(r);shape(c,[(k,1180),(k,1396)],None,False,lw=17)
+_KEEP=[]
 def surf(im):
     a=np.array(im.convert('RGBA')).astype(np.uint16);b=np.empty((im.height,im.width,4),np.uint8);b[...,3]=a[...,3]
     for i in range(3):b[...,i]=a[...,2-i]*a[...,3]//255
-    return C.ImageSurface.create_for_data(bytearray(b.tobytes()),C.FORMAT_ARGB32,im.width,im.height)
+    d=bytearray(b.tobytes());_KEEP.append(d);return C.ImageSurface.create_for_data(d,C.FORMAT_ARGB32,im.width,im.height)   # d를 붙잡아 두지 않으면 왼쪽 위에 점이 찍힌다
 def box():
     K.rnd.seed(4);s,c=new();B=(155,184,196)
     shape(c,[(428,400),(500,TOP),(500,1500),(428,1462)],(128,158,172));shape(c,[(500,TOP),(1160,TOP),(1160,1500),(500,1500)],B,r=26)
@@ -242,7 +243,7 @@ def sound(fn):
     with wave.open(fn,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype('<i2').tobytes())
 def render(out):
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr0','-s',f'{W}x{H}','-r','60','-i','-','-i','_a7.wav','-c:v','libx264','-crf','16','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],stdin=subprocess.PIPE)
-    for i in range(round(SEC*60)):p.stdin.write(bytes(draw_frame(i/60).get_data()))
+    for i in range(round(SEC*60)):s=draw_frame(i/60);p.stdin.write(bytes(s.get_data()))
     p.stdin.close();assert p.wait()==0
 if __name__=='__main__':
     if 'video' in sys.argv:sound('_a7.wav');render('freezer7.mp4')

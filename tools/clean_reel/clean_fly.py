@@ -78,8 +78,9 @@ def feather(c,x,y,deg,s=1.):
 def fpos(t):
     d=t-10.35;T_=3.6;k=cl(d/T_);A_=(1-k)**.6*110;return 790+(549-790)*k*k+A_*math.sin(d*3.4),700+(GY-519*SF-700)*(k*.92+.08*k*k)-16*abs(math.cos(d*3.4))*(1-k)-9*0,26*math.cos(d*3.4)*(1-k)**.5+4*k
 ST=Image.new('RGBA',(W,H));ImageDraw.Draw(ST).text((40,1612),'@baepbaep_official',font=gaegu(32),fill=(165,165,165,255))
+_KEEP=[]
 def _sf(im):
-    a=np.array(im).astype(np.uint16);b=np.dstack([a[...,2-j]*a[...,3]//255 for j in range(3)]+[a[...,3]]).astype(np.uint8);return C.ImageSurface.create_for_data(bytearray(b.tobytes()),C.FORMAT_ARGB32,W,H)
+    a=np.array(im).astype(np.uint16);b=np.dstack([a[...,2-j]*a[...,3]//255 for j in range(3)]+[a[...,3]]).astype(np.uint8);d=bytearray(b.tobytes());_KEEP.append(d);return C.ImageSurface.create_for_data(d,C.FORMAT_ARGB32,W,H)   # d를 붙잡아 두지 않으면 왼쪽 위에 점이 찍힌다
 ST=_sf(ST)
 def draw_fly(t):
     s=C.ImageSurface(C.FORMAT_RGB24,W,H);c=C.Context(s);c.set_line_cap(1);c.set_line_join(1);c.set_source_rgb(1,1,1);c.paint();c.set_source_surface(ST,0,0);c.paint()
@@ -90,7 +91,7 @@ def fimg(t):return Image.fromarray(np.frombuffer(bytes(draw_fly(t).get_data()),n
 if __name__=='__main__':
     if 'video' in sys.argv:
         p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr0','-s',f'{W}x{H}','-r','60','-i','-','-c:v','libx264','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart','fly.mp4'],stdin=subprocess.PIPE)
-        for i in range(round(SEC*60)):p.stdin.write(bytes(draw_fly(i/60).get_data()))
+        for i in range(round(SEC*60)):s=draw_fly(i/60);p.stdin.write(bytes(s.get_data()))
         p.stdin.close();assert p.wait()==0
     else:
         S=Image.new('RGB',(8*330,4*330),'white')                             # 날갯짓 한 번을 8칸으로 (각도 4가지)

@@ -42,6 +42,6 @@ def zoom(i,T,out):
 if __name__=='__main__':
     if 'video' in sys.argv:
         p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr0','-s',f'{W}x{H}','-r','60','-i','-','-c:v','libx264','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart','feet8.mp4'],stdin=subprocess.PIPE)
-        for i in range(int(T8*60)):p.stdin.write(bytes(frame8(i/60).get_data()))
+        for i in range(int(T8*60)):s=frame8(i/60);p.stdin.write(bytes(s.get_data()))
         p.stdin.close();assert p.wait()==0
     else:stills(img,(.3,1.0,1.1,1.25,1.5,1.9),'g1.png',420)
