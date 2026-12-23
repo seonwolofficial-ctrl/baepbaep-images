@@ -51,13 +51,14 @@ def body_path(c,h,dx=0):
     c.close_path()
 def curve(c,P):
     for q in cr([tuple(p) for p in P],False,8):c.line_to(*q)
-def bird16(c,x,y,yaw=0,walk=None,scale=.53,up=0,sq=1,rot=0,lid=1,eye=0,flap=0,sway=0,wide=None,swing=30,look=0,eyey=0,hair=None,gait=1,kick=None,lift=True,pitch=0,arms=None,hold=None,tw=1,feet=None,rise=0,front=False):
+def bird16(c,x,y,yaw=0,walk=None,scale=.53,up=0,sq=1,rot=0,lid=1,eye=0,flap=0,sway=0,wide=None,swing=30,look=0,eyey=0,hair=None,gait=1,kick=None,lift=True,pitch=0,arms=None,hold=None,tw=1,feet=None,rise=0,front=False,wings=None):
     """walk=걸음 위상(None이면 서 있음, 1에 두 걸음). up=뛴 높이, sq=납작한 정도, rot=기울기, lid=눈 뜬 정도,
     eye=눈동자 옆으로, flap=날개 들린 정도(0~1), sway=꼬리 각도(+면 위로), hair=머리털 쏠림(+면 뒤로)
     look=얼굴만 먼저 도는 각도, eyey=눈동자 위아래(-면 위), gait=걸음 세기 0~1, kick=공중에서 발 버둥 위상, lift=쓰러질 때 바닥 보정
     pitch=고개 위아래(-면 올려다봄), arms=dict(n=(x,y), f=(x,y)) 가까운·먼 날개를 뻗을 곳(몸 중심 기준 x, 1024 그림 y)
     hold=함수(c): 날개와 몸 사이에 들고 있는 물건을 같은 좌표로 그린다, tw=꼬리 드러난 정도(정면을 지나 반대로 돌 때 0)
-    feet=dict(a=(x,y,발목 꺾임,발 각도), b=…) 땅을 딛은 발. clean_moves.steps()가 계산한다. 없으면 예전처럼 몸에 붙은 다리. rise=까치발로 몸을 든 높이"""
+    feet=dict(a=(x,y,발목 꺾임,발 각도), b=…) 땅을 딛은 발. clean_moves.steps()가 계산한다. 없으면 예전처럼 몸에 붙은 다리. rise=까치발로 몸을 든 높이
+    wings=(뒤에 그릴 함수, 앞에 그릴 함수) 비행용 날개(clean_fly.py). 주면 접힌 날개는 그리지 않는다"""
     yaw=(yaw+180)%360-180
     if yaw==-180:yaw=180
     th=abs(yaw);r=math.radians(th);vx,vy=math.sin(r),math.cos(r)*.5
@@ -100,6 +101,7 @@ def bird16(c,x,y,yaw=0,walk=None,scale=.53,up=0,sq=1,rot=0,lid=1,eye=0,flap=0,sw
         if th<124:u=45*min(1,(124-th)/24);P=np.vstack([P[0]+[u,u*.09],P,P[-1]+[u,-u*.13]])
         px,py=(P[0]+P[-1])/2;c.save();c.translate(px,py);c.rotate(math.radians(sway*.9));c.scale(max(.02,tw),1);c.translate(-px,-py);curve(c,P);paint(c,PINK);c.restore()
     def wing(P,side):
+        if wings:return
         """side: 화면에서 날개가 몸의 어느 쪽인지(-1 왼쪽, 1 오른쪽). 들면 그쪽 바깥으로 돈다"""
         P=np.array(P,float)
         if len(P)==7:                               # 깃털 끝 두 개를 둥글게
@@ -134,6 +136,7 @@ def bird16(c,x,y,yaw=0,walk=None,scale=.53,up=0,sq=1,rot=0,lid=1,eye=0,flap=0,sw
     far_back=np.array(NEAR[4])*[-1,1]*[fz,1];far_back[0]=far_back[1]+(far_back[0]-far_back[1])*min(1,max(.05,(th-120)/22))
     if th<124:tail()
     if 88<tf<146:beak()
+    if wings and wings[0]:wings[0](c)
     if 'f' in arms and th>=30:arm('f')
     if th<=60 and 'f' not in arms:wing(np.array(FAR0)*[1-.25*(th/45),1],1)
     mid=60<th<125
@@ -154,6 +157,7 @@ def bird16(c,x,y,yaw=0,walk=None,scale=.53,up=0,sq=1,rot=0,lid=1,eye=0,flap=0,sw
     if fs>0:show((104-tf)/10,236,190,False,beak)
     elif tf<104:beak()
     if 'f' in arms and th<30:arm('f')
+    if wings and wings[1]:wings[1](c)
     if hold:c.save();hold(c);c.restore()
     if 'n' in arms:arm('n')
     b,m1,t1,m2,t2=lerp(th,A5,HAIR5);k=hair
