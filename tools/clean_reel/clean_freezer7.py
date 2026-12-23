@@ -1,10 +1,10 @@
-"""냉동실 편 7판(싸가지 없는 판): 폰 들고 있음 → 울림 → 팀장님 영상통화 → 냉동식품 이름으로 욕하기(냉동만두에만 삐—) → 갑자기 침착 → 냉동실에 넣음("시원하시쥬?") → 문 쾅 → "연봉 동결이면 연락도 동결" → 안에서 또 울리면 보지도 않고 발로 뻥
+"""냉동실 편 7판(싸가지 없는 판): 폰 들고 있음 → 울림 → 팀장님 영상통화 → 상황 화풀이("아오 좀!! / 일요일엔 / 제발 / 쉬자구요!!") → 갑자기 침착 → 냉동실에 넣음("시원하시쥬?") → 문 쾅 → "연봉 동결이면 연락도 동결" → 안에서 또 울리면 보지도 않고 발로 뻥
 python3 clean_freezer7.py [video]   같은 폴더에 clean_kit, clean_motion, clean_turn, clean_moves 필요
 날개 끝은 to_art()로 화면 위 한 점(손잡이·문 끝·선반)에 고정한다. 문은 뱁뱁이가 끄는 만큼만 움직인다."""
 from clean_moves import *
 import clean_kit as K, wave
 from scipy.signal import lfilter
-SC=.53;D=1.1;EX=1.95;SEC=10.7+D+EX;X0,G0=235,1500
+SC=.53;D=1.1;EX=2.5;SEC=10.7+D+EX;X0,G0=235,1500
 # ---- 시간표 ----
 RING0,ZOOM,CUT,BACK=.95,1.28,1.44,2.45
 LOOK=3.0;GRIP,PULL,POP=3.98,4.08,4.62;PUT,DROP=5.5,5.74;GRAB,DRAG=6.74+D,6.86+D;SMUG,SAY=8.2+D,8.36+D
@@ -22,8 +22,8 @@ MUFF=[(8.9+D,9.42+D)];KICK=9.42+D
 # 욕하는 동안(SW0~SW0+EX)은 이야기 시간이 멈춘다. t=영상 시각, U(t)=이야기 시각
 SW0=2.52
 def U(t):return t if t<SW0 else SW0 if t<SW0+EX else t-EX
-CUSS=[(2.56,.26),(2.98,.24),(3.34,.2),(3.62,.62)]                        # 말풍선이 터지는 시각과 삐 소리 길이
-CEND=4.32
+CUSS=[(2.56,1),(3.1,.8),(3.5,.8),(3.86,1.6)]                            # 말풍선이 터지는 시각과 폭발 세기
+CEND=4.86
 on=lambda t,R:any(a<=t<b for a,b in R)
 # ---- 몸 ----
 def body(t):
@@ -40,15 +40,16 @@ def body(t):
         p=mixp(p,s,dict(rot=-15*max(0,q)+7*min(0,q)*-1,ft=dict(b=(104*q,-58*max(0,q)-14*abs(min(0,q)),-34*max(0,q)))),nod(t,10.0+D,2,15,.3),tap(t,SMUG+.5,8.86+D,.34),tap(t,9.95+D,99,.34))
     return p
 def rage(t):
-    """욕할 때마다 펄쩍 뛰고 부르르"""
+    """화풀이: 말할 때마다 펄쩍, 마지막에는 발을 동동 구르며 부르르"""
     if not SW0<=t<SW0+EX:return {}
     p=dict(sq=1,up=0,rot=0)
     for i,(a,d) in enumerate(CUSS):
-        u=t-a
-        if 0<=u<.15:k=u/.15;p=dict(up=(26+8*i)*4*k*(1-k),sq=1.07,rot=(-7 if i%2 else 7)*math.sin(k*math.pi))
-        elif .15<=u<.45:p=dict(up=0,sq=jelly(u-.15,.17,36,13),rot=0)
-    if CUSS[0][0]<t<CEND-.1:p=mixp(p,dict(x=2.6*math.sin(t*95),rot=1.3*math.sin(t*83)))
-    if t>CEND-.05:p=mixp(p,blinks(t,CEND+.04,CEND+.22))
+        u=t-a;w=.16+.02*(d>1)
+        if 0<=u<w:k=u/w;p=dict(up=32*d*4*k*(1-k),sq=1.08,rot=(-7 if i%2 else 7)*math.sin(k*math.pi))
+        elif w<=u<w+.32:p=dict(up=0,sq=jelly(u-w,.12+.05*d,36,13),rot=0)
+    if CUSS[0][0]<t<CEND-.12:p=mixp(p,dict(x=2.2*math.sin(t*95),rot=1.1*math.sin(t*83)))
+    p=mixp(p,stomp(t,CUSS[-1][0]+.2,CEND-.14,.115))
+    if t>CEND-.05:p=mixp(p,blinks(t,CEND+.04,CEND+.2))
     return p
 def bodyT(t):return mixp(body(U(t)),rage(t))
 SPR=spring_of(bodyT,SEC)
@@ -57,7 +58,7 @@ def to_art(p,X,Y):
     r=math.radians(-p.get('rot',0));dx,dy=X-p['x'],Y-(p['y']-p.get('up',0));dx,dy=dx*math.cos(r)-dy*math.sin(r),dx*math.sin(r)+dy*math.cos(r)
     q=p['sq'];return dx/SC/q**-.6,(dy/SC+757-693-(1-q)*(110 if q<1 else 20)+p.get('rise',0))/q+693
 def bird_at(T_):
-    p=bodyT(T_);p['sq']=SPR(T_)['sq'];t=U(T_);r=on(t,RING) or CUSS[0][0]<T_<CEND-.1;A={};hd=None
+    p=bodyT(T_);p['sq']=SPR(T_)['sq'];t=U(T_);r=on(t,RING) or CUSS[0][0]<T_<CEND-.12;A={};hd=None
     if t<DROP:                                          # 폰은 가까운 날개로 든다
         k=key(t,(PUT,0),(PUT+.19,1));c=key(t,(3.1,0),(3.4,1));bx,by=212-c*22,560+c*10+4*math.sin(t*4.4);sx,sy=to_art(p,*SLOT);x,y=bx+(sx-bx)*k,by+(sy-by)*k
         j=(8 if int(t*30)%2 else -8)*r;A['n']=(x-14+j,y+42);hd=phone_at(x+j,y,(10+r*(3 if int(t*30)%2 else -3))*(1-k),PH_S)
@@ -159,7 +160,7 @@ def memos(c,t):
 BOX=box();CL=closeup()
 TALK=[((262,1034),['일요일','너무 좋다'],(262,1168),0,RING0+.02),((420,1010),['시원하시쥬?'],(462,1166),5.86,6.1+D),((300,1010),['연봉 동결이면','연락도 동결'],(330,1160),SAY,99)]
 BUB=[(surf(bubble(*c,l,tp)),tp,a,z) for c,l,tp,a,z in TALK]
-CB=[((206,1050),['아오','진짜'],(238,1172),54),((604,1112),['이 동태 같은'],(404,1216),54),((176,848),['쭈쭈바'],(212,944),54),((676,860),['냉동만두야!!'],(446,1004),84)]
+CB=[((202,1080),['아오 좀!!'],(236,1182),56),((648,1112),['일요일엔'],(408,1218),54),((172,890),['제발'],(208,980),54),((664,868),['쉬자구요!!'],(448,1006),96)]
 CBUB=[(surf(bubble(*c,l,tp,sz)),tp) for c,l,tp,sz in CB]
 def anger(c,x,y,s):
     """화남 표정(공식 13번)의 빠직 표시"""
@@ -197,8 +198,7 @@ def draw_frame(T_):
     if CUSS[0][0]<=T_<CEND:
         for (B,tp),(a,_) in zip(CBUB,CUSS):
             if T_>=a:
-                k=key(T_-a,(0,.4),(.07,1.12),(.14,1))*(1+.012*math.sin(T_*88+a*9));k*=key(T_,(CEND-.08,1),(CEND,.0));c.save();c.translate(*tp);c.scale(max(k,.01),max(k,.01));c.translate(-tp[0],-tp[1]);put(B);c.restore()
-        pass
+                k=key(T_-a,(0,.4),(.07,1.12),(.14,1))*(1+(.012*math.sin(T_*88+a*9) if a==CUSS[-1][0] else 0));k*=key(T_,(CEND-.08,1),(CEND,.0));c.save();c.translate(*tp);c.scale(max(k,.01),max(k,.01));c.translate(-tp[0],-tp[1]);put(B);c.restore()
     if CUSS[0][0]<=T_<CEND:
         anger(c,p['x']+92,p['y']-p.get('up',0)-250,key(T_,(CUSS[0][0],0),(CUSS[0][0]+.1,1.25),(CUSS[0][0]+.18,1),(CEND-.08,1),(CEND,0))*(1+.12*math.sin(T_*30)))
     if t<DROP and on(t,RING):
@@ -232,9 +232,11 @@ def sound(fn):
     d=SLAM-DRAG;u=T(d);f=300+240*(u/d)**2+20*np.sin(2*np.pi*13*u);ph=2*np.pi*np.cumsum(f)/SR;add(DRAG,lp(np.tanh(2.2*np.sin(ph))*(.55+.45*np.sin(2*np.pi*27*u)),1900)*np.sin(np.pi*np.minimum(1,u/d*1.02))**.6,.07)
     u=T(.6);b=np.sin(2*np.pi*(95*u-55*u*u))*np.exp(-u*11)*1.1+lp(g.normal(size=len(u)),900)*np.exp(-u*26)*2.4+lp(g.normal(size=len(u)),5000)*np.exp(-u*90)*.7;add(SLAM,np.tanh(b*1.3),.72)
     u=T(.24);add(7.95+D,lp(g.normal(size=len(u)),2600)*(.5+.5*np.sin(2*np.pi*27*u))*np.sin(np.pi*u/.24),.22)    # 부르르
-    for i,(a,d) in enumerate(CUSS):                                         # 삐— 처리음과 펄쩍 뛰는 소리
-        if i==3:u=T(d);add(a+.02,np.sin(2*np.pi*1000*u)*np.minimum(1,np.minimum(u/.006,(d-u)/.008)),.15,True)      # 멀쩡한 말(냉동만두)에만 삐— 처리
-        u=T(.1);add(a+.15,np.sin(2*np.pi*(260*u-700*u*u))*np.exp(-u*40),.4,True)
+    for i,(a,d) in enumerate(CUSS):                                         # 삑! 하고 지르는 새소리와 쿵 내려앉는 소리
+        L=.1+.09*d;u=T(L);f=2300+300*i+900*np.sin(np.pi*u/L)+160*np.sin(2*np.pi*31*u);ph=2*np.pi*np.cumsum(f)/SR
+        add(a,(np.sin(ph)+.25*np.sin(2*ph))*np.sin(np.pi*np.minimum(1,u/L))**.6,.1+.03*d,True)
+        u=T(.12);add(a+.16,np.sin(2*np.pi*(240*u-650*u*u))*np.exp(-u*36),.34+.14*d,True)
+    for k in range(int((CEND-.14-CUSS[-1][0]-.2)/.115)):u=T(.07);add(CUSS[-1][0]+.2+.115*(k+.8),np.sin(2*np.pi*((300 if k%2 else 260)*u-900*u*u))*np.exp(-u*55),.3,True)   # 동동동
     u=T(.45);b=np.sin(2*np.pi*(118*u-70*u*u))*np.exp(-u*14)*1.1+lp(g.normal(size=len(u)),1300)*np.exp(-u*34)*2.2;add(KICK,np.tanh(b*1.3),.66)     # 뻥
     o/=max(1,np.abs(o).max()/.8)
     with wave.open(fn,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype('<i2').tobytes())
@@ -244,4 +246,4 @@ def render(out):
     p.stdin.close();assert p.wait()==0
 if __name__=='__main__':
     if 'video' in sys.argv:sound('_a7.wav');render('freezer7.mp4')
-    else:stills(frame,(2.0,2.62,3.0,3.42,3.7,4.1,4.42,4.9),'f1.png',310);stills(frame,(7.6,8.2,9.8,11.4,12.2,12.35,12.46,12.55),'f2.png',310)
+    else:stills(frame,(2.0,2.64,2.9,3.18,3.58,3.95,4.4,5.0),'f1.png',310);stills(frame,(7.6,8.2,9.8,11.4,12.2,12.35,12.46,12.55),'f2.png',310)
