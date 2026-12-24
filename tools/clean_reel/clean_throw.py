@@ -22,10 +22,16 @@ Zf=PchipInterpolator((0,.8,1.5,2.1,TL),(8.4,4.4,2.35,1.4,1.));SZ=lambda t:SC/flo
 PX=CubicSpline((0,.55,1.1,1.6,2.1,TL),(880,660,340,350,540,LX),bc_type=((1,-330),(1,-60)))
 PY=PchipInterpolator((0,.55,1.1,1.6,2.1,TL),(490,560,650,770,1010,GY))
 YW=((0,-40),(.95,-36),(1.35,34),(1.95,34),(2.35,-10),(TL+.32,-10),(TU-.2,8),(TW,8),(TC,3),(TO,3),(TE,8))
+# 날아올 때 끊겨 보이지 않게: 길·방향의 꺾이는 곳을 둥글린다. 양 끝(시작점과 착지점)은 그대로
+from scipy.ndimage import gaussian_filter1d as _gf
+_ft=np.arange(0,round(TL*480)+1)/480
+def _smooth(f,sg):
+    v=np.array([float(f(x)) for x in _ft]);n=int(sg*480*4);e=np.r_[2*v[0]-v[n:0:-1],v,2*v[-1]-v[-2:-n-2:-1]];return CubicSpline(_ft,_gf(e,sg*480)[n:-n])
+PX,PY,YWs=_smooth(PX,.045),_smooth(PY,.07),_smooth(lambda x:key(x,*YW),.05)
 GL=((0,0),(.62,0),(.8,1),(1.42,1),(1.58,0),(9,0))
 _ph=[0.]
-for i in range(int(TL*240)+80):t_=i/240;_ph.append(_ph[-1]+(6.2+3.2*cl((t_-2.0)/.4))/240*(1-.85*key(t_,*GL)))
-def phase(t):return _ph[min(len(_ph)-1,max(0,int(t*240)))]
+for i in range(int(TL*240)+80):t_=i/240;_ph.append(_ph[-1]+(5.0+1.4*sm(cl((t_-1.9)/.6)))/240*(1-.85*key(t_,*GL)))
+def phase(t):return float(np.interp(t*240,np.arange(len(_ph)),_ph))      # 정수로 자르면 가끔 한 장이 덜 움직인다
 def grow(t):
     """하트 크기. 원기옥처럼 천천히 쭉 부푼다(사용자: 커지는 속도가 너무 빨라)"""
     if t<HP+.02:return 0
@@ -39,10 +45,10 @@ load=lambda t:key(t,(TB,0),(TB+.18,1),(TR-.11,1.12),(TR-.01,0))          # 던�
 fwd=lambda t:key(t,(TR-.10,0),(TR+.03,1),(TR+.12,1.12),(TR+.62,1),(TR+1.05,0))      # 앞으로 내지른 정도
 zoom=lambda t:SZ(t) if t<TL else SC*(1+.62*fwd(t))                        # 던질 때 화면 쪽으로 확 뛰어든다
 def fly(t):
-    yw=key(t,*YW);S_=math.sin(math.radians(yw))
+    yw=float(YWs(t)) if t<TL else key(t,*YW);S_=math.sin(math.radians(yw))
     if t<TL:
         vx,vy=float(PX(t,1)),float(PY(t,1));g=key(t,*GL);p2=2*math.pi*phase(t);k=SZ(t)/SC;L=cl((TL-t)/.3)
-        return dict(x=float(PX(t)),y=float(PY(t))-10*k*math.sin(p2-.9)*(1-g)*L,up=1.5,yaw=yw,rot=cl(vx*.022,-15,15)*L+2.5*math.sin(p2-1.6)*(1-g)*L,sq=1+.03*math.sin(p2-.6)*(1-g),pitch=8*L,tw=cl(abs(yw)/12),**blinks(t,1.75))
+        return dict(x=float(PX(t)),y=float(PY(t))-3*k*math.sin(p2-.9)*(1-g)*L,up=1.5,yaw=yw,rot=cl(vx*.022,-15,15)*L+.9*math.sin(p2-1.6)*(1-g)*L,sq=1+.014*math.sin(p2-.6)*(1-g)*L,pitch=8*L,tw=cl(abs(yw)/10),**blinks(t,1.75))
     h=heavy(t);w,v=load(t),fwd(t)
     p=mixp(breathe(t),dict(x=LX+(540-LX)*sm(cl((t-TW)/(TC-TW))),up=34*4*(h_:=cl((t-TW)/(TC-TW)))*(1-h_),y=GY,yaw=yw,sq=jelly(t-TL,.30,24,9)),ruffle(t,TL+.12,.26),
            gaze(t,(0,0,0),(TW,4,-40),(TC+.2,0,0)),blinks(t,TL+.42,HP+.79-.16+.16,HP+.96,TE+1.1))
@@ -75,6 +81,7 @@ def pose(t):
         T_a={'a':(r_('a')-50*(1-f),-34,66-34*f,ab),'b':(r_('b')-40*(1-f),-39,66-34*f,ab)}
         L_={'a':(r_('a')+12,12,-26,ab),'b':(r_('b')+16,10,-26,ab)};sp['feet']=mixf(T_a,L_,key(t,(TL-.45,0),(TL-.12,1)))
     if t>=TL:p['y']+=150*fwd(t)                                             # 앞으로 뛰어들면 화면 아래쪽(발 계산 뒤에 더해야 발이 안 뜬다)
+    if t<TU-.04:p['sym']=sym_of(yw)                                         # 정면을 지날 때 눈·부리·머리털이 한 장 만에 건너뛰지 않게
     if t<TL+.22:
         a,s,l=cyc(phase(t));g=key(t,*GL);a=a*(1-g)+(.36+.08*math.sin(t*5))*g;s=s*(1-g)+g;l=l*(1-g)+.1*g
         if t>TL:k=key(t,(TL,0),(TL+.22,1));a=a*(1-k)-.75*k;s=s*(1-k)+.05*k;l*=1-k
@@ -295,6 +302,14 @@ def draw(t):
             c.push_group();pose_draw(c,p,0,0,zoom(t),sp);c.pop_group_to_source();c.paint_with_alpha(1-fade)
         show(c,M4,key(t,(TE,0),(TE+.12,1.08),(TE+.2,1)))
     return s
+NB=20
+def frame(t):
+    """영상 한 장. 날아오는 동안만 한 장 사이의 움직임을 20번 나눠 겹쳐 움직임이 이어져 보이게 한다(모션 블러). 돌려주는 값은 BGR0 바이트"""
+    w=.55/60*cl((TL-t)/.12)
+    if w<=0:s=draw(t);return bytes(s.get_data())
+    A=np.zeros((H,W,4),np.uint16)
+    for j in range(NB):s=draw(max(0,t+w*((j+.5)/NB-.5)));A+=np.frombuffer(s.get_data(),np.uint8).reshape(H,W,4)
+    return ((A+NB//2)//NB).astype(np.uint8).tobytes()
 def img(t):s=draw(t);return Image.fromarray(np.frombuffer(bytes(s.get_data()),np.uint8).reshape(H,W,4)[...,2::-1])
 SR=44100
 def sound(fn):
@@ -332,7 +347,7 @@ def sound(fn):
     with wave.open(fn,'wb') as w_:w_.setnchannels(1);w_.setsampwidth(2);w_.setframerate(SR);w_.writeframes((o*32767).astype('<i2').tobytes())
 if __name__=='__main__' and 'video' in sys.argv:
     sound('_t.wav');p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr0','-s',f'{W}x{H}','-r','60','-i','-','-i','_t.wav','-c:v','libx264','-crf','16','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart','throw.mp4'],stdin=subprocess.PIPE)
-    for i in range(round(SEC*60)):s=draw(i/60);p.stdin.write(bytes(s.get_data()))
+    for i in range(round(SEC*60)):p.stdin.write(frame(i/60))
     p.stdin.close();assert p.wait()==0
 if __name__=='__main__' and 'video' not in sys.argv:
     T=[3.62,3.8,4.1,4.4,4.7,5.0,5.3,5.6,5.9,6.2, 6.5,6.8,7.1,7.4,7.5,7.6,7.7,7.8,7.95,8.1, 8.3,8.45,8.5,8.55,8.6,8.66,8.72,8.78,8.9,9.3]

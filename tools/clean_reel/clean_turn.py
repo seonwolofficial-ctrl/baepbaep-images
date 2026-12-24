@@ -12,6 +12,9 @@ def lerp(th,ang,val):
 def snap(yaw,n=128):
     """가장 가까운 n방향(128이면 2.8125도 단위). 안 쓰면 각도가 끊김 없이 이어진다"""
     return round(yaw*n/360)*360/n
+def sym_of(yaw,w=8):
+    """정면을 지날 때만 1이 되는 값(w도 밖에서는 0). bird16(sym=…)"""
+    k=max(0,1-abs(yaw)/w);return k*k*(3-2*k)
 def dir64(yaw):return snap(yaw,64)
 # 좌표는 모두 (몸 중심에서 x, 1024 그림의 y)
 HALF=(236,230,228,227,240)
@@ -108,7 +111,7 @@ def hat_chain(yaw,sec,high=None,ahead=150,fps=480):
     def f(t):
         x=min(max(t*fps,0),n-2);i=int(x);k=x-i;return A[i]*(1-k)+A[i+1]*k,L[i]*(1-k)+L[i+1]*k
     return f
-def bird16(c,x,y,yaw=0,walk=None,scale=.53,up=0,sq=1,rot=0,lid=1,eye=0,flap=0,sway=0,wide=None,swing=30,look=0,eyey=0,hair=None,gait=1,kick=None,lift=True,pitch=0,arms=None,hold=None,tw=1,feet=None,rise=0,front=False,wings=None,eyes=None,blush=0,near=1,brow=None,cheek=0,glasses=False,santa=None):
+def bird16(c,x,y,yaw=0,walk=None,scale=.53,up=0,sq=1,rot=0,lid=1,eye=0,flap=0,sway=0,wide=None,swing=30,look=0,eyey=0,hair=None,gait=1,kick=None,lift=True,pitch=0,arms=None,hold=None,tw=1,feet=None,rise=0,front=False,wings=None,eyes=None,blush=0,near=1,brow=None,cheek=0,glasses=False,santa=None,sym=0):
     """walk=걸음 위상(None이면 서 있음, 1에 두 걸음). up=뛴 높이, sq=납작한 정도, rot=기울기, lid=눈 뜬 정도,
     eye=눈동자 옆으로, flap=날개 들린 정도(0~1), sway=꼬리 각도(+면 위로), hair=머리털 쏠림(+면 뒤로)
     look=얼굴만 먼저 도는 각도, eyey=눈동자 위아래(-면 위), gait=걸음 세기 0~1, kick=공중에서 발 버둥 위상, lift=쓰러질 때 바닥 보정
@@ -121,7 +124,8 @@ def bird16(c,x,y,yaw=0,walk=None,scale=.53,up=0,sq=1,rot=0,lid=1,eye=0,flap=0,sw
     brow=눈썹(보통 눈 위에만). 1 미간 찌푸림(공식 13 빡침), 0 수평, -1 당황해서 안쪽이 올라감(공식 07). None이면 없음
     cheek=정면·반측면 볼 홍조 0~1(공식 02 고마워·24 신남의 분홍 볼). 눈 바깥 아래에 붙어 같이 돈다
     glasses=동그란 검은 테 안경(INTJ 표시). 눈을 따라 돈다
-    santa=(마디 방향, 마디 들림) 입체 산타모자. hat_chain()이 만들어 준다. 멈춘 그림은 (yaw+150, 0). 머리털 두 가닥은 모자 속으로"""
+    santa=(마디 방향, 마디 들림) 입체 산타모자. hat_chain()이 만들어 준다. 멈춘 그림은 (yaw+150, 0). 머리털 두 가닥은 모자 속으로
+    sym=정면 얼굴의 좌우 치우침을 없앤 정도 0~1. 공식 정면 그림은 눈·부리가 한쪽으로 조금 치우쳐 있어, 정면을 지나 반대로 돌 때 한 장 만에 건너뛴다. 지나는 동안만 sym_of(yaw)를 준다"""
     yaw=(yaw+180)%360-180
     if yaw==-180:yaw=180
     th=abs(yaw);r=math.radians(th);vx,vy=math.sin(r),math.cos(r)*.5
@@ -179,7 +183,7 @@ def bird16(c,x,y,yaw=0,walk=None,scale=.53,up=0,sq=1,rot=0,lid=1,eye=0,flap=0,sw
         if flap>.12:c.close_path()
         paint(c,PINK);c.restore()
     def beak():
-        P=lerp(tf,A5,BEAK5)*[fs,1]+[0,pitch*1.1]
+        P=(lerp(tf,A5,BEAK5)-[16*sym,0])*[fs,1]+[0,pitch*1.1]
         for q in P:c.line_to(*q)
         c.close_path();paint(c,BEAK)
     def arm(k):
@@ -226,7 +230,7 @@ def bird16(c,x,y,yaw=0,walk=None,scale=.53,up=0,sq=1,rot=0,lid=1,eye=0,flap=0,sw
         if (flap<=.12 or mid) and 'n' not in arms:wing(n,ns)
     for n_,E_ in enumerate((EYE1,EYE2)):
         if tf<E_[0][-1]:
-            ex,ey,er=lerp(tf,*E_)
+            ex,ey,er=lerp(tf,*E_);ex-=10*sym
             if er<4:continue
             if eyes and n_==1 and er<11:continue
             if eyes in('squint','smile'):
@@ -263,7 +267,7 @@ def bird16(c,x,y,yaw=0,walk=None,scale=.53,up=0,sq=1,rot=0,lid=1,eye=0,flap=0,sw
     if wings and wings[1]:wings[1](c)
     if hold:c.save();hold(c);c.restore()
     if 'n' in arms:arm('n')
-    b,m1,t1,m2,t2=lerp(th,A5,HAIR5);k=hair
+    b,m1,t1,m2,t2=lerp(th,A5,HAIR5)*[1-sym,1];k=hair
     if santa is not None:
         g_=-1 if yaw<0 else 1;c.save();c.scale(g_,1);hat(c,yaw+look*.5,*santa,tilt=9-pitch*.25,h=h);c.restore()      # 좌우 반전을 풀고 화면 기준으로 그린다
     for m,t_,w in () if santa is not None else((m1,t1,13.5),(m2,t2,11.5)):
