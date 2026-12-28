@@ -1,6 +1,6 @@
 """「2026년 주요 업적」(허언증 릴스). python3 heo.py [video] → heo.mp4 / 없이 돌리면 검수 그림. heo_bird.py, Gaegu Bold 글꼴 필요"""
 from heo_bird import *
-import sys,subprocess,wave
+import sys,subprocess,wave,os
 from PIL import Image
 W,H=1080,1920;S=.55;GY=1520;SEC=17.6;SR=44100;BX,GX=380,745
 TITLE='2026년 주요 업적'
@@ -10,6 +10,11 @@ OD=.32;SHADE=5.22;FS=58;Y0,DY,CXB=408,81,906
 Z=[1.05,1.10,1.15,1.25,1.34,1.44,1.56]                                     # O를 칠 때마다 부푸는 크기
 NEARO,GRAB,X1,X2,PFF=12.10,12.78,13.30,13.58,14.55;PFE=PFF+1.05
 RED=(.87,.22,.18)
+# 언어판: HEO_LANG=en|ja. 움직임과 소리는 한국어판과 같고 화면 글자만 바뀐다. 영어판은 O 대신 체크 표시
+LANG=os.environ.get('HEO_LANG','ko');FONT={'ja':'Yusei Magic'}.get(LANG,'Gaegu');OUT='heo.mp4' if LANG=='ko' else f'heo_{LANG}.mp4'
+LB=[x[0] for x in IT]
+if LANG=='en':TITLE='My 2026 Achievements';LB=['Won a boxing medal','Made an app with 100K downloads','Fluent in 5 languages','Net worth: $5 million','Rejected a gorgeous billionaire heir','Rejected the Nobel Prize','Beat 3 AIs with mental math','Stopped lying']
+if LANG=='ja':TITLE='2026年の主な実績';LB=['ボクシング大会で入賞','自作アプリ10万ダウンロード','5か国語をマスター','総資産5億円達成','芸能人級の財閥3世の告白を辞退','ノーベル賞を辞退','AI3台に挑まれ暗算で勝利','虚言癖を克服']
 sm=lambda k:k*k*(3-2*k)
 def key(t,*K):
     if t<=K[0][0]:return K[0][1]
@@ -34,7 +39,11 @@ def hop(t,a,d,h):k=(t-a)/d;return 4*h*k*(1-k) if 0<k<1 else 0
 def symof(v):q=cl(1-abs(v)/10);return q*q*(3-2*q)
 def by(i):return Y0+DY*i
 # ── 펜 끝이 지나는 길 ───
-def opt(i,k):a=math.radians(-105+392*k);r=1+.05*math.sin(k*5+i*1.7);return CXB+27*r*math.cos(a),by(i)+25*r*math.sin(a)-2*k
+def opt(i,k):
+    if LANG=='en':
+        q=1.35*k-.35;j=(i%3-1)*1.5
+        return (CXB-27+19*k/.26,by(i)-1+j+21*k/.26) if k<.26 else (CXB-8+36*(k-.26)/.74,by(i)+20+j-48*(k-.26)/.74)
+    a=math.radians(-105+392*k);r=1+.05*math.sin(k*5+i*1.7);return CXB+27*r*math.cos(a),by(i)+25*r*math.sin(a)-2*k
 XS=[((-25,-25),(25,25)),((25,-26),(-26,24))]
 def xpt(j,k):(a,b),(p,q)=XS[j];return CXB+a+(p-a)*k,by(7)+b+(q-b)*k
 PATH=[(-1,opt(0,0))]
@@ -110,26 +119,33 @@ def springs(fn,x0,n=int(SEC*240)+8):
         O.append((st[0],st[2]))
     return lambda t:dict(zip(('sway','hair'),O[round(t*240)]))
 SB,SG=springs(boy,BX),springs(girl,GX)
-def text(c,s,x,y,z,anchor=0,k=(.08,.08,.08)):
+def text(c,s,x,y,z,anchor=0,k=(.08,.08,.08),font=None):
     """개구체는 빈칸이 넓어서 글자 크기의 0.24배로 좁힌다"""
-    c.select_font_face('Gaegu',C.FONT_SLANT_NORMAL,C.FONT_WEIGHT_BOLD);c.set_font_size(z);W_=s.split(' ');A=[c.text_extents(w)[4] for w in W_];g=.24*z;x-=(sum(A)+g*(len(A)-1))*anchor;c.set_source_rgb(*k)
+    c.select_font_face(font or FONT,C.FONT_SLANT_NORMAL,C.FONT_WEIGHT_NORMAL if (font or FONT)=='Yusei Magic' else C.FONT_WEIGHT_BOLD);c.set_font_size(z);W_=s.split(' ');A=[c.text_extents(w)[4] for w in W_];g=.24*z;x-=(sum(A)+g*(len(A)-1))*anchor;c.set_source_rgb(*k)
     for w,a in zip(W_,A):c.move_to(x,y);c.show_text(w);x+=a+g
     c.new_path();return x-g
+def wid(s,z):
+    c=C.Context(C.ImageSurface(C.FORMAT_RGB24,8,8));return text(c,s,0,0,z)
+TZ=118;FS=FS if LANG=='ko' else 60
+if LANG!='ko':
+    while wid(TITLE,TZ)>930:TZ-=1
+    while max(wid(x,FS) for x in LB)>684:FS-=1
 def ink(c,P):
     c.new_path()
     for q in P:c.line_to(*q)
     c.set_source_rgb(*RED);c.set_line_width(9.5);c.stroke()
 def draw(t):
     s=C.ImageSurface(C.FORMAT_RGB24,W,H);c=C.Context(s);c.set_line_cap(1);c.set_line_join(1);c.set_source_rgb(1,1,1);c.paint()
-    text(c,TITLE,W/2,306,118,.5)
-    for i,(s_,a,d,o) in enumerate(IT):
+    text(c,TITLE,W/2,306,TZ,.5)
+    for i,(_,a,d,o) in enumerate(IT):
         if t<a:continue
+        s_=LB[i]
         n=len(s_) if a<0 else min(len(s_),1+int((t-a)/d*len(s_)));y=by(i)+21;text(c,f'{i+1}.',84,y,FS);text(c,s_[:n],142,y,FS)
-        if n==len(s_):text(c,'(',CXB-50,y-2,65,.5);text(c,')',CXB+50,y-2,65,.5)
+        if n==len(s_):text(c,'(',CXB-50,by(i)+19,65,.5,font='Gaegu');text(c,')',CXB+50,by(i)+19,65,.5,font='Gaegu')
         if t>o:k=sm(cl((t-o)/OD));ink(c,[opt(i,k*j/40) for j in range(41)])
     for j,a in enumerate((X1,X2)):
         if t>a:ink(c,[xpt(j,0),xpt(j,cl((t-a)/.13))])
-    text(c,'@baepbaep_official',40,1625,32,0,(.65,.65,.65))
+    text(c,'@baepbaep_official',40,1625,32,0,(.65,.65,.65),'Gaegu')
     b=boy(t);b.update(SB(t));g=girl(t);g.update(SG(t))
     # 지시봉: 쥔 자리에서 펜 끝까지. 안테나처럼 세 마디가 늘고 준다
     hb=world(b['x'],GY,b,None,S,*wpt(1,b['degB'],118,-84));hg=world(g['x'],GY,g,GIRL,S,*wpt(1,g['degB'],118,-84));k=key(t,(GRAB,0),(GRAB+.13,1));gx,gy=hb[0]+(hg[0]-hb[0])*k,hb[1]+(hg[1]-hb[1])*k;tx,ty=pen(t)
@@ -176,7 +192,7 @@ def part(a):
 if __name__=='__main__' and 'video' in sys.argv:
     from multiprocessing import Pool
     N_=round(SEC*60);m=N_//2;sound('_h.wav')
-    with Pool(2) as P_:P_.map(part,[(0,m,'_h0.mp4'),(m,N_,'_h1.mp4')],1)
-    open('_h.txt','w').write("file '_h0.mp4'\nfile '_h1.mp4'\n");subprocess.run('ffmpeg -y -loglevel error -f concat -i _h.txt -i _h.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart heo.mp4',shell=True,check=True)
-elif __name__=='__main__' and 'zoom' not in sys.argv:sheet([0,1.1,3.7,5.0,5.3,6.6,7.8,9.05,10.75,11.15,12.3,12.8,13.0,13.4,14.2,14.9,15.3,16.8],'heo.png')
+    with Pool(2) as P_:P_.map(part,[(0,m,f'_h0{LANG}.mp4'),(m,N_,f'_h1{LANG}.mp4')],1)
+    open('_h.txt','w').write(f"file '_h0{LANG}.mp4'\nfile '_h1{LANG}.mp4'\n");subprocess.run('ffmpeg -y -loglevel error -f concat -i _h.txt -i _h.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart '+OUT,shell=True,check=True)
+elif __name__=='__main__' and 'zoom' not in sys.argv:sheet([0,1.1,3.7,5.0,5.3,6.6,7.8,9.05,10.75,11.15,12.3,12.8,13.0,13.4,14.2,14.9,15.3,16.8],f'heo_{LANG}.png')
 if 'zoom' in sys.argv:sheet([.2,5.6,10.95,11.9,12.72,13.0,13.9,15.2,17],'z.png',3,(0,900,1080,1660),640);sheet([11.2],'t.png',1,(0,180,1080,1050),1080)
