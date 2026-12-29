@@ -236,8 +236,8 @@ def tail():
 F_=lambda z,b:ImageFont.truetype(f'/usr/share/fonts/opentype/noto/NotoSansCJK-{b}.ttc',z,index=1)
 TX=[(-1,PEEK+.60,((f'이 {WORD} 2027년',76),('대박 날 사람에게만 보입니다',76))),(TILT+.03,LEAN+.0,(('어?',104),)),(LEAN+.03,J1-.02,(('보여요?',104),)),(PT+.02,J2-.08,(('당신이네!!',132),)),(G1+.06,G2-.22,(('돈 들어옵니다',100),)),(G2+.06,SWELL+.35,(('좋은 사람도 들어옵니다',92),)),(BOOM+.33,PLOP+.42,(('복이 너무 들어와서',92),('문이 안 닫힙니다',92))),(ASK,PAY,(('복채는',100),)),(PAY,99,(('복채는',100),('잘되는 걸로 받을게요',92)))]
 LANG=os.environ.get('ASTRO_LANG','ko')
-TR=dict(en=[("Only 2027's big winners",'can see this Short'),('Huh?',),('You can see this?',),("It's YOU!!",),("Money's coming in",),('Good people, coming in too',),('So much luck coming in,',"the door won't close"),('My fee?',),('My fee?','Just go do great')],
-ja=[('2027年に大当たりする人','だけに見えるショートです'),('あれ？',),('見えてます？',),('あなたですね!!',),('お金、入ってきます',),('いい人も、入ってきます',),('福が入りすぎて','ドアが閉まりません'),('お代は',),('お代は','うまくいけばOKです')])
+TR=dict(en=[("Only 2027's big winners",'can see this Short'),('Huh?',),('You can see this?',),("It's YOU!!",),("Money's on its way",),('So are good people',),('So much luck,',"the door won't close"),('My fee?',),('My fee?','You doing great')],
+ja=[('2027年に大成功する人にしか','見えないショートです'),('あれ？',),('見えてます？',),('あなたですね!!',),('お金、入ってきます',),('いいご縁も、やってきます',),('福が入りすぎて','ドアが閉まりません'),('お代は',),('お代は','出世払いでいいですよ')])
 if LANG in TR:                                                                 # 화면 글자만 바꾼다. 넓으면 960px 안으로 줄인다
     def _fit_(s,z):
         while ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',z,index=0 if LANG=='ja' else 1).getlength(s)>960:z-=1
