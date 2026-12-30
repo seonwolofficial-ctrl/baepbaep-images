@@ -10,8 +10,8 @@ OP0,WH,KO,CL0,SEC=5.20,6.00,26.00,34.20,34.70;SH=27.30;HOLD=2.5;S=.86;GY=1136;NS
 WINE,WINED,CLO,CLOD=(98,26,54),(70,16,38),(56,42,98),(42,30,76);INK=(16,10,28)
 GM='/home/claude/c/f/galmuri/package/dist/Galmuri11-Bold.ttf'
 # 고전 RPG 오프닝: 글이 아래에서 위로 흘러가고 마지막 「꽝」만 가운데에 멈춘다. (글, 바로 앞 줄과의 간격, 크기)
-CRAWL=[('그대,',0,84),('운명을 보러 왔는가',122,84),('구슬은 단 20초',200,84),('빛나고 꺼진다',122,84),('처음 멈춘 것이',200,84),('그대의 진짜 운명',122,84),('멈추지 못하면',200,84),('꽝',250,228)]
-OFF=[int(v) for v in np.cumsum([g for _,g,_ in CRAWL])];C0,CEND,TS=1180,1130,4.45
+CRAWL=[('그대,',0,84),('운명을 보러 왔는가',122,84),('구슬은 단 20초',200,84),('빛나고 꺼진다',122,84),('처음 멈춘 것이',200,84),('그대의 진짜 운명',122,84),('멈추지 못하면',200,84),('꽝',146,112)]
+OFF=[int(v) for v in np.cumsum([g for _,g,_ in CRAWL])];C0,CEND,TS=1180,1130,7.60;DT=3.2
 def crawl_y(t):
     """첫 줄의 높이. 일정한 빠르기로 오르다가 끝에서 부드럽게 멈춘다"""
     D=C0+OFF[-1]-CEND;a=.35;v=D/(TS-a/2);return C0-(v*t if t<TS-a else v*(TS-a)+(v*a/2)*(1-(1-cl((t-TS+a)/a))**2))
@@ -44,12 +44,23 @@ def wv(t,s):
     if R:n=K(t,(SH+2.83,0),(SH+2.99,1.06),(SH+3.09,1),(SH+4.70,1),(SH+4.90,0));a+=(-52+3*math.sin(t*6)-a)*n;p+=(50-p)*n          # 입가를 가리고 소곤소곤
     else:q=t-SH-1.15;a+=-34*K(q,(3.95,0),(4.10,1),(4.75,1),(4.95,0))
     return a,p
+LAUGH=((14.0,4,1.0,1.0,.55),(18.7,5,1.15,1.06,.70),(22.1,7,1.35,1.14,.85),(KO+.40,8,1.0,.94,1.0))
+def beats(q):
+    """웃음 한 번의 마디 시각. 첫 마디는 길게 끌고 뒤로 갈수록 살짝 느려진다"""
+    s,n,r_,_,_=q;t=s;o=[]
+    for i in range(n):o.append(t);t+=((.21 if i==0 else .135)*(1+.05*max(0,i-n+3)))/r_
+    return o
+LB=[(b,q[4]) for q in LAUGH for b in beats(q)]
 def pose(t):
     p=dict(x=540,y=GY,yaw=0,look=4*math.sin(t*1.1),pitch=11,rot=1.2*math.sin(t*1.3),sq=1+.010*math.sin(t*2.6),up=0,zoom=1,sym=0,lid=1,bur=False,front=0,cheek=0)
     e=K(t,(WH-.36,0),(WH-.10,1),(WH-.02,1),(WH+.06,0));u=K(t,(WH-.03,0),(WH+.12,1.08),(WH+.24,1),(WH+.50,1),(WH+.9,0));p['rot']+=-7*e+9*u;p['sq']+=-.06*e+.045*u+jel(t-WH-.14,.05,22,6);p['up']+=20*u;p['look']+=-9*e+14*u;p['pitch']+=5*e-6*u
     k=K(t,(WH+.6,0),(WH+1.1,1),(KO-.05,1),(KO+.1,0));a=tau*(t-WH)/1.5;p['x']+=9*math.sin(a-.9)*k;p['rot']+=2.6*math.sin(a-.7)*k;p['pitch']+=3*math.sin(2*a-.5)*k;p['look']+=6*math.sin(a*.5)*k
     h=K(t,(KO+.20,0),(KO+.36,1),(KO+1.0,1),(KO+1.16,0));p['rot']+=8*h;p['sq']+=-.03*h;p['pitch']-=3*h
     e=t-SH-1.15;p['look']+=K(e,(1.15,0),(1.27,-26),(1.42,-26),(1.56,24),(1.72,24),(1.84,0));p['rot']+=K(e,(1.70,0),(1.86,-5),(3.7,-5),(3.95,0));p['zoom']+=K(e,(1.68,0),(1.84,.085),(1.94,.07),(3.7,.07),(3.95,0));p['pitch']+=K(e,(1.68,0),(1.84,5),(3.7,5),(3.95,0));p['up']-=K(e,(1.68,0),(1.84,12),(3.7,12),(3.95,0))
+    for b,v in LB:                                                            # 웃을 때마다 몸이 들썩
+        u=t-b
+        if 0<u<.3:w=v*math.exp(-u*13)*math.sin(min(u*24,math.pi));p['up']+=15*w;p['sq']+=.034*w;p['pitch']-=5*w
+    for q in LAUGH:e=beats(q)[-1]+.16;p['pitch']-=5*K(t,(q[0]-.10,0),(q[0]+.06,1),(e,1),(e+.22,0));p['rot']+=2.2*math.sin((t-q[0])*9)*K(t,(q[0],0),(q[0]+.1,1),(e,1),(e+.2,0))
     if t>=SH:p['x']-=158;p['y']+=26;p['zoom']*=.97
     p['lid']*=blink(t,OP0+.42,WH+.62,WH+3.1,WH+5.9,WH+8.4,WH+11.2,WH+14.1,WH+17.3,KO+.62,SH+.8,SH+3.9,SH+5.6);p['sym']=sm(cl(1-abs(p['look'])/10));return p
 @functools.lru_cache(None)
@@ -159,12 +170,12 @@ def mk():
     im=Image.new('RGBA',(W,H));ImageDraw.Draw(im).text((130,1748),'@baepbaep_official',font=ImageFont.truetype('gaegu-latin.ttf',32),fill=(176,162,208,255));return srf(im)
 @functools.lru_cache(None)
 def bust():
-    im=Image.new('RGBA',(W,H));carve(im,(540,1232),'꽝',hf(270),st=BLOOD,edge=7,glow=(220,30,30,.45),drop=9);carve(im,(540,1440),'다시 보면 된다',hf(58,800),st=BONE,edge=3,drop=4);return srf(im)
+    im=Image.new('RGBA',(W,H));carve(im,(540,1238),'꽝',hf(160),st=BLOOD,edge=5,glow=(220,30,30,.40),drop=7);carve(im,(540,1372),'다시 보면 된다',hf(58,800),st=BONE,edge=3,drop=4);return srf(im)
 @functools.lru_cache(None)
 def crawl_im():
     im=Image.new('RGBA',(W,2000))
     for (s,_,z),y in zip(CRAWL,OFF):
-        if s=='꽝':carve(im,(540,300+y),s,hf(270),st=BLOOD,edge=7,glow=(230,30,30,.55),drop=9)
+        if s=='꽝':carve(im,(540,300+y),s,hf(z),st=BLOOD,edge=5,glow=(230,30,30,.40),drop=6)
         else:carve(im,(540,300+y),s,hf(z,850),edge=4)
     d=ImageDraw.Draw(im)
     for a,b in((1,2),(3,4),(5,6)):                                            # 문단 사이 작은 마름모
@@ -177,14 +188,15 @@ def embers(c,t,k=1,n=34):
         if f<=.02:continue
         gr=C.RadialGradient(x,y,0,x,y,z*4.5);gr.add_color_stop_rgba(0,1,.62,.22,.75*f);gr.add_color_stop_rgba(.25,1,.40,.10,.32*f);gr.add_color_stop_rgba(1,.8,.15,.02,0);c.set_source(gr);c.new_path();c.arc(x,y,z*4.5,0,7);c.fill()
 def crawl(c,t):
+    T=t+DT
     if t>OP0+.10:return
-    k=K(t,(OP0-.05,1),(OP0+.10,0));c.new_path();c.rectangle(0,440,W,H);c.set_source_rgba(.03,.01,.05,.66*k);c.fill();embers(c,t,k);c.push_group();c.set_source_surface(crawl_im()[0],0,round(crawl_y(t)-300,2));c.paint();P=c.pop_group();gr=C.LinearGradient(0,520,0,1840)
+    k=K(t,(OP0-.05,1),(OP0+.10,0));c.new_path();c.rectangle(0,440,W,H);c.set_source_rgba(.03,.01,.05,.66*k);c.fill();embers(c,t,k);c.push_group();c.set_source_surface(crawl_im()[0],0,round(crawl_y(T)-300,2));c.paint();P=c.pop_group();gr=C.LinearGradient(0,520,0,1840)
     for u,a in((0,0),(.13,1),(.80,1),(1,0)):gr.add_color_stop_rgba(u,0,0,0,a*k)
     c.save()
-    if t>TS-.02:e=t-TS;z=1+.16*math.exp(-e*9)*math.cos(e*26);c.translate(540,CEND);c.scale(z,z);c.translate(-540,-CEND)
+    if T>TS-.02:e=T-TS;z=1+.16*math.exp(-e*9)*math.cos(e*26);c.translate(540,CEND);c.scale(z,z);c.translate(-540,-CEND)
     c.set_source(P);c.mask(gr);c.restore();c.new_path()
 # ── 다크 약팔이: 확률업 포션 상점. 한 줄에 포션 → 효과 → 사용법이 바로 읽히게(2026-12-30 사용자) ──
-SHOP=[('좋아요 누르면','+1%',(255,120,136)),('댓글 달면','+5%',(120,220,136)),('저장하면','+10%',(120,180,255)),('공유하면','+50%',(206,146,255)),('팔로우하면','+99%',(255,190,76))]
+SHOP=[('좋아요 누르면','+1%',(255,120,136)),('댓글 달면','+4%',(120,220,136)),('저장하면','+10%',(120,180,255)),('공유하면','+35%',(206,146,255)),('팔로우하면','+50%',(255,190,76))]
 SEL=(.95,1.33,1.71,2.09,2.47)
 PITCH='쉿, 그대에게만 파는 것이오.'
 PX,PY,PW_,PH=84,992,912,716
@@ -297,7 +309,7 @@ def talk(m):
 TALK=len('쉿, 그대에게만')+len('파는 것이오')
 @functools.lru_cache(None)
 def note():
-    im=Image.new('RGBA',(W,H));carve(im,(540,1862),'전부 0원 (효과는 뱁뱁이 피셜)',hf(42,800),edge=3,drop=3);return srf2(im)
+    im=Image.new('RGBA',(W,H));carve(im,(540,1862),'전부 0원, 다 모으면 100% (뱁뱁이 피셜)',hf(40,800),edge=3,drop=3);return srf2(im)
 def shopscene(c,t,p,B,WI):
     """뱁뱁이네 가게. 뒷벽 선반 → 뱁뱁이 → 계산대와 물건 → 날개"""
     d=t-SH;P=lambda q:(c.set_source_surface(q,0,0),c.paint(),c.new_path());P(shop_back());fl=1+.06*math.sin(t*9)+.04*math.sin(t*17)
@@ -328,6 +340,28 @@ def shopscene(c,t,p,B,WI):
     if d>2.86:
         e=d-2.86;k=1-math.exp(-e*15)*math.cos(e*18);m=int(cl((d-2.95)*17/TALK)*TALK+1e-6);c.save();c.translate(612,836);c.scale(k,k);c.translate(-612,-836);P(talk(m)[0]);c.restore()
     P(note()[0]);g=C.RadialGradient(540,1150,420,540,1150,1080);g.add_color_stop_rgba(0,0,0,0,0);g.add_color_stop_rgba(1,.04,.0,.03,.55);c.set_source(g);c.paint();embers(c,t,.5,18)
+# ── 회중시계: 20.00에서 0.00까지 줄어든다. 바깥 눈금도 함께 줄고, 마지막 5초는 붉게 뛴다 ──
+WX,WY,WR=860,674,118
+@functools.lru_cache(None)
+def digit(ch,red):
+    im=Image.new('RGBA',(200,220));carve(im,(100,110),ch,hf(58),st=BLOOD if red else GOLDS,edge=4,drop=3);a=np.array(im)[...,[2,1,0,3]].astype(int);a[...,:3]=a[...,:3]*a[...,3:]//255;a=bytearray(a.astype(np.uint8).tobytes());return C.ImageSurface(C.FORMAT_ARGB32,200,220,data=a,stride=800),a
+def watch(c,t):
+    if not OP0-.05<t<SH:return
+    tq=math.floor(t*60+1e-6)/60;left=max(0,min(20,KO-tq));red=left<=5;e=t-OP0-.30;drop=-330*(1-cl(e/.22))**2 if e<.22 else 0
+    if e<0:return
+    sw=.10*math.exp(-e*2.2)*math.sin(e*8)+.012*math.sin(t*2.3);z=1
+    if red and t<KO:u=left%1;u=1-u;z=1+.075*math.exp(-u*9)
+    if t>=KO:q=t-KO;sw+=.16*math.exp(-q*4)*math.sin(q*38)
+    c.save();c.translate(WX,470);c.rotate(sw);c.translate(-WX,-470+drop)
+    for i in range(5):c.save();c.translate(WX,474+i*15);c.scale(5 if i%2 else 7,9);c.new_path();c.arc(0,0,1,0,7);c.restore();c.set_source_rgb(.10,.05,.04);c.set_line_width(8);c.stroke_preserve();c.set_source_rgb(.80,.61,.34);c.set_line_width(4);c.stroke()
+    c.translate(WX,WY);c.scale(z,z);c.new_path();c.arc(0,-WR-8,15,0,7);c.set_source_rgb(.08,.04,.04);c.set_line_width(15);c.stroke_preserve();c.set_source(LG(-15,-WR-20,15,-WR+6,*AUR));c.set_line_width(7);c.stroke()
+    c.new_path();c.arc(0,0,WR,0,7);fo_(c,LG(-WR,-WR,WR,WR,*AUR),7);c.new_path();c.arc(0,0,WR-13,0,7);g=C.RadialGradient(0,-20,8,0,0,WR);g.add_color_stop_rgb(0,*((.30,.07,.09) if red else (.23,.14,.20)));g.add_color_stop_rgb(1,.05,.02,.05);fo_(c,g,5)
+    f=left/20;a0=-math.pi/2;n=40                                              # 바깥 눈금 40개가 하나씩 꺼진다
+    for i in range(n):
+        a=a0+tau*(i+.5)/n;on=(i+.5)/n<=f;c.new_path();c.move_to((WR-31)*math.cos(a),(WR-31)*math.sin(a));c.line_to((WR-20)*math.cos(a),(WR-20)*math.sin(a));c.set_source_rgba(*(((1,.30,.26,1) if red else (1,.80,.42,1)) if on else (.6,.45,.4,.20)));c.set_line_width(5.5);c.stroke()
+    s=f'{left:05.2f}' if left>=10 else f'{left:.2f}';wd=[17 if ch=='.' else 37 for ch in s];x=-sum(wd)/2
+    for ch,w in zip(s,wd):c.set_source_surface(digit(ch,red)[0],x+w/2-100,-110);c.paint();x+=w
+    c.new_path();c.arc(0,0,WR-22,math.radians(205),math.radians(248));c.set_source_rgba(1,1,1,.20);c.set_line_width(7);c.stroke();c.restore();c.new_path()
 def surf(t):
     s=C.ImageSurface(C.FORMAT_RGB24,W,H);c=C.Context(s);c.set_line_cap(1);c.set_line_join(1);P=lambda q:(c.set_source_surface(q[0],0,0),c.paint(),c.new_path());col(c,INK);c.paint()
     if SH<=t<CL0+.45:
@@ -338,13 +372,13 @@ def surf(t):
         if t<KO:i=idx(t);icon(c,CARD[i][2],540,{'sun':1138,'jack':1108}.get(CARD[i][2],1152));P(F.card(i))
         else:
             c.new_path();c.arc(BX,BY,BR-4,0,7);gr=C.RadialGradient(BX,BY,60,BX,BY,BR);gr.add_color_stop_rgba(0,.20,.13,.34,.97);gr.add_color_stop_rgba(1,.10,.06,.19,.93);c.set_source(gr);c.fill();d=t-KO;z=1-.35*math.exp(-d*16)*math.cos(d*26);c.save();c.translate(540,1272);c.scale(z,z);c.translate(-540,-1272);P(bust());c.restore()
-        cloth(c,t);candles(c,t);embers(c,t,.55*K(t,(OP0,0),(OP0+.5,1),(WH,1),(WH+.4,0),(SH,0),(SH+.5,1)),22);shaded(c,t,lambda:A.lone(c,p));c.new_path()
+        cloth(c,t);candles(c,t);embers(c,t,.55*K(t,(OP0,0),(OP0+.5,1),(WH,1),(WH+.4,0),(SH,0),(SH+.5,1)),22);shaded(c,t,lambda:A.lone(c,p));c.new_path();watch(c,t)
     c.new_path();drapes(c,t);crawl(c,t);roof(c);P(head())
     s.flush();return s
 def raw(t):
-    M=WH-.03<t<WH+.62 or OP0-.02<t<OP0+.34;N_=6 if M else 1;a=np.zeros((H,W,4),np.float32)            # 빠른 순간만 살짝 번지게. 운세 글자는 같은 칸 안에서만 겹친다
+    M=WH-.03<t<WH+.62 or OP0-.02<t<OP0+.34 or t+DT<TS or -.27<=t-SH<.42;N_=6 if M else 1;a=np.zeros((H,W,4),np.float32)            # 빠른 순간만 살짝 번지게. 운세 글자는 같은 칸 안에서만 겹친다
     for i in range(N_):
-        s=surf(max(0,t+(i/N_)/60*.5));b=bytes(s.get_data());del s;a+=np.frombuffer(b,np.uint8).reshape(H,W,4)
+        s=surf(t+(i/N_)/60*.5);b=bytes(s.get_data());del s;a+=np.frombuffer(b,np.uint8).reshape(H,W,4)
     return (a/N_).round().astype(np.uint8)
 def pil(t):return Image.fromarray(raw(t)[...,2::-1].copy())
 if __name__=='__main__' and sys.argv[1]=='sheet':
@@ -352,17 +386,38 @@ if __name__=='__main__' and sys.argv[1]=='sheet':
     for n,t in enumerate(T):Z.paste(pil(t).resize((236,420),Image.LANCZOS),(n%12*240,n//12*426))
     Z.save('dk.png')
 
+def laughs(n):
+    """예쁜 마녀의 웃음. 배음을 하나씩 더해 여자 목소리의 입 모양(오→호→하)을 만들고, 숨소리와 긴 울림을 얹는다"""
+    from scipy.signal import butter,sosfilt,fftconvolve
+    SR=44100;o=np.zeros(n);G=np.random.default_rng(66)
+    def mouth(f,F):return sum(g/(1+((f-c)/b)**2) for c,b,g in F)+.012
+    OH=((500,95,1.),(930,120,.55),(2850,220,.16),(3900,320,.09));HO=((560,110,1.),(1050,140,.55),(2900,230,.20),(3950,330,.11));HA=((880,140,1.),(1480,170,.62),(2950,240,.26),(4050,340,.14))
+    for z,q in enumerate(LAUGH):
+        s,m,r_,h,v=q;B=beats(q);top=(690,720,770,800)[z]
+        for i,b in enumerate(B):
+            last=i==m-1;gap=(B[i+1]-b) if not last else .30/r_;L=gap*(1.02 if i==0 else .92) if not last else .42;u=np.arange(int(L*SR))/SR;x=u/L
+            if i==0:f=top*(.60+.36*np.sin(x*np.pi/2)**1.6)
+            else:p=top*(1.06-.36*((i-1)/max(1,m-2))**1.15);f=p*(1.035-.075*x) if not last else p*(1.03-.20*x**1.3)
+            f=f*(1+.014*np.sin(2*np.pi*5.8*(u+b))*min(1,L/.2))*(1+.004*np.interp(u,np.linspace(0,L,8),G.normal(size=8)));ph=2*np.pi*np.cumsum(f)/SR;bright=(z>=2) or i>m//2;F=OH if i==0 else (HA if bright and z==3 else HO);y=np.zeros(len(u))
+            for k in range(1,14):
+                fk=k*f
+                if fk.min()>8500:break
+                y+=np.sin(k*ph+G.uniform(0,.5))*k**-.95*mouth(fk,F)
+            at=.07 if i==0 else .022;e=np.minimum(1,u/at)**1.3*np.minimum(1,(L-u)/(.40*L if not last else .75*L))**1.5;ns=G.normal(size=len(u));br=sum(sosfilt(butter(2,[c-w,c+w],'band',fs=SR,output='sos'),ns)*g for c,w,g in((1100,350,.7),(2900,700,.8),(5200,1200,.45)))
+            y=y*e+br*(.05*e+(.34*np.exp(-u*34) if i else .05));y/=max(.01,np.abs(y).max());a=int((b+DT)*SR);k=min(len(y),n-a);o[a:a+k]+=y[:k]*v*(.62 if i==0 else (.86+.14*(i==1)-.035*i))*.36
+    u=np.arange(int(1.3*SR))/SR;ir=G.normal(size=len(u))*np.exp(-u*4.6)*np.minimum(1,u/.012);ir=sosfilt(butter(2,[350,5200],'band',fs=SR,output='sos'),ir);ir/=np.sqrt((ir**2).sum());w=fftconvolve(o,ir)[:n]
+    return o+w*.30
 def sound(fn='dark.wav'):
     """전부 직접 합성: 낮게 깔리는 울림, 대사창 타닥, 커튼, 천 낚아채기, 구슬 똑딱(막판에 높아짐), 대박 띠링, 꽝"""
-    SR=44100;n=int(SEC*SR);o=np.zeros(n+SR*4);T_=lambda d:np.arange(int(d*SR))/SR;G=np.random.default_rng(9)
-    def add(t,x,v):i=int(t*SR);o[i:i+len(x)]+=x*v
+    SR=44100;n=int((SEC+DT)*SR);o=np.zeros(n+SR*4);T_=lambda d:np.arange(int(d*SR))/SR;G=np.random.default_rng(9)
+    def add(t,x,v):i=max(0,int((t+DT)*SR));o[i:i+len(x)]+=x*v
     def bell(f,d,k):u=T_(d);return (np.sin(2*np.pi*f*u)+.3*np.sin(2*np.pi*f*2.76*u)*np.exp(-u*9))*np.exp(-u*k)*np.minimum(1,u/.003)*np.minimum(1,(d-u)/.02)
     def gong(f,d):u=T_(d);return sum(np.sin(2*np.pi*f*m*u)*np.exp(-u*k)*a for m,k,a in((1,1.3,1),(1.48,1.9,.55),(2.09,2.6,.45),(2.9,3.8,.3),(4.2,6,.18)))*np.minimum(1,u/.006)*np.minimum(1,(d-u)/.05)
     def thud(f,d):u=T_(d);return np.sin(2*np.pi*(f*u-f*1.1*u*u))*np.exp(-u*16)*np.minimum(1,u/.003)
     cl_=lambda d,a,b:(lambda x:V.lp(x,b)-V.lp(x,a))(G.normal(size=int(d*SR)))*np.sin(np.pi*T_(d)/d)**1.5
-    u=T_(SEC);dr=sum(np.sin(2*np.pi*f*u+1.3*np.sin(2*np.pi*.11*u+i)) for i,f in enumerate((110,164.8,220,261.6)))*np.minimum(1,u/.4)*(.75+.25*np.sin(2*np.pi*.23*u));sw=np.interp(u,(0,OP0,WH,KO-3,KO,KO+.08,SEC-.3,SEC),(.8,.8,1,1.25,1.5,.35,.5,.4));add(0,dr*sw,.022)
-    for i,t in enumerate((.10,1.0,1.9,2.8)):add(t,gong((110,98,87.3,82.4)[i],2.6),.10);add(t,bell((440,392,349.2,329.6)[i],2.0,2.2),.05);add(t+.45,bell((523.3,466.2,440,392)[i],1.8,2.4),.04)
-    add(TS-.62,np.sin(2*np.pi*np.cumsum(np.linspace(60,120,int(.6*SR)))/SR)*np.linspace(0,1,int(.6*SR))**2,.16);add(TS,thud(62,.45),.62);add(TS,gong(73.4,2.2),.26)
+    u=T_(SEC+DT);dr=sum(np.sin(2*np.pi*f*u+1.3*np.sin(2*np.pi*.11*u+i)) for i,f in enumerate((110,164.8,220,261.6)))*np.minimum(1,u/.4)*(.75+.25*np.sin(2*np.pi*.23*u));sw=np.interp(u-DT,(0,OP0,WH,KO-3,KO,KO+.08,SEC-.3,SEC),(.8,.8,1,1.25,1.5,.35,.5,.4));add(-DT,dr*sw,.022)
+    for i,t in enumerate((.20,2.05,3.90,5.75)):add(t-DT,gong((110,98,87.3,82.4)[i],2.8),.11);add(t-DT,bell((440,392,349.2,329.6)[i],2.4,1.9),.05);add(t+.7-DT,bell((523.3,466.2,440,392)[i],2.2,2.0),.04)
+    add(TS-DT-.62,np.sin(2*np.pi*np.cumsum(np.linspace(60,120,int(.6*SR)))/SR)*np.linspace(0,1,int(.6*SR))**2,.16);add(TS-DT,thud(62,.45),.62);add(TS-DT,gong(73.4,2.2),.26)
     add(OP0-.05,cl_(.42,250,3400),.75);add(OP0+.30,thud(95,.25),.35);add(OP0+.32,gong(130.8,2.6),.14)
     add(WH-.30,cl_(.24,300,1500),.25);add(WH-.03,cl_(.50,500,5200),1.0);add(WH+.10,gong(196,2.4),.13)
     for i,f in enumerate((440,523.3,659.3,880,1046.5)):add(WH+.10+.05*i,bell(f*2,1.4,4),.05)
@@ -371,10 +426,12 @@ def sound(fn='dark.wav'):
         t=WH+i*HOLD/60;f=i/NS;up=2 if f>.8 else 1;q=3.5+3.4*math.sin(tau*f*9);add(t,bell(MN[int(round(q))%8]*2*(1.26 if f>.8 else 1)*(1.19 if f>.93 else 1),.14,32),(.036 if i%4 else .056)*(1+.5*max(0,f-.7)/.3))
     for i in range(14):add(WH+.7+i*1.4,bell((440,349.2,392,329.6,349.2,293.7,329.6)[i%7],1.8,2.6),.055)
     for i,f in enumerate((2093,2637,3136,4186)):add(WH+287*HOLD/60+.045*i,bell(f,1.1,5),.09)
+    for i in range(5):add(KO-5+i,thud(74,.22),.42);add(KO-5+i,bell(1480,.10,45),.10);add(KO-4.78+i,thud(66,.18),.24)                # 마지막 5초 심장 소리
     add(KO,thud(70,.40),.60);add(KO,gong(82.4,1.7),.26);add(KO+.02,cl_(.30,300,1800),.35);add(SH-.27,cl_(.28,300,2800),.62);add(SH+.05,cl_(.34,300,3200),.62);[add(SH+.48+.09*i,thud(150+26*i,.10),.30) for i in range(5)];[add(SH+q,bell((523.3,587.3,659.3,784,1046.5)[i]*2,.6,8),.10) for i,q in enumerate(SEL)];[add(SH+2.50+.05*i,bell(f,1.3,4.5),.07) for i,f in enumerate((2093,2637,3136,4186))];add(SH+4.2,bell(2637,.4,9),.07);add(SH+4.28,bell(3520,.9,6),.07);add(CL0,cl_(.34,250,2600),.55);add(CL0+.28,thud(90,.12),.22)
     v=np.zeros(len(o))
-    for t,q,k in((.15,'그대, 운명을 보러 왔는가.',dict(rate=1.25)),(1.62,'구슬은 단 이십초.',dict(rate=1.25)),(2.75,'처음 멈춘 것이 진짜 운명.',dict(rate=1.35)),(TS+.04,'꽝.',dict(rate=.7)),(OP0+.38,'흠.',dict(rate=.8)),(WH+1.0,'수리수리 뱁뱁뱁',dict(rate=.85)),(WH+7.2,'수리수리 뱁뱁뱁',dict(rate=.9)),(WH+14.6,'수리수리 뱁뱁뱁',dict(rate=1.0)),(KO+.30,'꽝.',dict(rate=.7)),(SH+2.93,'쉿, 그대에게만 파는 것이오.',dict(rate=1.15))):
-        x,_=V.line(q,con=.6,base=1000.,**k);i=int(t*SR);v[i:i+len(x)]+=x
+    for t,q,k in((.20-DT,'그대, 운명을 보러 왔는가.',dict(rate=1.03,pause=.6)),(2.60-DT,'구슬은 단 이십초.',dict(rate=.95)),(4.30-DT,'처음 멈춘 것이 진짜 운명.',dict(rate=1.0)),(6.36-DT,'멈추지 못하면.',dict(rate=1.12)),(TS+.04-DT,'꽝.',dict(rate=.6)),(OP0+.38,'흠.',dict(rate=.8)),(WH+1.0,'수리수리 뱁뱁뱁',dict(rate=.85)),(WH+7.2,'수리수리 뱁뱁뱁',dict(rate=.9)),(WH+14.6,'수리수리 뱁뱁뱁',dict(rate=1.0)),(KO+.30,'꽝.',dict(rate=.7)),(SH+2.93,'쉿, 그대에게만 파는 것이오.',dict(rate=1.15))):
+        x,_=V.line(q,con=.6,base=1000.,**k);i=int((t+DT)*SR);v[i:i+len(x)]+=x
+    v+=laughs(len(v))
     env=np.convolve(np.abs(v),np.ones(3000)/3000,'same');o=o*(1-.4*np.clip(env/.12,0,1))+v*.55;o=o[:n];o[-int(.06*SR):]*=np.linspace(1,.4,int(.06*SR));o=np.tanh(o*1.1);o*=.70/np.abs(o).max()
     with wave.open(fn,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype('<i2').tobytes())
 def part(a,b,fn):
