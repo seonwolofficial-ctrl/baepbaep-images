@@ -418,8 +418,8 @@ def sound(fn='dark.wav'):
     SR=44100;n=int((SEC+DT)*SR);o=np.zeros(n+SR*4);T_=lambda d:np.arange(int(d*SR))/SR;G=np.random.default_rng(9)
     def add(t,x,v):i=max(0,int((t+DT)*SR));o[i:i+len(x)]+=x*v
     def bell(f,d,k):u=T_(d);return (np.sin(2*np.pi*f*u)+.3*np.sin(2*np.pi*f*2.76*u)*np.exp(-u*9))*np.exp(-u*k)*np.minimum(1,u/.003)*np.minimum(1,(d-u)/.02)
-    def gong(f,d):u=T_(d);return sum(np.sin(2*np.pi*f*m*u)*np.exp(-u*k)*a for m,k,a in((1,1.3,1),(1.48,1.9,.55),(2.09,2.6,.45),(2.9,3.8,.3),(4.2,6,.18)))*np.minimum(1,u/.006)*np.minimum(1,(d-u)/.05)
-    def thud(f,d):u=T_(d);return np.sin(2*np.pi*(f*u-f*1.1*u*u))*np.exp(-u*16)*np.minimum(1,u/.003)
+    def gong(f,d):u=T_(d);return .25*sum(np.sin(2*np.pi*f*m*u)*np.exp(-u*k)*a for m,k,a in((1,1.3,1),(1.48,1.9,.55),(2.09,2.6,.45),(2.9,3.8,.3),(4.2,6,.18)))*np.minimum(1,u/.006)*np.minimum(1,(d-u)/.05)
+    def thud(f,d):u=T_(d);return .35*np.sin(2*np.pi*(f*u-f*1.1*u*u))*np.exp(-u*16)*np.minimum(1,u/.003)
     cl_=lambda d,a,b:(lambda x:V.lp(x,b)-V.lp(x,a))(G.normal(size=int(d*SR)))*np.sin(np.pi*T_(d)/d)**1.5
     u=T_(SEC+DT);dr=sum(np.sin(2*np.pi*f*u+1.3*np.sin(2*np.pi*.11*u+i)) for i,f in enumerate((110,164.8,220,261.6)))*np.minimum(1,u/.4)*(.75+.25*np.sin(2*np.pi*.23*u));sw=np.interp(u-DT,(OP0-.6,OP0,WH,KO-3,KO,KO+.08,SEC-.3,SEC),(0,.8,1,1.25,1.5,.35,.5,.4));add(-DT,dr*sw,.022)
     add(OP0-.05,cl_(.42,250,3400),.75);add(OP0+.30,thud(95,.25),.35);add(OP0+.32,gong(130.8,2.6),.14)
@@ -429,15 +429,15 @@ def sound(fn='dark.wav'):
     for i in range(0,NS,2):
         t=WH+i*HOLD/60;f=i/NS;up=2 if f>.8 else 1;q=3.5+3.4*math.sin(tau*f*9);add(t,bell(MN[int(round(q))%8]*2*(1.26 if f>.8 else 1)*(1.19 if f>.93 else 1),.14,32),(.036 if i%4 else .056)*(1+.5*max(0,f-.7)/.3))
     for i in range(14):add(WH+.7+i*1.4,bell((440,349.2,392,329.6,349.2,293.7,329.6)[i%7],1.8,2.6),.055)
-    for i,f in enumerate((2093,2637,3136,4186)):add(WH+287*HOLD/60+.045*i,bell(f,1.1,5),.09)
-    for i in range(5):add(KO-5+i,thud(74,.22),.42);add(KO-5+i,bell(1480,.10,45),.10);add(KO-4.78+i,thud(66,.18),.24)                # 마지막 5초 심장 소리
+    pass
+    for i in range(5):add(KO-5+i,thud(74,.22),.40)
     add(KO,thud(70,.40),.60);add(KO,gong(82.4,1.7),.26);add(KO+.02,cl_(.30,300,1800),.35);add(SH-.27,cl_(.28,300,2800),.62);add(SH+.05,cl_(.34,300,3200),.62);[add(SH+.48+.09*i,thud(150+26*i,.10),.30) for i in range(5)];[add(SH+q,bell((523.3,587.3,659.3,784,1046.5)[i]*2,.6,8),.10) for i,q in enumerate(SEL)];[add(SH+2.50+.05*i,bell(f,1.3,4.5),.07) for i,f in enumerate((2093,2637,3136,4186))];add(SH+4.2,bell(2637,.4,9),.07);add(SH+4.28,bell(3520,.9,6),.07);add(CL0,cl_(.34,250,2600),.55);add(CL0+.28,thud(90,.12),.22)
     v=np.zeros(len(o))
     for t,q,k in((.20-DT,'그대, 운명을 보러 왔는가.',dict(rate=1.03,pause=.6)),(2.60-DT,'구슬은 단 이십초.',dict(rate=.95)),(4.30-DT,'처음 멈춘 것이 진짜 운명.',dict(rate=1.0)),(6.36-DT,'멈추지 못하면.',dict(rate=1.12)),(TS+.04-DT,'꽝.',dict(rate=.6)),(OP0+.38,'흠.',dict(rate=.8)),(WH+1.0,'수리수리 뱁뱁뱁',dict(rate=.85)),(WH+7.2,'수리수리 뱁뱁뱁',dict(rate=.9)),(WH+14.6,'수리수리 뱁뱁뱁',dict(rate=1.0)),(KO+.30,'꽝.',dict(rate=.7)),(SH+2.93,'쉿, 그대에게만 파는 것이오.',dict(rate=1.15))):
         x,_=V.line(q,con=.6,base=1000.,**k);i=int((t+DT)*SR);v[i:i+len(x)]+=x
     v+=queen(len(v));q_=np.arange(len(o))/SR-DT;o*=np.interp(q_,(OP0,WH+.3,WH+1.2,KO-5,KO-.1,KO,SEC),(1,1,1.5,1.5,1.2,1,1))
     env=np.convolve(np.abs(v),np.ones(3000)/3000,'same');o=o*(1-.4*np.clip(env/.12,0,1))+v*.55;o=o[:n];o[-int(.06*SR):]*=np.linspace(1,.4,int(.06*SR));o=np.tanh(o/np.abs(o).max()*2.0);o*=.80/np.abs(o).max()
-    w=wave.open('bgm/opening.wav');M=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,2)/32768;S2=np.stack([o,o],1);k=min(len(M),n,int(12*SR));g=1-.38*np.clip(env[:k]/.10,0,1);M=M[:k]*g[:,None]*np.interp(np.arange(k)/SR,(0,.02,9.2,11.5),(0,1,1,0))[:,None];S2[:k]+=M/np.abs(M).max()*.30;S2*=.62/np.abs(S2).max()
+    w=wave.open('bgm/opening.wav');M=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,2)/32768;S2=np.stack([o,o],1);k=min(len(M),n,int(12*SR));g=1-.38*np.clip(env[:k]/.10,0,1);M=M[:k]*g[:,None]*np.interp(np.arange(k)/SR,(0,.02,9.2,11.5),(0,1,1,0))[:,None];S2[:k]+=M/np.abs(M).max()*.30;ev=np.sqrt(np.convolve((S2**2).mean(1),np.ones(2205)/2205,'same'))+1e-6;gn=np.minimum(1,(.030/ev)**.80);gn=np.convolve(gn,np.ones(1323)/1323,'same');S2=S2*gn[:,None];S2=.16*np.tanh(S2/.16)
     with wave.open(fn,'wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((S2*32767).astype('<i2').tobytes())
 def part(a,b,fn):
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr0','-s',f'{W}x{H}','-r','60','-i','-','-threads','2','-c:v','libx264','-crf','15','-preset','medium','-pix_fmt','yuv420p',fn],stdin=subprocess.PIPE)
