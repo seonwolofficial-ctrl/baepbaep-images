@@ -44,7 +44,7 @@ def wv(t,s):
     if R:n=K(t,(SH+2.83,0),(SH+2.99,1.06),(SH+3.09,1),(SH+4.70,1),(SH+4.90,0));a+=(-52+3*math.sin(t*6)-a)*n;p+=(50-p)*n          # 입가를 가리고 소곤소곤
     else:q=t-SH-1.15;a+=-34*K(q,(3.95,0),(4.10,1),(4.75,1),(4.95,0))
     return a,p
-LAUGH=((14.0,4,1.0,1.0,.55),(18.7,5,1.15,1.06,.70),(22.1,7,1.35,1.14,.85),(KO+.40,8,1.0,.94,1.0))
+QUEEN=16.0;LAUGH=((QUEEN,9,.55,1,.7),) if os.path.exists('lau/queen.wav') else ()
 def beats(q):
     """웃음 한 번의 마디 시각. 첫 마디는 길게 끌고 뒤로 갈수록 살짝 느려진다"""
     s,n,r_,_,_=q;t=s;o=[]
@@ -407,6 +407,12 @@ def laughs(n):
             y=y*e+br*(.05*e+(.34*np.exp(-u*34) if i else .05));y/=max(.01,np.abs(y).max());a=int((b+DT)*SR);k=min(len(y),n-a);o[a:a+k]+=y[:k]*v*(.62 if i==0 else (.86+.14*(i==1)-.035*i))*.36
     u=np.arange(int(1.3*SR))/SR;ir=G.normal(size=len(u))*np.exp(-u*4.6)*np.minimum(1,u/.012);ir=sosfilt(butter(2,[350,5200],'band',fs=SR,output='sos'),ir);ir/=np.sqrt((ir**2).sum());w=fftconvolve(o,ir)[:n]
     return o+w*.30
+def queen(n):
+    """대마왕 여왕의 웃음(만들어 둔 음성)"""
+    o=np.zeros(n)
+    if LAUGH:
+        w=wave.open('lau/queen.wav');x=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,w.getnchannels()).mean(1)/32768;x=x/np.abs(x).max()*.62;a=int((QUEEN+DT)*44100);o[a:a+len(x)]+=x[:n-a]
+    return o
 def sound(fn='dark.wav'):
     """전부 직접 합성: 낮게 깔리는 울림, 대사창 타닥, 커튼, 천 낚아채기, 구슬 똑딱(막판에 높아짐), 대박 띠링, 꽝"""
     SR=44100;n=int((SEC+DT)*SR);o=np.zeros(n+SR*4);T_=lambda d:np.arange(int(d*SR))/SR;G=np.random.default_rng(9)
@@ -429,7 +435,7 @@ def sound(fn='dark.wav'):
     v=np.zeros(len(o))
     for t,q,k in((.20-DT,'그대, 운명을 보러 왔는가.',dict(rate=1.03,pause=.6)),(2.60-DT,'구슬은 단 이십초.',dict(rate=.95)),(4.30-DT,'처음 멈춘 것이 진짜 운명.',dict(rate=1.0)),(6.36-DT,'멈추지 못하면.',dict(rate=1.12)),(TS+.04-DT,'꽝.',dict(rate=.6)),(OP0+.38,'흠.',dict(rate=.8)),(WH+1.0,'수리수리 뱁뱁뱁',dict(rate=.85)),(WH+7.2,'수리수리 뱁뱁뱁',dict(rate=.9)),(WH+14.6,'수리수리 뱁뱁뱁',dict(rate=1.0)),(KO+.30,'꽝.',dict(rate=.7)),(SH+2.93,'쉿, 그대에게만 파는 것이오.',dict(rate=1.15))):
         x,_=V.line(q,con=.6,base=1000.,**k);i=int((t+DT)*SR);v[i:i+len(x)]+=x
-    v+=laughs(len(v));q_=np.arange(len(o))/SR-DT;o*=np.interp(q_,(OP0,WH+.3,WH+1.2,KO-5,KO-.1,KO,SEC),(1,1,2.6,2.6,1.7,1,1.2))
+    v+=queen(len(v));q_=np.arange(len(o))/SR-DT;o*=np.interp(q_,(OP0,WH+.3,WH+1.2,KO-5,KO-.1,KO,SEC),(1,1,2.6,2.6,1.7,1,1.2))
     env=np.convolve(np.abs(v),np.ones(3000)/3000,'same');o=o*(1-.4*np.clip(env/.12,0,1))+v*.55;o=o[:n];o[-int(.06*SR):]*=np.linspace(1,.4,int(.06*SR));o=np.tanh(o/np.abs(o).max()*2.6);o*=.80/np.abs(o).max()
     w=wave.open('bgm/opening.wav');M=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,2)/32768;S2=np.stack([o,o],1);k=min(len(M),n,int(12*SR));g=1-.38*np.clip(env[:k]/.10,0,1);M=M[:k]*g[:,None]*np.interp(np.arange(k)/SR,(0,.02,9.2,11.5),(0,1,1,0))[:,None];S2[:k]+=M*.58;S2=np.tanh(S2*1.05);S2*=.82/np.abs(S2).max()
     with wave.open(fn,'wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((S2*32767).astype('<i2').tobytes())
