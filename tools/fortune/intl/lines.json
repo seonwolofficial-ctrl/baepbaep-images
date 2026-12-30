@@ -1,0 +1,9122 @@
+[
+{
+"ko": [
+"투명 망토가",
+"세일함"
+],
+"icon": "bill",
+"en": [
+"Invisibility cloaks",
+"are on sale"
+],
+"ja": [
+"透明マントが",
+"セール中"
+],
+"es": [
+"Capas de invisibilidad",
+"en oferta"
+]
+},
+{
+"ko": [
+"만두 속이",
+"꽉 참"
+],
+"icon": "bowl",
+"en": [
+"Every dumpling",
+"is packed full"
+],
+"ja": [
+"餃子の具が",
+"ぎっしり"
+],
+"es": [
+"Tus empanadas",
+"vienen bien rellenas"
+]
+},
+{
+"ko": [
+"내 발표가",
+"교과서에 실림"
+],
+"icon": "star",
+"en": [
+"Your presentation",
+"ends up in textbooks"
+],
+"ja": [
+"自分の発表が",
+"教科書に載る"
+],
+"es": [
+"Tu exposición",
+"sale en los libros"
+]
+},
+{
+"ko": [
+"바라던 하루가",
+"매일 옴"
+],
+"icon": "sun",
+"en": [
+"The day you wanted",
+"comes every day"
+],
+"ja": [
+"理想の一日が",
+"毎日来る"
+],
+"es": [
+"El día que soñabas",
+"llega a diario"
+]
+},
+{
+"ko": [
+"밥맛이",
+"매일 최고임"
+],
+"icon": "bowl",
+"en": [
+"Every meal",
+"tastes amazing"
+],
+"ja": [
+"ごはんが",
+"毎日最高"
+],
+"es": [
+"Cada comida",
+"sabe increíble"
+]
+},
+{
+"ko": [
+"옛날 친구랑",
+"어제 본 듯 떠듦"
+],
+"icon": "pals",
+"en": [
+"You and an old friend",
+"pick up where you left off"
+],
+"ja": [
+"昔の友達と",
+"昨日ぶりみたいに話す"
+],
+"es": [
+"Con tu amistad de antes",
+"todo sigue igual"
+]
+},
+{
+"ko": [
+"가위바위보",
+"전부 이김"
+],
+"icon": "mark",
+"en": [
+"Rock paper scissors:",
+"you always win"
+],
+"ja": [
+"じゃんけん",
+"全勝"
+],
+"es": [
+"Piedra, papel o tijera:",
+"siempre ganas"
+]
+},
+{
+"ko": [
+"우리 집",
+"경사 예약됨"
+],
+"icon": "star",
+"en": [
+"Good news is booked",
+"for your family"
+],
+"ja": [
+"わが家に",
+"お祝いの予約が入る"
+],
+"es": [
+"En tu casa",
+"habrá que celebrar"
+]
+},
+{
+"ko": [
+"보고 싶던 사람이",
+"찾아옴"
+],
+"icon": "heart",
+"en": [
+"Someone you missed",
+"comes to see you"
+],
+"ja": [
+"会いたかった人が",
+"会いに来る"
+],
+"es": [
+"Alguien que extrañabas",
+"viene a verte"
+]
+},
+{
+"ko": [
+"구독자 이벤트에",
+"당첨됨"
+],
+"icon": "star",
+"en": [
+"You win",
+"a subscriber giveaway"
+],
+"ja": [
+"登録者プレゼントに",
+"当選"
+],
+"es": [
+"Ganas un sorteo",
+"para suscriptores"
+]
+},
+{
+"ko": [
+"욕조에",
+"거품이 가득함"
+],
+"icon": "moon",
+"en": [
+"Your bathtub",
+"overflows with bubbles"
+],
+"ja": [
+"お風呂が",
+"泡でいっぱい"
+],
+"es": [
+"Tu bañera",
+"se llena de espuma"
+]
+},
+{
+"ko": [
+"매일이",
+"생일 같음"
+],
+"icon": "star",
+"en": [
+"Every day",
+"feels like your birthday"
+],
+"ja": [
+"毎日が",
+"誕生日みたい"
+],
+"es": [
+"Cada día",
+"parece tu cumpleaños"
+]
+},
+{
+"ko": [
+"커플 사진이",
+"배경 화면이 됨"
+],
+"icon": "heart",
+"en": [
+"Your couple photo",
+"becomes the wallpaper"
+],
+"ja": [
+"ふたりの写真が",
+"待ち受けになる"
+],
+"es": [
+"Su foto de pareja",
+"es el fondo de pantalla"
+]
+},
+{
+"ko": [
+"눈사람이",
+"여름까지 있음"
+],
+"icon": "star",
+"en": [
+"Your snowman",
+"lasts until summer"
+],
+"ja": [
+"雪だるまが",
+"夏まで溶けない"
+],
+"es": [
+"Tu muñeco de nieve",
+"dura hasta el verano"
+]
+},
+{
+"ko": [
+"기다린 만큼",
+"크게 옴"
+],
+"icon": "clock",
+"en": [
+"The longer you waited",
+"the bigger it comes"
+],
+"ja": [
+"待った分だけ",
+"大きくなって来る"
+],
+"es": [
+"Cuanto más esperaste",
+"más grande llega"
+]
+},
+{
+"ko": [
+"충전기가",
+"침대까지 닿음"
+],
+"icon": "house",
+"en": [
+"Your charger",
+"reaches the bed"
+],
+"ja": [
+"充電コードが",
+"ベッドまで届く"
+],
+"es": [
+"El cargador",
+"llega hasta la cama"
+]
+},
+{
+"ko": [
+"숨은그림찾기",
+"1초 만에 끝냄"
+],
+"icon": "mark",
+"en": [
+"Hidden objects:",
+"found in one second"
+],
+"ja": [
+"間違い探し",
+"1秒でクリア"
+],
+"es": [
+"Busca las diferencias:",
+"un segundo y listo"
+]
+},
+{
+"ko": [
+"길에서 마주친 사람이",
+"운명이었음"
+],
+"icon": "star",
+"en": [
+"A stranger you passed",
+"was the one"
+],
+"ja": [
+"すれ違った人が",
+"運命の人だった"
+],
+"es": [
+"Esa persona en la calle",
+"era el amor de tu vida"
+]
+},
+{
+"ko": [
+"실험이",
+"한 번에 성공함"
+],
+"icon": "mark",
+"en": [
+"Your experiment",
+"works first try"
+],
+"ja": [
+"実験が",
+"一発で成功"
+],
+"es": [
+"Tu experimento",
+"sale a la primera"
+]
+},
+{
+"ko": [
+"내일이",
+"기다려짐"
+],
+"icon": "moon",
+"en": [
+"You can't wait",
+"for tomorrow"
+],
+"ja": [
+"明日が",
+"待ち遠しい"
+],
+"es": [
+"Te mueres de ganas",
+"de que sea mañana"
+]
+},
+{
+"ko": [
+"하는 말이",
+"명언집에 실림"
+],
+"icon": "star",
+"en": [
+"Everything you say",
+"gets quoted"
+],
+"ja": [
+"言うことが",
+"全部名言になる"
+],
+"es": [
+"Todo lo que dices",
+"es una gran frase"
+]
+},
+{
+"ko": [
+"알람 없이 깼는데",
+"토요일임"
+],
+"icon": "clock",
+"en": [
+"You wake up in a panic",
+"but it's Saturday"
+],
+"ja": [
+"焦って起きたら",
+"土曜日だった"
+],
+"es": [
+"Despiertas con susto",
+"y es sábado"
+]
+},
+{
+"ko": [
+"토끼가",
+"당근 나눠 줌"
+],
+"icon": "pals",
+"en": [
+"A bunny",
+"shares its carrot"
+],
+"ja": [
+"うさぎが",
+"にんじんを分けてくれる"
+],
+"es": [
+"Un conejo",
+"comparte su zanahoria"
+]
+},
+{
+"ko": [
+"매일",
+"사랑한다는 말 들음"
+],
+"icon": "heart",
+"en": [
+"You hear \"I love you\"",
+"every single day"
+],
+"ja": [
+"毎日",
+"「好き」と言われる"
+],
+"es": [
+"Todos los días",
+"te dicen «te quiero»"
+]
+},
+{
+"ko": [
+"친구가",
+"커플 양말 사 옴"
+],
+"icon": "pals",
+"en": [
+"Your friend buys",
+"matching socks"
+],
+"ja": [
+"友達が",
+"おそろいの靴下をくれる"
+],
+"es": [
+"Alguien te regala",
+"calcetines a juego"
+]
+},
+{
+"ko": [
+"고양이가",
+"배 위에서 골골댐"
+],
+"icon": "heart",
+"en": [
+"A cat purrs",
+"on your belly"
+],
+"ja": [
+"猫がお腹の上で",
+"ゴロゴロ言う"
+],
+"es": [
+"Un gato ronronea",
+"en tu panza"
+]
+},
+{
+"ko": [
+"새벽에 불러도",
+"달려올 친구 생김"
+],
+"icon": "pals",
+"en": [
+"You find a friend",
+"who'd come at 3 a.m."
+],
+"ja": [
+"夜中でも来てくれる",
+"友達ができる"
+],
+"es": [
+"Tendrás una amistad",
+"que llega a las 3 a. m."
+]
+},
+{
+"ko": [
+"칭찬이",
+"하루 세끼로 나옴"
+],
+"icon": "bowl",
+"en": [
+"Compliments are served",
+"three meals a day"
+],
+"ja": [
+"ほめ言葉が",
+"一日三食出てくる"
+],
+"es": [
+"Te sirven halagos",
+"tres veces al día"
+]
+},
+{
+"ko": [
+"요정이",
+"방 청소해 줌"
+],
+"icon": "house",
+"en": [
+"A fairy",
+"cleans your room"
+],
+"ja": [
+"妖精が",
+"部屋を片づけてくれる"
+],
+"es": [
+"Un hada",
+"ordena tu cuarto"
+]
+},
+{
+"ko": [
+"통장 볼 때마다",
+"웃음 나옴"
+],
+"icon": "coin",
+"en": [
+"Checking your balance",
+"makes you smile"
+],
+"ja": [
+"通帳を見るたび",
+"にやける"
+],
+"es": [
+"Ves tu cuenta",
+"y sonríes"
+]
+},
+{
+"ko": [
+"미용실 갔는데",
+"인생 머리 됨"
+],
+"icon": "star",
+"en": [
+"Your haircut:",
+"best of your life"
+],
+"ja": [
+"美容院で",
+"人生最高の髪型になる"
+],
+"es": [
+"Tu corte de pelo:",
+"el mejor de tu vida"
+]
+},
+{
+"ko": [
+"좋아하는 사람이",
+"먼저 고백함"
+],
+"icon": "heart",
+"en": [
+"Your crush",
+"confesses first"
+],
+"ja": [
+"好きな人から",
+"告白される"
+],
+"es": [
+"Quien te gusta",
+"se declara primero"
+]
+},
+{
+"ko": [
+"공부한 데서만",
+"시험 나옴"
+],
+"icon": "mark",
+"en": [
+"The exam only asks",
+"what you studied"
+],
+"ja": [
+"勉強したところだけ",
+"試験に出る"
+],
+"es": [
+"En el examen solo cae",
+"lo que estudiaste"
+]
+},
+{
+"ko": [
+"뱁새 친구가",
+"생김"
+],
+"icon": "pals",
+"en": [
+"You make friends",
+"with a tiny bird"
+],
+"ja": [
+"小鳥の友達が",
+"できる"
+],
+"es": [
+"Haces amistad",
+"con un pajarito"
+]
+},
+{
+"ko": [
+"샤워하다가",
+"천재 아이디어 떠오름"
+],
+"icon": "sun",
+"en": [
+"A genius idea hits you",
+"in the shower"
+],
+"ja": [
+"シャワー中に",
+"天才的にひらめく"
+],
+"es": [
+"Te llega una idea genial",
+"en la ducha"
+]
+},
+{
+"ko": [
+"위인전에",
+"내가 실림"
+],
+"icon": "star",
+"en": [
+"A biography comes out",
+"about you"
+],
+"ja": [
+"自分の伝記が",
+"出版される"
+],
+"es": [
+"Escriben un libro",
+"sobre tu vida"
+]
+},
+{
+"ko": [
+"보조개가",
+"생김"
+],
+"icon": "heart",
+"en": [
+"You wake up",
+"with dimples"
+],
+"ja": [
+"えくぼが",
+"できる"
+],
+"es": [
+"Te salen",
+"hoyuelos"
+]
+},
+{
+"ko": [
+"내가 만든 게",
+"유행이 됨"
+],
+"icon": "star",
+"en": [
+"Something you made",
+"starts a trend"
+],
+"ja": [
+"自分の作ったものが",
+"流行る"
+],
+"es": [
+"Algo que hiciste",
+"se pone de moda"
+]
+},
+{
+"ko": [
+"우리 가족",
+"웃을 일만 생김"
+],
+"icon": "house",
+"en": [
+"Your family",
+"has only reasons to laugh"
+],
+"ja": [
+"家族に",
+"笑えることばかり起きる"
+],
+"es": [
+"En tu familia",
+"solo hay motivos para reír"
+]
+},
+{
+"ko": [
+"새벽 통화가",
+"웃음으로 끝남"
+],
+"icon": "moon",
+"en": [
+"Late-night calls",
+"end in laughter"
+],
+"ja": [
+"夜中の電話が",
+"笑って終わる"
+],
+"es": [
+"Las llamadas de noche",
+"terminan en risas"
+]
+},
+{
+"ko": [
+"행운이",
+"내 주소를 외움"
+],
+"icon": "clover",
+"en": [
+"Good luck",
+"memorized your address"
+],
+"ja": [
+"幸運が",
+"うちの住所を覚えた"
+],
+"es": [
+"La suerte",
+"se sabe tu dirección"
+]
+},
+{
+"ko": [
+"뒷모습만 보고도",
+"연예인인 줄 앎"
+],
+"icon": "star",
+"en": [
+"Even from behind",
+"you look famous"
+],
+"ja": [
+"後ろ姿だけで",
+"芸能人だと思われる"
+],
+"es": [
+"Hasta de espaldas",
+"pareces una celebridad"
+]
+},
+{
+"ko": [
+"호텔 방이",
+"스위트룸으로 바뀜"
+],
+"icon": "house",
+"en": [
+"Your hotel room",
+"gets upgraded to a suite"
+],
+"ja": [
+"ホテルの部屋が",
+"スイートに変わる"
+],
+"es": [
+"Tu cuarto de hotel",
+"ahora es una suite"
+]
+},
+{
+"ko": [
+"2027년",
+"내가 주인공임"
+],
+"icon": "star",
+"en": [
+"2027:",
+"you're the main character"
+],
+"ja": [
+"2027年は",
+"自分が主人公"
+],
+"es": [
+"En 2027",
+"tú eres protagonista"
+]
+},
+{
+"ko": [
+"빗자루 면허",
+"한 번에 땀"
+],
+"icon": "mark",
+"en": [
+"Broom license:",
+"passed first try"
+],
+"ja": [
+"ほうきの免許",
+"一発合格"
+],
+"es": [
+"Licencia de escoba:",
+"a la primera"
+]
+},
+{
+"ko": [
+"내 그림이",
+"경매에서 팔림"
+],
+"icon": "star",
+"en": [
+"Your drawing",
+"sells at auction"
+],
+"ja": [
+"自分の絵が",
+"オークションで売れる"
+],
+"es": [
+"Tu dibujo",
+"se vende en subasta"
+]
+},
+{
+"ko": [
+"사 둔 책",
+"끝까지 다 읽음"
+],
+"icon": "mark",
+"en": [
+"All those books you bought:",
+"finished"
+],
+"ja": [
+"積んでた本を",
+"全部読み切る"
+],
+"es": [
+"Los libros pendientes:",
+"todos leídos"
+]
+},
+{
+"ko": [
+"참새가",
+"말을 걸어옴"
+],
+"icon": "pals",
+"en": [
+"A sparrow",
+"starts a conversation"
+],
+"ja": [
+"すずめが",
+"話しかけてくる"
+],
+"es": [
+"Un gorrión",
+"te saca conversación"
+]
+},
+{
+"ko": [
+"백발이 돼도",
+"손잡고 다님"
+],
+"icon": "heart",
+"en": [
+"Gray hair and all,",
+"still holding hands"
+],
+"ja": [
+"白髪になっても",
+"手をつないで歩く"
+],
+"es": [
+"Con canas y todo,",
+"siguen de la mano"
+]
+},
+{
+"ko": [
+"거북이랑 경주해서",
+"둘 다 이김"
+],
+"icon": "pals",
+"en": [
+"You race a turtle:",
+"you both win"
+],
+"ja": [
+"カメと競走して",
+"ふたりとも勝つ"
+],
+"es": [
+"Carrera con la tortuga:",
+"ganan los dos"
+]
+},
+{
+"ko": [
+"라면 물을",
+"한 번에 맞춤"
+],
+"icon": "bowl",
+"en": [
+"The noodle water:",
+"perfect every time"
+],
+"ja": [
+"ラーメンのお湯が",
+"一発でぴったり"
+],
+"es": [
+"El agua del ramen:",
+"justa a la primera"
+]
+},
+{
+"ko": [
+"바다거북이랑",
+"수영함"
+],
+"icon": "clover",
+"en": [
+"You swim",
+"with sea turtles"
+],
+"ja": [
+"ウミガメと",
+"一緒に泳ぐ"
+],
+"es": [
+"Nadas",
+"con tortugas marinas"
+]
+},
+{
+"ko": [
+"내 플레이리스트",
+"그 사람도 들음"
+],
+"icon": "heart",
+"en": [
+"Your crush plays",
+"your playlist too"
+],
+"ja": [
+"自分のプレイリストを",
+"あの人も聴いてる"
+],
+"es": [
+"Tu playlist",
+"también la escucha tu crush"
+]
+},
+{
+"ko": [
+"로봇 청소기가",
+"노래함"
+],
+"icon": "star",
+"en": [
+"Your robot vacuum",
+"sings to you"
+],
+"ja": [
+"ロボット掃除機が",
+"歌い出す"
+],
+"es": [
+"Tu robot aspiradora",
+"canta"
+]
+},
+{
+"ko": [
+"듣고 싶던 말을",
+"듣게 됨"
+],
+"icon": "heart",
+"en": [
+"You finally hear",
+"what you needed to hear"
+],
+"ja": [
+"聞きたかった言葉を",
+"言ってもらえる"
+],
+"es": [
+"Por fin te dicen",
+"lo que querías oír"
+]
+},
+{
+"ko": [
+"행운의 숫자가",
+"전화번호임"
+],
+"icon": "clover",
+"en": [
+"Your lucky number",
+"is your phone number"
+],
+"ja": [
+"ラッキーナンバーが",
+"自分の電話番号"
+],
+"es": [
+"Tu número de la suerte",
+"es tu teléfono"
+]
+},
+{
+"ko": [
+"친구들이",
+"깜짝 파티 열어 줌"
+],
+"icon": "star",
+"en": [
+"Your friends throw you",
+"a surprise party"
+],
+"ja": [
+"友達が",
+"サプライズパーティーを開く"
+],
+"es": [
+"Tus amigos te hacen",
+"una fiesta sorpresa"
+]
+},
+{
+"ko": [
+"여행 내내",
+"날씨가 맑음"
+],
+"icon": "sun",
+"en": [
+"Sunny skies",
+"your whole trip"
+],
+"ja": [
+"旅行中",
+"ずっと晴れ"
+],
+"es": [
+"Todo el viaje",
+"con sol"
+]
+},
+{
+"ko": [
+"책 펼치면",
+"딱 필요한 문장 나옴"
+],
+"icon": "star",
+"en": [
+"You open a book",
+"to the exact line you need"
+],
+"ja": [
+"本を開くと",
+"必要な一文が出てくる"
+],
+"es": [
+"Abres un libro",
+"justo en la frase precisa"
+]
+},
+{
+"ko": [
+"같이 웃다가",
+"배꼽 도망감"
+],
+"icon": "sun",
+"en": [
+"You laugh so hard",
+"your cheeks hurt"
+],
+"ja": [
+"笑いすぎて",
+"ほっぺが痛い"
+],
+"es": [
+"Se ríen tanto",
+"que les duele la panza"
+]
+},
+{
+"ko": [
+"다 같이 간 노래방",
+"시간이 계속 추가됨"
+],
+"icon": "clock",
+"en": [
+"Karaoke night:",
+"free extra time all night"
+],
+"ja": [
+"みんなで行ったカラオケ",
+"ずっと無料延長"
+],
+"es": [
+"En el karaoke",
+"les regalan más tiempo"
+]
+},
+{
+"ko": [
+"금도끼 은도끼",
+"둘 다 받음"
+],
+"icon": "star",
+"en": [
+"Gold axe, silver axe:",
+"you get both"
+],
+"ja": [
+"金の斧も銀の斧も",
+"両方もらえる"
+],
+"es": [
+"Hacha de oro o de plata:",
+"te dan las dos"
+]
+},
+{
+"ko": [
+"구름이",
+"내 얼굴 모양임"
+],
+"icon": "sun",
+"en": [
+"A cloud",
+"looks just like you"
+],
+"ja": [
+"雲が",
+"自分の顔の形"
+],
+"es": [
+"Una nube",
+"tiene tu cara"
+]
+},
+{
+"ko": [
+"마트 시식이",
+"코스 요리임"
+],
+"icon": "bowl",
+"en": [
+"Supermarket samples",
+"are a full-course meal"
+],
+"ja": [
+"試食コーナーが",
+"フルコース"
+],
+"es": [
+"Las muestras del súper",
+"son un menú completo"
+]
+},
+{
+"ko": [
+"계란 까면",
+"노른자가 두 개임"
+],
+"icon": "sun",
+"en": [
+"You crack an egg:",
+"two yolks"
+],
+"ja": [
+"卵を割ると",
+"黄身がふたつ"
+],
+"es": [
+"Rompes un huevo:",
+"dos yemas"
+]
+},
+{
+"ko": [
+"약속 장소에",
+"다들 먼저 와 있음"
+],
+"icon": "pals",
+"en": [
+"Everyone is early",
+"and waiting for you"
+],
+"ja": [
+"待ち合わせ場所に",
+"みんなもう来てる"
+],
+"es": [
+"Llegas a la cita",
+"y ya están todos"
+]
+},
+{
+"ko": [
+"집 앞에",
+"금광 발견됨"
+],
+"icon": "coin",
+"en": [
+"Gold is found",
+"right by your house"
+],
+"ja": [
+"家の前で",
+"金鉱が見つかる"
+],
+"es": [
+"Descubren oro",
+"frente a tu casa"
+]
+},
+{
+"ko": [
+"친구가 찍어 준 사진",
+"다 잘 나옴"
+],
+"icon": "idc",
+"en": [
+"Photos your friends take",
+"all look great"
+],
+"ja": [
+"友達が撮ってくれた写真",
+"全部盛れてる"
+],
+"es": [
+"Las fotos que te toman",
+"salen todas bien"
+]
+},
+{
+"ko": [
+"딸기 케이크에서",
+"딸기가 계속 나옴"
+],
+"icon": "heart",
+"en": [
+"Your strawberry cake",
+"never runs out of berries"
+],
+"ja": [
+"いちごケーキから",
+"いちごが出続ける"
+],
+"es": [
+"Tu pastel de fresas",
+"tiene fresas sin fin"
+]
+},
+{
+"ko": [
+"인형 뽑기",
+"한 번에 뽑음"
+],
+"icon": "star",
+"en": [
+"Claw machine:",
+"first try"
+],
+"ja": [
+"クレーンゲーム",
+"一発で取れる"
+],
+"es": [
+"Máquina de peluches:",
+"a la primera"
+]
+},
+{
+"ko": [
+"관절이",
+"스무 살임"
+],
+"icon": "stairs",
+"en": [
+"Your joints",
+"are 20 again"
+],
+"ja": [
+"関節が",
+"二十歳"
+],
+"es": [
+"Tus rodillas",
+"tienen 20 años"
+]
+},
+{
+"ko": [
+"조카보다",
+"유행어 잘 앎"
+],
+"icon": "pals",
+"en": [
+"You know more slang",
+"than the kids do"
+],
+"ja": [
+"めいっ子より",
+"流行語にくわしい"
+],
+"es": [
+"Sabes más jerga",
+"que tus sobrinos"
+]
+},
+{
+"ko": [
+"마음이",
+"매일 간질거림"
+],
+"icon": "heart",
+"en": [
+"Your heart",
+"flutters every day"
+],
+"ja": [
+"心が",
+"毎日きゅんとする"
+],
+"es": [
+"Tu corazón",
+"siente cosquillas a diario"
+]
+},
+{
+"ko": [
+"창밖에",
+"매일 노을 맛집임"
+],
+"icon": "sun",
+"en": [
+"Your window has",
+"a sunset every day"
+],
+"ja": [
+"窓の外が",
+"毎日夕焼けの名所"
+],
+"es": [
+"Por tu ventana",
+"hay atardecer a diario"
+]
+},
+{
+"ko": [
+"자세가",
+"모델처럼 곧음"
+],
+"icon": "stairs",
+"en": [
+"Your posture:",
+"runway model"
+],
+"ja": [
+"姿勢が",
+"モデル並みにきれい"
+],
+"es": [
+"Tu postura:",
+"de modelo"
+]
+},
+{
+"ko": [
+"전국 노래자랑에서",
+"인기상 받음"
+],
+"icon": "star",
+"en": [
+"You win a prize",
+"at a talent show"
+],
+"ja": [
+"のど自慢で",
+"人気賞をもらう"
+],
+"es": [
+"En un show de talentos",
+"te llevas un premio"
+]
+},
+{
+"ko": [
+"신발 끈이",
+"하루 종일 짱짱함"
+],
+"icon": "mark",
+"en": [
+"Your shoelaces",
+"stay tied all day"
+],
+"ja": [
+"靴ひもが",
+"一日中ほどけない"
+],
+"es": [
+"Tus cordones",
+"no se sueltan en todo el día"
+]
+},
+{
+"ko": [
+"손톱까지",
+"반짝임"
+],
+"icon": "star",
+"en": [
+"You sparkle",
+"down to your fingernails"
+],
+"ja": [
+"爪の先まで",
+"きらきら"
+],
+"es": [
+"Brillas",
+"hasta en las uñas"
+]
+},
+{
+"ko": [
+"국물이",
+"끝까지 뜨끈함"
+],
+"icon": "bowl",
+"en": [
+"Your soup stays hot",
+"to the last sip"
+],
+"ja": [
+"スープが",
+"最後まで熱々"
+],
+"es": [
+"La sopa sigue caliente",
+"hasta el final"
+]
+},
+{
+"ko": [
+"고른 수박마다",
+"꿀수박임"
+],
+"icon": "sun",
+"en": [
+"Every watermelon you pick",
+"is perfectly sweet"
+],
+"ja": [
+"選んだスイカが",
+"全部甘い"
+],
+"es": [
+"Cada sandía que eliges",
+"sale dulce"
+]
+},
+{
+"ko": [
+"어려 보인다는 말",
+"하루 세 번 들음"
+],
+"icon": "heart",
+"en": [
+"\"You look so young\"",
+"three times a day"
+],
+"ja": [
+"「若く見える」と",
+"一日三回言われる"
+],
+"es": [
+"«Qué joven te ves»",
+"tres veces al día"
+]
+},
+{
+"ko": [
+"용이",
+"내 친구가 됨"
+],
+"icon": "star",
+"en": [
+"A dragon",
+"becomes your friend"
+],
+"ja": [
+"ドラゴンと",
+"友達になる"
+],
+"es": [
+"Un dragón",
+"se hace tu amigo"
+]
+},
+{
+"ko": [
+"잘하고 있다는 말",
+"자주 들음"
+],
+"icon": "heart",
+"en": [
+"\"You're doing great\"",
+"you hear it a lot"
+],
+"ja": [
+"「よくやってるね」と",
+"何度も言われる"
+],
+"es": [
+"«Lo haces muy bien»",
+"te lo dicen seguido"
+]
+},
+{
+"ko": [
+"꽃다발을",
+"이유 없이 받음"
+],
+"icon": "clover",
+"en": [
+"You get flowers",
+"for no reason"
+],
+"ja": [
+"花束を",
+"理由もなくもらう"
+],
+"es": [
+"Te dan flores",
+"sin motivo"
+]
+},
+{
+"ko": [
+"그 사람 프로필 음악이",
+"내 추천곡임"
+],
+"icon": "heart",
+"en": [
+"Your crush's favorite song",
+"is one you recommended"
+],
+"ja": [
+"あの人のお気に入り曲が",
+"自分のおすすめだった"
+],
+"es": [
+"Su canción favorita",
+"se la recomendaste tú"
+]
+},
+{
+"ko": [
+"하늘에서",
+"솜사탕 내림"
+],
+"icon": "sun",
+"en": [
+"It rains",
+"cotton candy"
+],
+"ja": [
+"空から",
+"綿あめが降ってくる"
+],
+"es": [
+"Llueve",
+"algodón de azúcar"
+]
+},
+{
+"ko": [
+"앞머리가",
+"한 번에 잘됨"
+],
+"icon": "star",
+"en": [
+"Your bangs",
+"behave on the first try"
+],
+"ja": [
+"前髪が",
+"一発で決まる"
+],
+"es": [
+"Tu flequillo",
+"queda a la primera"
+]
+},
+{
+"ko": [
+"아침마다",
+"콧노래가 나옴"
+],
+"icon": "sun",
+"en": [
+"You wake up",
+"humming"
+],
+"ja": [
+"毎朝",
+"鼻歌が出る"
+],
+"es": [
+"Cada mañana",
+"tarareas"
+]
+},
+{
+"ko": [
+"짝사랑이",
+"맞사랑 됨"
+],
+"icon": "heart",
+"en": [
+"Your secret crush",
+"likes you back"
+],
+"ja": [
+"片思いが",
+"両思いになる"
+],
+"es": [
+"Tu amor secreto",
+"es correspondido"
+]
+},
+{
+"ko": [
+"뭘 입어도",
+"화보임"
+],
+"icon": "idc",
+"en": [
+"Whatever you wear",
+"it's a photo shoot"
+],
+"ja": [
+"何を着ても",
+"雑誌の表紙"
+],
+"es": [
+"Te pongas lo que te pongas",
+"es portada de revista"
+]
+},
+{
+"ko": [
+"손발이",
+"늘 따뜻함"
+],
+"icon": "heart",
+"en": [
+"Your hands and feet",
+"are always warm"
+],
+"ja": [
+"手も足も",
+"いつもぽかぽか"
+],
+"es": [
+"Manos y pies",
+"siempre calentitos"
+]
+},
+{
+"ko": [
+"하고 싶던 취미가",
+"재능이었음"
+],
+"icon": "star",
+"en": [
+"The next hobby you try",
+"is your hidden talent"
+],
+"ja": [
+"やってみたかった趣味が",
+"才能だった"
+],
+"es": [
+"Ese hobby pendiente",
+"era tu gran talento"
+]
+},
+{
+"ko": [
+"새로운 문이",
+"활짝 열림"
+],
+"icon": "house",
+"en": [
+"A new door",
+"swings wide open"
+],
+"ja": [
+"新しい扉が",
+"大きく開く"
+],
+"es": [
+"Una puerta nueva",
+"se abre de par en par"
+]
+},
+{
+"ko": [
+"오늘이",
+"제일 예쁜 날임"
+],
+"icon": "star",
+"en": [
+"Today you look",
+"better than ever"
+],
+"ja": [
+"今日の自分が",
+"いちばんきれい"
+],
+"es": [
+"Hoy es",
+"tu mejor versión"
+]
+},
+{
+"ko": [
+"군밤 봉지가",
+"까도 까도 나옴"
+],
+"icon": "sun",
+"en": [
+"Your bag of chestnuts",
+"never runs out"
+],
+"ja": [
+"焼き栗の袋から",
+"いくらでも出てくる"
+],
+"es": [
+"Tu bolsa de castañas",
+"nunca se acaba"
+]
+},
+{
+"ko": [
+"노래방에서",
+"100점 나옴"
+],
+"icon": "star",
+"en": [
+"Karaoke score:",
+"100"
+],
+"ja": [
+"カラオケで",
+"100点が出る"
+],
+"es": [
+"En el karaoke",
+"sacas 100"
+]
+},
+{
+"ko": [
+"핫도그에",
+"소시지가 두 배임"
+],
+"icon": "bowl",
+"en": [
+"Your hot dog",
+"has two sausages"
+],
+"ja": [
+"ホットドッグの",
+"ソーセージが2本"
+],
+"es": [
+"Tu hot dog",
+"trae doble salchicha"
+]
+},
+{
+"ko": [
+"군고구마에서",
+"꿀이 흐름"
+],
+"icon": "sun",
+"en": [
+"Your sweet potato",
+"drips with honey"
+],
+"ja": [
+"焼き芋から",
+"蜜があふれる"
+],
+"es": [
+"Tu postre",
+"chorrea miel"
+]
+},
+{
+"ko": [
+"횡단보도가",
+"런웨이로 변함"
+],
+"icon": "star",
+"en": [
+"The crosswalk",
+"turns into a runway"
+],
+"ja": [
+"横断歩道が",
+"ランウェイになる"
+],
+"es": [
+"El paso de peatones",
+"es tu pasarela"
+]
+},
+{
+"ko": [
+"에너지",
+"100% 충전됨"
+],
+"icon": "sun",
+"en": [
+"Energy:",
+"100% charged"
+],
+"ja": [
+"元気",
+"100%充電完了"
+],
+"es": [
+"Energía:",
+"100 % de carga"
+]
+},
+{
+"ko": [
+"펜이",
+"끝까지 잘 나옴"
+],
+"icon": "mark",
+"en": [
+"Your pen",
+"never skips"
+],
+"ja": [
+"ペンのインクが",
+"最後までなめらか"
+],
+"es": [
+"Tu bolígrafo",
+"nunca falla"
+]
+},
+{
+"ko": [
+"지도 없이도",
+"길을 찾음"
+],
+"icon": "star",
+"en": [
+"No map needed:",
+"you find the way"
+],
+"ja": [
+"地図がなくても",
+"たどり着ける"
+],
+"es": [
+"Sin mapa",
+"encuentras el camino"
+]
+},
+{
+"ko": [
+"고양이가",
+"먼저 다가옴"
+],
+"icon": "heart",
+"en": [
+"A cat",
+"comes to you first"
+],
+"ja": [
+"猫のほうから",
+"寄ってくる"
+],
+"es": [
+"Un gato",
+"se acerca a ti primero"
+]
+},
+{
+"ko": [
+"내 우상이",
+"내 팬이라고 함"
+],
+"icon": "star",
+"en": [
+"Your idol says",
+"they're a fan of yours"
+],
+"ja": [
+"憧れの人に",
+"「ファンです」と言われる"
+],
+"es": [
+"Tu ídolo dice",
+"que te admira"
+]
+},
+{
+"ko": [
+"꿈에 나온 돼지가",
+"저금통 주고 감"
+],
+"icon": "coin",
+"en": [
+"A pig in your dream",
+"leaves you a piggy bank"
+],
+"ja": [
+"夢に出た豚が",
+"貯金箱をくれる"
+],
+"es": [
+"Sueñas con un cerdito",
+"y te deja una alcancía"
+]
+},
+{
+"ko": [
+"사은품이",
+"본품보다 좋음"
+],
+"icon": "star",
+"en": [
+"The free gift",
+"beats what you bought"
+],
+"ja": [
+"おまけが",
+"本体より豪華"
+],
+"es": [
+"El regalo gratis",
+"es mejor que la compra"
+]
+},
+{
+"ko": [
+"엄마 카톡에",
+"하트 열 개 붙음"
+],
+"icon": "heart",
+"en": [
+"Mom's text comes",
+"with ten hearts"
+],
+"ja": [
+"母のメッセージに",
+"ハートが10個"
+],
+"es": [
+"Tu mamá te escribe",
+"con diez corazones"
+]
+},
+{
+"ko": [
+"과자 봉지가",
+"한 번에 뜯김"
+],
+"icon": "star",
+"en": [
+"The chip bag",
+"opens perfectly"
+],
+"ja": [
+"お菓子の袋が",
+"一発できれいに開く"
+],
+"es": [
+"La bolsa de papas",
+"abre a la primera"
+]
+},
+{
+"ko": [
+"물약이",
+"딸기 맛임"
+],
+"icon": "heart",
+"en": [
+"Your potion",
+"is strawberry flavored"
+],
+"ja": [
+"魔法の薬が",
+"いちご味"
+],
+"es": [
+"Tu poción",
+"sabe a fresa"
+]
+},
+{
+"ko": [
+"적금이",
+"만기 축하 파티함"
+],
+"icon": "coin",
+"en": [
+"Your savings throw",
+"a party for you"
+],
+"ja": [
+"満期の定期預金が",
+"お祝いしてくれる"
+],
+"es": [
+"Tus ahorros",
+"te hacen una fiesta"
+]
+},
+{
+"ko": [
+"우산 하나로",
+"둘이 걸음"
+],
+"icon": "heart",
+"en": [
+"One umbrella,",
+"two people"
+],
+"ja": [
+"ひとつの傘で",
+"ふたり歩く"
+],
+"es": [
+"Un paraguas",
+"para dos"
+]
+},
+{
+"ko": [
+"꿈꾸던 일이",
+"진짜로 됨"
+],
+"icon": "star",
+"en": [
+"The thing you dreamed of",
+"really happens"
+],
+"ja": [
+"夢見ていたことが",
+"本当になる"
+],
+"es": [
+"Lo que soñabas",
+"se hace realidad"
+]
+},
+{
+"ko": [
+"눈만 마주쳐도",
+"서로 웃음"
+],
+"icon": "heart",
+"en": [
+"Your eyes meet",
+"and you both smile"
+],
+"ja": [
+"目が合うだけで",
+"ふたりとも笑う"
+],
+"es": [
+"Se miran",
+"y sonríen los dos"
+]
+},
+{
+"ko": [
+"계단도",
+"날아서 올라감"
+],
+"icon": "stairs",
+"en": [
+"You fly",
+"up the stairs"
+],
+"ja": [
+"階段も",
+"飛ぶように上がれる"
+],
+"es": [
+"Subes las escaleras",
+"volando"
+]
+},
+{
+"ko": [
+"아빠 농담이",
+"진짜 웃김"
+],
+"icon": "sun",
+"en": [
+"Dad's jokes",
+"are actually funny"
+],
+"ja": [
+"お父さんのダジャレが",
+"本当に面白い"
+],
+"es": [
+"Los chistes de papá",
+"dan risa de verdad"
+]
+},
+{
+"ko": [
+"나를 믿은 게",
+"정답이었음"
+],
+"icon": "mark",
+"en": [
+"Believing in yourself",
+"was the right answer"
+],
+"ja": [
+"自分を信じたのが",
+"正解だった"
+],
+"es": [
+"Creer en ti",
+"fue lo correcto"
+]
+},
+{
+"ko": [
+"화면에 손댔는데",
+"지문이 안 남음"
+],
+"icon": "star",
+"en": [
+"You touch the screen:",
+"no fingerprints"
+],
+"ja": [
+"画面を触っても",
+"指紋がつかない"
+],
+"es": [
+"Tocas la pantalla",
+"y no deja huellas"
+]
+},
+{
+"ko": [
+"돼지 저금통이",
+"새끼 낳음"
+],
+"icon": "coin",
+"en": [
+"Your piggy bank",
+"has piglets"
+],
+"ja": [
+"豚の貯金箱が",
+"子豚を産む"
+],
+"es": [
+"Tu alcancía de cerdito",
+"tiene cerditos"
+]
+},
+{
+"ko": [
+"뱁뱁이가",
+"매일 응원해 줌"
+],
+"icon": "heart",
+"en": [
+"BAEPBAEP",
+"cheers for you daily"
+],
+"ja": [
+"BAEPBAEPが",
+"毎日応援してくれる"
+],
+"es": [
+"BAEPBAEP",
+"te anima cada día"
+]
+},
+{
+"ko": [
+"오래된 친구가",
+"동네로 이사 옴"
+],
+"icon": "house",
+"en": [
+"An old friend",
+"moves in nearby"
+],
+"ja": [
+"昔からの友達が",
+"近所に引っ越してくる"
+],
+"es": [
+"Tu amistad de siempre",
+"se muda cerca"
+]
+},
+{
+"ko": [
+"강아지가",
+"처음 보자마자 안김"
+],
+"icon": "heart",
+"en": [
+"A dog you just met",
+"jumps into your arms"
+],
+"ja": [
+"初対面の犬が",
+"すぐ抱っこされに来る"
+],
+"es": [
+"Un perro que no conoces",
+"salta a tus brazos"
+]
+},
+{
+"ko": [
+"맛집 갈 때마다",
+"내 자리가 있음"
+],
+"icon": "bowl",
+"en": [
+"Every popular restaurant",
+"has a table for you"
+],
+"ja": [
+"人気店に行くと",
+"いつも席が空いてる"
+],
+"es": [
+"En cada restaurante",
+"hay mesa para ti"
+]
+},
+{
+"ko": [
+"온천에서",
+"귤 까먹음"
+],
+"icon": "sun",
+"en": [
+"You eat tangerines",
+"in a hot spring"
+],
+"ja": [
+"温泉で",
+"みかんを食べる"
+],
+"es": [
+"Comes mandarinas",
+"en aguas termales"
+]
+},
+{
+"ko": [
+"엄마표 김밥이",
+"무한 리필됨"
+],
+"icon": "bowl",
+"en": [
+"Mom's home cooking",
+"has unlimited refills"
+],
+"ja": [
+"母の手料理が",
+"おかわり無限"
+],
+"es": [
+"La comida de mamá",
+"es sin límite"
+]
+},
+{
+"ko": [
+"명절이",
+"축제 같음"
+],
+"icon": "star",
+"en": [
+"Every holiday",
+"feels like a festival"
+],
+"ja": [
+"お正月もお盆も",
+"お祭り気分"
+],
+"es": [
+"Cada reunión familiar",
+"es una fiesta"
+]
+},
+{
+"ko": [
+"컵라면이",
+"딱 3분에 익음"
+],
+"icon": "clock",
+"en": [
+"Your cup noodles",
+"are perfect in 3 minutes"
+],
+"ja": [
+"カップ麺が",
+"3分ちょうどで完璧"
+],
+"es": [
+"Tu sopa instantánea",
+"queda en 3 minutos exactos"
+]
+},
+{
+"ko": [
+"경품 응모",
+"1등 당첨"
+],
+"icon": "star",
+"en": [
+"You enter a raffle:",
+"first prize"
+],
+"ja": [
+"懸賞で",
+"1等が当たる"
+],
+"es": [
+"Participas en una rifa:",
+"primer premio"
+]
+},
+{
+"ko": [
+"친구가",
+"비밀 레시피 알려 줌"
+],
+"icon": "bowl",
+"en": [
+"A friend shares",
+"a secret recipe"
+],
+"ja": [
+"友達が",
+"秘伝のレシピを教えてくれる"
+],
+"es": [
+"Te pasan",
+"una receta secreta"
+]
+},
+{
+"ko": [
+"동생이",
+"언니 오빠 최고라 함"
+],
+"icon": "heart",
+"en": [
+"Your little sibling says",
+"you're the best"
+],
+"ja": [
+"下の子に",
+"「最高」と言われる"
+],
+"es": [
+"Tu hermanito dice",
+"que eres lo máximo"
+]
+},
+{
+"ko": [
+"하늘에서",
+"돈벼락 떨어짐"
+],
+"icon": "bill",
+"en": [
+"It rains",
+"money"
+],
+"ja": [
+"空から",
+"お札が降ってくる"
+],
+"es": [
+"Del cielo",
+"llueven billetes"
+]
+},
+{
+"ko": [
+"온 가족이 같이",
+"세계 여행 감"
+],
+"icon": "sun",
+"en": [
+"Your whole family",
+"travels the world"
+],
+"ja": [
+"家族みんなで",
+"世界旅行に行く"
+],
+"es": [
+"Toda la familia",
+"viaja por el mundo"
+]
+},
+{
+"ko": [
+"엄마가 친구들한테",
+"내 자랑함"
+],
+"icon": "house",
+"en": [
+"Mom brags about you",
+"to all her friends"
+],
+"ja": [
+"母が友達に",
+"自慢してくれる"
+],
+"es": [
+"Tu mamá presume de ti",
+"con sus amigas"
+]
+},
+{
+"ko": [
+"비행기 좌석",
+"일등석으로 바뀜"
+],
+"icon": "star",
+"en": [
+"Your seat gets upgraded",
+"to first class"
+],
+"ja": [
+"飛行機の席が",
+"ファーストクラスになる"
+],
+"es": [
+"Tu asiento de avión",
+"pasa a primera clase"
+]
+},
+{
+"ko": [
+"우리 가족 모두",
+"건강함"
+],
+"icon": "house",
+"en": [
+"Your whole family",
+"is healthy"
+],
+"ja": [
+"家族みんな",
+"健康"
+],
+"es": [
+"Toda tu familia",
+"con salud"
+]
+},
+{
+"ko": [
+"체력이",
+"남아돎"
+],
+"icon": "stairs",
+"en": [
+"You have",
+"energy to spare"
+],
+"ja": [
+"体力が",
+"あり余ってる"
+],
+"es": [
+"Te sobra",
+"energía"
+]
+},
+{
+"ko": [
+"연휴가",
+"열흘로 늘어남"
+],
+"icon": "clock",
+"en": [
+"Your holiday break",
+"becomes ten days"
+],
+"ja": [
+"連休が",
+"10日に増える"
+],
+"es": [
+"Tu puente",
+"se alarga a diez días"
+]
+},
+{
+"ko": [
+"내 이름을",
+"제일 다정하게 불러 줌"
+],
+"icon": "heart",
+"en": [
+"Someone says your name",
+"like it's a love song"
+],
+"ja": [
+"名前を",
+"誰よりも優しく呼んでくれる"
+],
+"es": [
+"Alguien dice tu nombre",
+"con todo el cariño"
+]
+},
+{
+"ko": [
+"사슴이",
+"길 안내해 줌"
+],
+"icon": "clover",
+"en": [
+"A deer",
+"shows you the way"
+],
+"ja": [
+"鹿が",
+"道案内してくれる"
+],
+"es": [
+"Un ciervo",
+"te muestra el camino"
+]
+},
+{
+"ko": [
+"거울 볼 때마다",
+"반함"
+],
+"icon": "heart",
+"en": [
+"One look in the mirror",
+"and you're in love"
+],
+"ja": [
+"鏡を見るたび",
+"ほれる"
+],
+"es": [
+"Te miras al espejo",
+"y te enamoras"
+]
+},
+{
+"ko": [
+"친구랑 나랑",
+"동시에 잘됨"
+],
+"icon": "pals",
+"en": [
+"You and your friend",
+"both make it"
+],
+"ja": [
+"友達も自分も",
+"同時にうまくいく"
+],
+"es": [
+"A ti y a tu amistad",
+"les va bien a la vez"
+]
+},
+{
+"ko": [
+"올해가",
+"인생 최고의 해임"
+],
+"icon": "star",
+"en": [
+"This year:",
+"the best of your life"
+],
+"ja": [
+"今年が",
+"人生最高の年"
+],
+"es": [
+"Este año:",
+"el mejor de tu vida"
+]
+},
+{
+"ko": [
+"가족 여행 사진이",
+"액자로 걸림"
+],
+"icon": "house",
+"en": [
+"Your family trip photo",
+"goes up on the wall"
+],
+"ja": [
+"家族旅行の写真が",
+"額に入る"
+],
+"es": [
+"La foto del viaje familiar",
+"termina enmarcada"
+]
+},
+{
+"ko": [
+"눈 오는 날",
+"눈사람이 윙크함"
+],
+"icon": "star",
+"en": [
+"On a snowy day",
+"a snowman winks at you"
+],
+"ja": [
+"雪の日に",
+"雪だるまがウインクする"
+],
+"es": [
+"Un día de nieve",
+"el muñeco te guiña un ojo"
+]
+},
+{
+"ko": [
+"어제보다 오늘이",
+"더 좋음"
+],
+"icon": "sun",
+"en": [
+"Today",
+"beats yesterday"
+],
+"ja": [
+"昨日より今日が",
+"もっといい"
+],
+"es": [
+"Hoy",
+"es mejor que ayer"
+]
+},
+{
+"ko": [
+"매일 밤",
+"잘 자라는 말 들음"
+],
+"icon": "moon",
+"en": [
+"Someone says good night",
+"every night"
+],
+"ja": [
+"毎晩",
+"「おやすみ」と言われる"
+],
+"es": [
+"Cada noche",
+"te desean dulces sueños"
+]
+},
+{
+"ko": [
+"단골 가게 사장님이",
+"이름 외워 주심"
+],
+"icon": "heart",
+"en": [
+"Your favorite café",
+"remembers your name"
+],
+"ja": [
+"行きつけの店の人が",
+"名前を覚えてくれる"
+],
+"es": [
+"En tu café favorito",
+"se saben tu nombre"
+]
+},
+{
+"ko": [
+"네잎클로버가",
+"자꾸 보임"
+],
+"icon": "clover",
+"en": [
+"You keep finding",
+"four-leaf clovers"
+],
+"ja": [
+"四つ葉のクローバーが",
+"何度も見つかる"
+],
+"es": [
+"Encuentras tréboles",
+"de cuatro hojas"
+]
+},
+{
+"ko": [
+"던전 끝에",
+"뷔페 있음"
+],
+"icon": "bowl",
+"en": [
+"At the end of the dungeon:",
+"a buffet"
+],
+"ja": [
+"ダンジョンの奥に",
+"食べ放題がある"
+],
+"es": [
+"Al final de la mazmorra:",
+"un bufé"
+]
+},
+{
+"ko": [
+"자기 전마다",
+"오늘 좋았다고 함"
+],
+"icon": "moon",
+"en": [
+"Every night you say",
+"\"today was good\""
+],
+"ja": [
+"寝る前に毎日",
+"「いい日だった」と言う"
+],
+"es": [
+"Cada noche dices",
+"«hoy fue un buen día»"
+]
+},
+{
+"ko": [
+"고래가",
+"꼬리로 인사함"
+],
+"icon": "star",
+"en": [
+"A whale waves",
+"its tail at you"
+],
+"ja": [
+"クジラが",
+"しっぽであいさつしてくれる"
+],
+"es": [
+"Una ballena",
+"te saluda con la cola"
+]
+},
+{
+"ko": [
+"외운 게",
+"머리에 딱 붙음"
+],
+"icon": "mark",
+"en": [
+"Everything you study",
+"sticks"
+],
+"ja": [
+"覚えたことが",
+"ぴたっと頭に残る"
+],
+"es": [
+"Lo que memorizas",
+"se te queda"
+]
+},
+{
+"ko": [
+"눈이",
+"독수리만큼 좋아짐"
+],
+"icon": "star",
+"en": [
+"You get",
+"eagle eyes"
+],
+"ja": [
+"目が",
+"ワシ並みによくなる"
+],
+"es": [
+"Tienes vista",
+"de águila"
+]
+},
+{
+"ko": [
+"엄마가 해 준 밥이",
+"미슐랭임"
+],
+"icon": "bowl",
+"en": [
+"Mom's cooking",
+"gets a Michelin star"
+],
+"ja": [
+"母のごはんが",
+"ミシュラン級"
+],
+"es": [
+"La comida de mamá",
+"merece estrella Michelin"
+]
+},
+{
+"ko": [
+"편의점에서",
+"민증 보여 달라 함"
+],
+"icon": "idc",
+"en": [
+"The store clerk",
+"asks for your ID"
+],
+"ja": [
+"コンビニで",
+"年齢確認される"
+],
+"es": [
+"En la tienda",
+"te piden identificación"
+]
+},
+{
+"ko": [
+"커피값이",
+"평생 무료임"
+],
+"icon": "coin",
+"en": [
+"Free coffee",
+"for life"
+],
+"ja": [
+"コーヒー代が",
+"一生無料"
+],
+"es": [
+"Café gratis",
+"de por vida"
+]
+},
+{
+"ko": [
+"1년 내내",
+"쌩쌩함"
+],
+"icon": "sun",
+"en": [
+"Full of energy",
+"all year long"
+],
+"ja": [
+"一年中",
+"元気いっぱい"
+],
+"es": [
+"Todo el año",
+"con pila"
+]
+},
+{
+"ko": [
+"이상형이",
+"옆자리에 앉음"
+],
+"icon": "heart",
+"en": [
+"Your type",
+"sits right next to you"
+],
+"ja": [
+"理想の人が",
+"隣の席に座る"
+],
+"es": [
+"Tu tipo ideal",
+"se sienta a tu lado"
+]
+},
+{
+"ko": [
+"만든 영상이",
+"백만 조회 찍음"
+],
+"icon": "star",
+"en": [
+"Your video",
+"hits a million views"
+],
+"ja": [
+"作った動画が",
+"100万回再生される"
+],
+"es": [
+"Tu video",
+"llega al millón de vistas"
+]
+},
+{
+"ko": [
+"바다 앞에서",
+"한 달 살기 함"
+],
+"icon": "sun",
+"en": [
+"You spend a month",
+"by the sea"
+],
+"ja": [
+"海の前で",
+"ひと月暮らす"
+],
+"es": [
+"Vives un mes",
+"frente al mar"
+]
+},
+{
+"ko": [
+"이어폰 줄이",
+"스르륵 풀림"
+],
+"icon": "clover",
+"en": [
+"Your earphones",
+"untangle themselves"
+],
+"ja": [
+"イヤホンのコードが",
+"するっとほどける"
+],
+"es": [
+"Tus audífonos",
+"se desenredan solos"
+]
+},
+{
+"ko": [
+"장바구니",
+"한 번에 다 비움"
+],
+"icon": "coin",
+"en": [
+"Your shopping cart:",
+"all paid in one go"
+],
+"ja": [
+"カートの中身を",
+"一気に全部買う"
+],
+"es": [
+"Tu carrito de compras:",
+"te lo llevas todo"
+]
+},
+{
+"ko": [
+"손편지를",
+"받음"
+],
+"icon": "heart",
+"en": [
+"You get",
+"a handwritten letter"
+],
+"ja": [
+"手書きの手紙を",
+"もらう"
+],
+"es": [
+"Te llega",
+"una carta escrita a mano"
+]
+},
+{
+"ko": [
+"아이디어 하나가",
+"세상을 바꿈"
+],
+"icon": "sun",
+"en": [
+"One idea of yours",
+"changes the world"
+],
+"ja": [
+"ひとつのアイデアが",
+"世界を変える"
+],
+"es": [
+"Una idea tuya",
+"cambia el mundo"
+]
+},
+{
+"ko": [
+"첫 데이트에서",
+"막차 직전까지 웃음"
+],
+"icon": "heart",
+"en": [
+"First date:",
+"you laugh all night"
+],
+"ja": [
+"初デートで",
+"終電まで笑いっぱなし"
+],
+"es": [
+"Primera cita:",
+"risas hasta el último metro"
+]
+},
+{
+"ko": [
+"감 하나 땄는데",
+"꿀단지임"
+],
+"icon": "sun",
+"en": [
+"You pick one persimmon",
+"and it's pure honey"
+],
+"ja": [
+"柿をひとつ取ったら",
+"蜜みたいに甘い"
+],
+"es": [
+"Cortas una fruta",
+"y es pura miel"
+]
+},
+{
+"ko": [
+"내 책이",
+"베스트셀러 됨"
+],
+"icon": "star",
+"en": [
+"Your book",
+"becomes a bestseller"
+],
+"ja": [
+"自分の本が",
+"ベストセラーになる"
+],
+"es": [
+"Tu libro",
+"es un éxito de ventas"
+]
+},
+{
+"ko": [
+"카톡 보내면",
+"1초 만에 답 옴"
+],
+"icon": "clock",
+"en": [
+"You text them:",
+"reply in one second"
+],
+"ja": [
+"送った瞬間",
+"1秒で返信が来る"
+],
+"es": [
+"Mandas un mensaje:",
+"responde en un segundo"
+]
+},
+{
+"ko": [
+"중고로 산 가방에서",
+"행운의 편지 나옴"
+],
+"icon": "clover",
+"en": [
+"A secondhand bag",
+"holds a lucky letter"
+],
+"ja": [
+"古着屋のバッグから",
+"幸運の手紙が出てくる"
+],
+"es": [
+"En un bolso usado",
+"hay una carta de la suerte"
+]
+},
+{
+"ko": [
+"웃다가",
+"복근 생김"
+],
+"icon": "sun",
+"en": [
+"You laugh so much",
+"you get abs"
+],
+"ja": [
+"笑いすぎて",
+"腹筋が割れる"
+],
+"es": [
+"De tanto reír",
+"te salen abdominales"
+]
+},
+{
+"ko": [
+"까치가",
+"좋은 소식 물고 옴"
+],
+"icon": "star",
+"en": [
+"A magpie",
+"brings good news"
+],
+"ja": [
+"小鳥が",
+"いい知らせを運んでくる"
+],
+"es": [
+"Un pájaro",
+"te trae buenas noticias"
+]
+},
+{
+"ko": [
+"우리 집 반찬에",
+"내가 좋아하는 것만"
+],
+"icon": "bowl",
+"en": [
+"Dinner at home:",
+"only your favorites"
+],
+"ja": [
+"うちのおかずが",
+"好きなものだけ"
+],
+"es": [
+"En casa cocinan",
+"solo lo que te gusta"
+]
+},
+{
+"ko": [
+"아빠가",
+"엄마한테 꽃 사 오심"
+],
+"icon": "heart",
+"en": [
+"Dad buys Mom",
+"flowers"
+],
+"ja": [
+"お父さんが",
+"お母さんに花を買ってくる"
+],
+"es": [
+"Tu papá le lleva",
+"flores a tu mamá"
+]
+},
+{
+"ko": [
+"냉장고 열면",
+"맛있는 게 꽉 참"
+],
+"icon": "house",
+"en": [
+"You open the fridge:",
+"full of good stuff"
+],
+"ja": [
+"冷蔵庫を開けると",
+"おいしいものだらけ"
+],
+"es": [
+"Abres el refri",
+"y está lleno de cosas ricas"
+]
+},
+{
+"ko": [
+"웃을 때마다",
+"주변이 심쿵함"
+],
+"icon": "heart",
+"en": [
+"Every time you smile",
+"hearts skip a beat"
+],
+"ja": [
+"笑うたびに",
+"まわりがときめく"
+],
+"es": [
+"Cuando sonríes",
+"se derriten todos"
+]
+},
+{
+"ko": [
+"숙소 창밖이",
+"바다임"
+],
+"icon": "sun",
+"en": [
+"Outside your hotel window:",
+"the ocean"
+],
+"ja": [
+"宿の窓の外が",
+"海"
+],
+"es": [
+"Por la ventana del hotel:",
+"el mar"
+]
+},
+{
+"ko": [
+"동화 속 주인공이",
+"나였음"
+],
+"icon": "star",
+"en": [
+"The fairy tale hero",
+"was you all along"
+],
+"ja": [
+"おとぎ話の主人公が",
+"自分だった"
+],
+"es": [
+"En el cuento de hadas",
+"tú eras protagonista"
+]
+},
+{
+"ko": [
+"평생 갈 친구가",
+"생김"
+],
+"icon": "pals",
+"en": [
+"You make a friend",
+"for life"
+],
+"ja": [
+"一生の友達が",
+"できる"
+],
+"es": [
+"Haces una amistad",
+"para toda la vida"
+]
+},
+{
+"ko": [
+"내가 나를",
+"제일 좋아하게 됨"
+],
+"icon": "heart",
+"en": [
+"Your favorite person",
+"is you"
+],
+"ja": [
+"自分のことを",
+"いちばん好きになる"
+],
+"es": [
+"Tu persona favorita",
+"eres tú"
+]
+},
+{
+"ko": [
+"여든 살에도",
+"같이 떡볶이 먹음"
+],
+"icon": "bowl",
+"en": [
+"At eighty you two",
+"still share noodles"
+],
+"ja": [
+"80歳になっても",
+"一緒にラーメンを食べる"
+],
+"es": [
+"A los ochenta",
+"siguen cenando juntos"
+]
+},
+{
+"ko": [
+"무뚝뚝한 아빠가",
+"사랑한다고 함"
+],
+"icon": "heart",
+"en": [
+"Your quiet dad says",
+"\"I love you\""
+],
+"ja": [
+"無口な父が",
+"「大好きだ」と言う"
+],
+"es": [
+"Tu papá, tan serio,",
+"te dice «te quiero»"
+]
+},
+{
+"ko": [
+"한 번에",
+"합격"
+],
+"icon": "mark",
+"en": [
+"First try:",
+"passed"
+],
+"ja": [
+"一発",
+"合格"
+],
+"es": [
+"A la primera",
+"apruebas"
+]
+},
+{
+"ko": [
+"친구들이랑",
+"옆집에 삶"
+],
+"icon": "house",
+"en": [
+"Your best friends",
+"live next door"
+],
+"ja": [
+"友達と",
+"お隣さんになる"
+],
+"es": [
+"Tus mejores amigos",
+"viven al lado"
+]
+},
+{
+"ko": [
+"나비가",
+"어깨에 앉음"
+],
+"icon": "clover",
+"en": [
+"A butterfly lands",
+"on your shoulder"
+],
+"ja": [
+"蝶が",
+"肩にとまる"
+],
+"es": [
+"Una mariposa",
+"se posa en tu hombro"
+]
+},
+{
+"ko": [
+"온 가족이",
+"오래오래 함께함"
+],
+"icon": "house",
+"en": [
+"Your whole family",
+"has many years together"
+],
+"ja": [
+"家族みんなで",
+"ずっと一緒に過ごす"
+],
+"es": [
+"Toda la familia",
+"junta por muchos años"
+]
+},
+{
+"ko": [
+"친구 덕분에",
+"인생 영화 만남"
+],
+"icon": "star",
+"en": [
+"A friend shows you",
+"your new favorite movie"
+],
+"ja": [
+"友達のおかげで",
+"人生の一本に出会う"
+],
+"es": [
+"Te recomiendan",
+"la película de tu vida"
+]
+},
+{
+"ko": [
+"여름휴가가",
+"한 달임"
+],
+"icon": "sun",
+"en": [
+"Summer vacation:",
+"one whole month"
+],
+"ja": [
+"夏休みが",
+"まるまる1か月"
+],
+"es": [
+"Vacaciones de verano:",
+"un mes entero"
+]
+},
+{
+"ko": [
+"돈이",
+"나를 따라다님"
+],
+"icon": "coin",
+"en": [
+"Money",
+"follows you around"
+],
+"ja": [
+"お金が",
+"ついてくる"
+],
+"es": [
+"El dinero",
+"te sigue a todas partes"
+]
+},
+{
+"ko": [
+"퀴즈 대회 나가서",
+"우승함"
+],
+"icon": "star",
+"en": [
+"You enter a quiz show",
+"and win"
+],
+"ja": [
+"クイズ大会に出て",
+"優勝"
+],
+"es": [
+"Vas a un concurso",
+"y ganas"
+]
+},
+{
+"ko": [
+"아빠가",
+"운전해서 데리러 오심"
+],
+"icon": "heart",
+"en": [
+"Dad drives over",
+"to pick you up"
+],
+"ja": [
+"父が",
+"車で迎えに来てくれる"
+],
+"es": [
+"Tu papá",
+"pasa por ti en el auto"
+]
+},
+{
+"ko": [
+"꾸준히 한 게",
+"빛을 냄"
+],
+"icon": "sun",
+"en": [
+"What you kept doing",
+"starts to shine"
+],
+"ja": [
+"続けてきたことが",
+"輝きだす"
+],
+"es": [
+"Tu constancia",
+"empieza a brillar"
+]
+},
+{
+"ko": [
+"운전면허",
+"만점으로 붙음"
+],
+"icon": "mark",
+"en": [
+"Driving test:",
+"perfect score"
+],
+"ja": [
+"運転免許",
+"満点合格"
+],
+"es": [
+"Examen de manejo:",
+"puntaje perfecto"
+]
+},
+{
+"ko": [
+"최애가",
+"내 이름 불러 줌"
+],
+"icon": "heart",
+"en": [
+"Your favorite star",
+"says your name"
+],
+"ja": [
+"推しが",
+"名前を呼んでくれる"
+],
+"es": [
+"Tu artista favorito",
+"dice tu nombre"
+]
+},
+{
+"ko": [
+"좋아하는 드라마",
+"시즌 2 확정됨"
+],
+"icon": "star",
+"en": [
+"Your favorite show:",
+"season 2 confirmed"
+],
+"ja": [
+"好きなドラマの",
+"シーズン2が決定"
+],
+"es": [
+"Tu serie favorita:",
+"confirman la temporada 2"
+]
+},
+{
+"ko": [
+"주운 동전이",
+"알고 보니 보물임"
+],
+"icon": "coin",
+"en": [
+"The coin you found",
+"is a rare treasure"
+],
+"ja": [
+"拾ったコインが",
+"実はお宝"
+],
+"es": [
+"La moneda que hallaste",
+"vale una fortuna"
+]
+},
+{
+"ko": [
+"마지막 페이지가",
+"해피 엔딩임"
+],
+"icon": "star",
+"en": [
+"The last page",
+"is a happy ending"
+],
+"ja": [
+"最後のページが",
+"ハッピーエンド"
+],
+"es": [
+"La última página",
+"es un final feliz"
+]
+},
+{
+"ko": [
+"삼겹살이",
+"딱 노릇하게 구워짐"
+],
+"icon": "mark",
+"en": [
+"Your barbecue",
+"is grilled just right"
+],
+"ja": [
+"焼き肉が",
+"絶妙な焼き加減"
+],
+"es": [
+"Tu carne asada",
+"queda en su punto"
+]
+},
+{
+"ko": [
+"빨래가",
+"햇볕 냄새 남"
+],
+"icon": "sun",
+"en": [
+"Your laundry",
+"smells like sunshine"
+],
+"ja": [
+"洗濯物が",
+"お日さまのにおい"
+],
+"es": [
+"Tu ropa limpia",
+"huele a sol"
+]
+},
+{
+"ko": [
+"산타가",
+"봄에도 다녀감"
+],
+"icon": "star",
+"en": [
+"Santa",
+"drops by in spring too"
+],
+"ja": [
+"サンタが",
+"春にも来る"
+],
+"es": [
+"Papá Noel",
+"también pasa en primavera"
+]
+},
+{
+"ko": [
+"가족사진에서",
+"다 활짝 웃음"
+],
+"icon": "house",
+"en": [
+"In the family photo",
+"everyone is beaming"
+],
+"ja": [
+"家族写真で",
+"みんな満面の笑み"
+],
+"es": [
+"En la foto familiar",
+"todos sonríen"
+]
+},
+{
+"ko": [
+"상 받으러",
+"다니느라 바쁨"
+],
+"icon": "star",
+"en": [
+"So many awards,",
+"so little time"
+],
+"ja": [
+"賞をもらうのに",
+"大忙し"
+],
+"es": [
+"Tantos premios",
+"que no te da tiempo"
+]
+},
+{
+"ko": [
+"피부가",
+"혼자 빛남"
+],
+"icon": "sun",
+"en": [
+"Your skin",
+"glows on its own"
+],
+"ja": [
+"肌が",
+"勝手に輝く"
+],
+"es": [
+"Tu piel",
+"brilla sola"
+]
+},
+{
+"ko": [
+"우연이",
+"전부 좋은 쪽임"
+],
+"icon": "clover",
+"en": [
+"Every coincidence",
+"goes your way"
+],
+"ja": [
+"偶然が",
+"全部いいほうに転ぶ"
+],
+"es": [
+"Cada casualidad",
+"juega a tu favor"
+]
+},
+{
+"ko": [
+"내 첫사랑이",
+"나도 첫사랑이라 함"
+],
+"icon": "heart",
+"en": [
+"Your first love says",
+"you were theirs too"
+],
+"ja": [
+"初恋の人に",
+"「私も初恋」と言われる"
+],
+"es": [
+"Tu primer amor dice",
+"que también fuiste el suyo"
+]
+},
+{
+"ko": [
+"눕자마자",
+"꿀잠 잠"
+],
+"icon": "moon",
+"en": [
+"Head hits the pillow:",
+"instant sweet sleep"
+],
+"ja": [
+"横になったら",
+"すぐ熟睡"
+],
+"es": [
+"Te acuestas",
+"y duermes delicioso"
+]
+},
+{
+"ko": [
+"평생 갈 사랑을",
+"만남"
+],
+"icon": "heart",
+"en": [
+"You meet",
+"the love of your life"
+],
+"ja": [
+"一生の恋に",
+"出会う"
+],
+"es": [
+"Conoces",
+"al amor de tu vida"
+]
+},
+{
+"ko": [
+"가고 싶던 곳에",
+"진짜로 감"
+],
+"icon": "moon",
+"en": [
+"That place you dreamed of:",
+"you're there"
+],
+"ja": [
+"行きたかった場所に",
+"本当に行ける"
+],
+"es": [
+"Al lugar que querías",
+"vas de verdad"
+]
+},
+{
+"ko": [
+"인생에서",
+"제일 많이 웃음"
+],
+"icon": "sun",
+"en": [
+"The most laughs",
+"you've ever had"
+],
+"ja": [
+"人生で",
+"いちばん笑う"
+],
+"es": [
+"Te ríes más",
+"que nunca"
+]
+},
+{
+"ko": [
+"마음이",
+"부자가 됨"
+],
+"icon": "heart",
+"en": [
+"Your heart",
+"gets rich"
+],
+"ja": [
+"心が",
+"お金持ちになる"
+],
+"es": [
+"Tu corazón",
+"se hace millonario"
+]
+},
+{
+"ko": [
+"할인 마지막 날에",
+"딱 맞춰 삼"
+],
+"icon": "clock",
+"en": [
+"Last day of the sale:",
+"you made it"
+],
+"ja": [
+"セール最終日に",
+"すべり込みで買える"
+],
+"es": [
+"Último día de rebajas:",
+"llegas justo a tiempo"
+]
+},
+{
+"ko": [
+"머리카락에서",
+"윤기가 흐름"
+],
+"icon": "star",
+"en": [
+"Your hair",
+"shines like silk"
+],
+"ja": [
+"髪に",
+"つやが出る"
+],
+"es": [
+"Tu pelo",
+"brilla como seda"
+]
+},
+{
+"ko": [
+"망설이던 일이",
+"최고의 선택이 됨"
+],
+"icon": "mark",
+"en": [
+"The thing you hesitated on",
+"was your best choice"
+],
+"ja": [
+"迷っていたことが",
+"最高の選択になる"
+],
+"es": [
+"Lo que dudabas hacer",
+"es tu mejor decisión"
+]
+},
+{
+"ko": [
+"내 생일을",
+"다들 기억함"
+],
+"icon": "star",
+"en": [
+"Everyone remembers",
+"your birthday"
+],
+"ja": [
+"誕生日を",
+"みんなが覚えてる"
+],
+"es": [
+"Todos se acuerdan",
+"de tu cumpleaños"
+]
+},
+{
+"ko": [
+"커피 첫 모금이",
+"늘 완벽함"
+],
+"icon": "bowl",
+"en": [
+"The first sip of coffee:",
+"always perfect"
+],
+"ja": [
+"コーヒーのひと口目が",
+"いつも完璧"
+],
+"es": [
+"El primer sorbo de café:",
+"siempre perfecto"
+]
+},
+{
+"ko": [
+"물고기가",
+"하트 모양으로 헤엄침"
+],
+"icon": "heart",
+"en": [
+"Fish swim",
+"in a heart shape"
+],
+"ja": [
+"魚が",
+"ハートの形に泳ぐ"
+],
+"es": [
+"Los peces nadan",
+"en forma de corazón"
+]
+},
+{
+"ko": [
+"양말이",
+"짝이 다 맞음"
+],
+"icon": "pals",
+"en": [
+"All your socks",
+"have their match"
+],
+"ja": [
+"靴下が",
+"全部そろう"
+],
+"es": [
+"Todos tus calcetines",
+"tienen pareja"
+]
+},
+{
+"ko": [
+"셔츠가",
+"다림질한 듯 펴짐"
+],
+"icon": "star",
+"en": [
+"Your shirt",
+"irons itself"
+],
+"ja": [
+"シャツが",
+"アイロンいらず"
+],
+"es": [
+"Tu camisa",
+"se plancha sola"
+]
+},
+{
+"ko": [
+"탕수육이",
+"대자로 바뀌어 나옴"
+],
+"icon": "bowl",
+"en": [
+"You order a small:",
+"a large arrives"
+],
+"ja": [
+"小盛りを頼んだら",
+"大盛りが来る"
+],
+"es": [
+"Pides porción chica",
+"y llega la grande"
+]
+},
+{
+"ko": [
+"열기구 타고",
+"구름 위 산책함"
+],
+"icon": "sun",
+"en": [
+"You stroll above the clouds",
+"in a hot-air balloon"
+],
+"ja": [
+"気球に乗って",
+"雲の上を散歩する"
+],
+"es": [
+"Paseas en globo",
+"sobre las nubes"
+]
+},
+{
+"ko": [
+"아이스크림",
+"1+1 걸림"
+],
+"icon": "star",
+"en": [
+"Ice cream:",
+"buy one, get one free"
+],
+"ja": [
+"アイスの棒が",
+"当たり"
+],
+"es": [
+"Helado:",
+"dos por uno"
+]
+},
+{
+"ko": [
+"바람이",
+"딱 좋게 붊"
+],
+"icon": "clover",
+"en": [
+"The breeze",
+"is just right"
+],
+"ja": [
+"風が",
+"ちょうどいい"
+],
+"es": [
+"La brisa",
+"está perfecta"
+]
+},
+{
+"ko": [
+"용돈 봉투가",
+"두툼함"
+],
+"icon": "bill",
+"en": [
+"The gift envelope",
+"is nice and thick"
+],
+"ja": [
+"おこづかいの封筒が",
+"分厚い"
+],
+"es": [
+"El sobre de regalo",
+"viene bien gordito"
+]
+},
+{
+"ko": [
+"찍은 게",
+"다 맞음"
+],
+"icon": "mark",
+"en": [
+"You guessed on the test:",
+"all correct"
+],
+"ja": [
+"勘で書いた答えが",
+"全部正解"
+],
+"es": [
+"Respondes al azar:",
+"todas correctas"
+]
+},
+{
+"ko": [
+"기차 창가 자리",
+"당첨"
+],
+"icon": "clover",
+"en": [
+"Train ride:",
+"you get the window seat"
+],
+"ja": [
+"電車の窓側の席",
+"ゲット"
+],
+"es": [
+"En el tren te toca",
+"ventanilla"
+]
+},
+{
+"ko": [
+"파인애플이",
+"피자랑 화해함"
+],
+"icon": "pals",
+"en": [
+"Pineapple and pizza",
+"finally make up"
+],
+"ja": [
+"パイナップルとピザが",
+"仲直りする"
+],
+"es": [
+"La piña y la pizza",
+"hacen las paces"
+]
+},
+{
+"ko": [
+"둘이 고른 메뉴가",
+"항상 똑같음"
+],
+"icon": "bowl",
+"en": [
+"You two always order",
+"the same thing"
+],
+"ja": [
+"ふたりが選ぶメニューが",
+"いつも同じ"
+],
+"es": [
+"Los dos piden siempre",
+"lo mismo"
+]
+},
+{
+"ko": [
+"달리기가",
+"재밌어짐"
+],
+"icon": "stairs",
+"en": [
+"Running",
+"becomes fun"
+],
+"ja": [
+"走るのが",
+"楽しくなる"
+],
+"es": [
+"Correr",
+"te empieza a gustar"
+]
+},
+{
+"ko": [
+"달님이",
+"소원 접수함"
+],
+"icon": "moon",
+"en": [
+"The moon",
+"received your wish"
+],
+"ja": [
+"お月さまが",
+"願いを受け付けました"
+],
+"es": [
+"La luna",
+"recibió tu deseo"
+]
+},
+{
+"ko": [
+"프러포즈가",
+"영화 같음"
+],
+"icon": "star",
+"en": [
+"The proposal",
+"is like a movie"
+],
+"ja": [
+"プロポーズが",
+"映画みたい"
+],
+"es": [
+"La propuesta de matrimonio",
+"es de película"
+]
+},
+{
+"ko": [
+"펭귄이",
+"악수 청함"
+],
+"icon": "pals",
+"en": [
+"A penguin",
+"offers a handshake"
+],
+"ja": [
+"ペンギンが",
+"握手を求めてくる"
+],
+"es": [
+"Un pingüino",
+"te da la mano"
+]
+},
+{
+"ko": [
+"웃는 얼굴이",
+"더 예뻐짐"
+],
+"icon": "sun",
+"en": [
+"Your smile",
+"gets even prettier"
+],
+"ja": [
+"笑顔が",
+"もっとすてきになる"
+],
+"es": [
+"Tu sonrisa",
+"es aún más linda"
+]
+},
+{
+"ko": [
+"조카가",
+"나를 제일 좋아함"
+],
+"icon": "heart",
+"en": [
+"Your niece",
+"likes you best"
+],
+"ja": [
+"めいっ子が",
+"いちばんなついてる"
+],
+"es": [
+"Tus sobrinos",
+"te prefieren a ti"
+]
+},
+{
+"ko": [
+"김밥 꼬다리를",
+"양보받음"
+],
+"icon": "bowl",
+"en": [
+"They save you",
+"the best bite"
+],
+"ja": [
+"いちばんおいしい端っこを",
+"ゆずってもらえる"
+],
+"es": [
+"Te guardan",
+"el mejor bocado"
+]
+},
+{
+"ko": [
+"올해 빈 소원",
+"전부 이루어짐"
+],
+"icon": "star",
+"en": [
+"This year's wishes",
+"all come true"
+],
+"ja": [
+"今年の願いごとが",
+"全部かなう"
+],
+"es": [
+"Todos tus deseos del año",
+"se cumplen"
+]
+},
+{
+"ko": [
+"친구가",
+"밥 사 줌"
+],
+"icon": "bowl",
+"en": [
+"Your friend",
+"treats you to lunch"
+],
+"ja": [
+"友達が",
+"ごはんをおごってくれる"
+],
+"es": [
+"Hoy la comida",
+"la paga tu amigo"
+]
+},
+{
+"ko": [
+"화분이",
+"꽃을 피움"
+],
+"icon": "clover",
+"en": [
+"Your houseplant",
+"blooms"
+],
+"ja": [
+"鉢植えが",
+"花を咲かせる"
+],
+"es": [
+"Tu maceta",
+"da flores"
+]
+},
+{
+"ko": [
+"행복",
+"평생 구독됨"
+],
+"icon": "heart",
+"en": [
+"Happiness:",
+"lifetime subscription"
+],
+"ja": [
+"幸せ",
+"一生分サブスク済み"
+],
+"es": [
+"Felicidad:",
+"suscripción de por vida"
+]
+},
+{
+"ko": [
+"목소리가",
+"꿀이 됨"
+],
+"icon": "star",
+"en": [
+"Your voice",
+"turns to honey"
+],
+"ja": [
+"声が",
+"はちみつみたいに甘くなる"
+],
+"es": [
+"Tu voz",
+"es pura miel"
+]
+},
+{
+"ko": [
+"가격표에 붙은 0이",
+"하나 빠져 있음"
+],
+"icon": "coin",
+"en": [
+"The price tag",
+"lost a zero"
+],
+"ja": [
+"値札の0が",
+"ひとつ減ってる"
+],
+"es": [
+"Al precio",
+"le falta un cero"
+]
+},
+{
+"ko": [
+"설렘",
+"1년 이용권 당첨"
+],
+"icon": "heart",
+"en": [
+"Butterflies:",
+"you win a one-year pass"
+],
+"ja": [
+"ときめき",
+"1年分が当たる"
+],
+"es": [
+"Mariposas en el estómago:",
+"pase de un año"
+]
+},
+{
+"ko": [
+"카페 쿠폰",
+"열 칸 다 채움"
+],
+"icon": "star",
+"en": [
+"Coffee stamp card:",
+"full"
+],
+"ja": [
+"カフェのスタンプカード",
+"全部たまる"
+],
+"es": [
+"Tarjeta del café:",
+"llena de sellos"
+]
+},
+{
+"ko": [
+"꿈에서 본 집에",
+"진짜로 삶"
+],
+"icon": "house",
+"en": [
+"The house in your dreams",
+"is where you live"
+],
+"ja": [
+"夢で見た家に",
+"本当に住む"
+],
+"es": [
+"La casa que soñaste",
+"ya es tu casa"
+]
+},
+{
+"ko": [
+"사인 연습",
+"해 둬야 함"
+],
+"icon": "star",
+"en": [
+"Better start practicing",
+"your autograph"
+],
+"ja": [
+"サインの練習",
+"しておいたほうがいい"
+],
+"es": [
+"Ve practicando",
+"tu autógrafo"
+]
+},
+{
+"ko": [
+"기지개 켰는데",
+"키가 큼"
+],
+"icon": "stairs",
+"en": [
+"You stretch",
+"and get taller"
+],
+"ja": [
+"伸びをしたら",
+"背が伸びた"
+],
+"es": [
+"Te estiras",
+"y creces"
+]
+},
+{
+"ko": [
+"타임머신 탔는데",
+"지금이 제일 좋음"
+],
+"icon": "clock",
+"en": [
+"You took a time machine:",
+"now is the best"
+],
+"ja": [
+"タイムマシンに乗ったけど",
+"今がいちばんいい"
+],
+"es": [
+"Viajas en el tiempo:",
+"el ahora es lo mejor"
+]
+},
+{
+"ko": [
+"리모컨이",
+"손 닿는 데 있음"
+],
+"icon": "house",
+"en": [
+"The remote",
+"is right within reach"
+],
+"ja": [
+"リモコンが",
+"手の届くところにある"
+],
+"es": [
+"El control remoto",
+"está a la mano"
+]
+},
+{
+"ko": [
+"고백하려는데",
+"먼저 고백받음"
+],
+"icon": "heart",
+"en": [
+"You're about to confess",
+"but they beat you to it"
+],
+"ja": [
+"告白しようとしたら",
+"先に告白された"
+],
+"es": [
+"Ibas a declararte",
+"y se te adelantan"
+]
+},
+{
+"ko": [
+"김치전이",
+"바삭하게 뒤집힘"
+],
+"icon": "mark",
+"en": [
+"Your pancake flip:",
+"perfect landing"
+],
+"ja": [
+"お好み焼きが",
+"きれいにひっくり返る"
+],
+"es": [
+"Volteas el panqueque:",
+"aterrizaje perfecto"
+]
+},
+{
+"ko": [
+"지갑이",
+"두꺼워서 안 접힘"
+],
+"icon": "bill",
+"en": [
+"Your wallet is too full",
+"to fold"
+],
+"ja": [
+"財布が厚すぎて",
+"閉まらない"
+],
+"es": [
+"Tu billetera no cierra",
+"de tan llena"
+]
+},
+{
+"ko": [
+"하는 일마다",
+"술술 풀림"
+],
+"icon": "clover",
+"en": [
+"Everything you do",
+"goes smoothly"
+],
+"ja": [
+"やることが",
+"すいすい進む"
+],
+"es": [
+"Todo lo que haces",
+"fluye"
+]
+},
+{
+"ko": [
+"내 속도가",
+"딱 맞는 속도임"
+],
+"icon": "clock",
+"en": [
+"Your pace",
+"is the right pace"
+],
+"ja": [
+"自分のペースが",
+"ちょうどいいペース"
+],
+"es": [
+"Tu ritmo",
+"es el ritmo correcto"
+]
+},
+{
+"ko": [
+"어린 시절 옷이",
+"다시 어울림"
+],
+"icon": "idc",
+"en": [
+"Clothes from your youth",
+"suit you again"
+],
+"ja": [
+"昔の服が",
+"また似合う"
+],
+"es": [
+"Tu ropa de antes",
+"te vuelve a quedar"
+]
+},
+{
+"ko": [
+"인복",
+"터짐"
+],
+"icon": "heart",
+"en": [
+"Good people",
+"all around you"
+],
+"ja": [
+"まわりの人に",
+"とにかく恵まれる"
+],
+"es": [
+"Gente buena",
+"por todos lados"
+]
+},
+{
+"ko": [
+"스승님이",
+"나한테 배우러 오심"
+],
+"icon": "star",
+"en": [
+"Your teacher",
+"comes to learn from you"
+],
+"ja": [
+"先生が",
+"自分に習いに来る"
+],
+"es": [
+"Tu maestro",
+"viene a aprender de ti"
+]
+},
+{
+"ko": [
+"내 일에 나보다",
+"더 기뻐해 줌"
+],
+"icon": "pals",
+"en": [
+"Someone is happier",
+"about your win than you are"
+],
+"ja": [
+"自分のことのように",
+"喜んでくれる人がいる"
+],
+"es": [
+"Alguien celebra tus logros",
+"más que tú"
+]
+},
+{
+"ko": [
+"박수 소리가",
+"나를 따라다님"
+],
+"icon": "star",
+"en": [
+"Applause",
+"follows you everywhere"
+],
+"ja": [
+"拍手が",
+"ついてくる"
+],
+"es": [
+"Los aplausos",
+"te siguen"
+]
+},
+{
+"ko": [
+"드래곤 타고",
+"하늘 한 바퀴 돎"
+],
+"icon": "sun",
+"en": [
+"You ride a dragon",
+"around the sky"
+],
+"ja": [
+"ドラゴンに乗って",
+"空をひとまわり"
+],
+"es": [
+"Das una vuelta por el cielo",
+"en dragón"
+]
+},
+{
+"ko": [
+"먹고 싶은 거",
+"다 시켜 먹음"
+],
+"icon": "bowl",
+"en": [
+"Whatever you crave",
+"you order it all"
+],
+"ja": [
+"食べたいもの",
+"全部頼める"
+],
+"es": [
+"Se te antoja todo",
+"y lo pides todo"
+]
+},
+{
+"ko": [
+"부모님 결혼사진을",
+"다시 찍어 드림"
+],
+"icon": "star",
+"en": [
+"You give your parents",
+"a new wedding photo"
+],
+"ja": [
+"両親の結婚写真を",
+"撮り直してあげる"
+],
+"es": [
+"Les regalas a tus padres",
+"otra foto de boda"
+]
+},
+{
+"ko": [
+"식탁에",
+"웃음소리가 가득함"
+],
+"icon": "bowl",
+"en": [
+"Your dinner table",
+"is full of laughter"
+],
+"ja": [
+"食卓が",
+"笑い声でいっぱい"
+],
+"es": [
+"Tu mesa",
+"se llena de risas"
+]
+},
+{
+"ko": [
+"소원을",
+"세 개 더 빌게 됨"
+],
+"icon": "star",
+"en": [
+"You get",
+"three more wishes"
+],
+"ja": [
+"願いごとが",
+"あと3つ増える"
+],
+"es": [
+"Te dan",
+"tres deseos más"
+]
+},
+{
+"ko": [
+"여행지에서",
+"단골집 생김"
+],
+"icon": "bowl",
+"en": [
+"On your trip you find",
+"a new favorite spot"
+],
+"ja": [
+"旅先に",
+"行きつけの店ができる"
+],
+"es": [
+"En tu viaje encuentras",
+"tu lugar de siempre"
+]
+},
+{
+"ko": [
+"하늘 볼 때마다",
+"무지개색임"
+],
+"icon": "sun",
+"en": [
+"Every time you look up:",
+"rainbow skies"
+],
+"ja": [
+"空を見るたび",
+"虹色"
+],
+"es": [
+"Cada vez que miras el cielo",
+"hay arcoíris"
+]
+},
+{
+"ko": [
+"낮잠 잤는데",
+"딱 개운함"
+],
+"icon": "moon",
+"en": [
+"Your nap",
+"was the perfect length"
+],
+"ja": [
+"昼寝して",
+"すっきり目が覚める"
+],
+"es": [
+"Tu siesta",
+"dura justo lo ideal"
+]
+},
+{
+"ko": [
+"와이파이가",
+"어디서나 빵빵함"
+],
+"icon": "star",
+"en": [
+"Full Wi-Fi",
+"everywhere you go"
+],
+"ja": [
+"Wi-Fiが",
+"どこでもバリバリ"
+],
+"es": [
+"El wifi",
+"vuela en todas partes"
+]
+},
+{
+"ko": [
+"귤 까서",
+"입에 넣어 줌"
+],
+"icon": "sun",
+"en": [
+"Someone peels a tangerine",
+"and feeds you a slice"
+],
+"ja": [
+"みかんをむいて",
+"食べさせてくれる"
+],
+"es": [
+"Te pelan una mandarina",
+"y te dan un gajo"
+]
+},
+{
+"ko": [
+"눈빛이",
+"초롱초롱해짐"
+],
+"icon": "star",
+"en": [
+"Your eyes",
+"sparkle"
+],
+"ja": [
+"目が",
+"きらきらしてくる"
+],
+"es": [
+"Tus ojos",
+"brillan"
+]
+},
+{
+"ko": [
+"줄넘기를",
+"백 번 연속 함"
+],
+"icon": "stairs",
+"en": [
+"Jump rope:",
+"100 in a row"
+],
+"ja": [
+"縄跳び",
+"100回連続で跳べる"
+],
+"es": [
+"Saltas la cuerda:",
+"cien seguidas"
+]
+},
+{
+"ko": [
+"전설의 검이",
+"손에 착 감김"
+],
+"icon": "star",
+"en": [
+"The legendary sword",
+"fits your hand"
+],
+"ja": [
+"伝説の剣が",
+"手になじむ"
+],
+"es": [
+"La espada legendaria",
+"te queda perfecta"
+]
+},
+{
+"ko": [
+"버스가",
+"딱 맞춰 옴"
+],
+"icon": "clock",
+"en": [
+"The bus arrives",
+"right on time for you"
+],
+"ja": [
+"バスが",
+"ちょうど来る"
+],
+"es": [
+"El autobús",
+"llega justo contigo"
+]
+},
+{
+"ko": [
+"오래된 주머니에서",
+"상품권 나옴"
+],
+"icon": "bill",
+"en": [
+"An old pocket hides",
+"a gift card"
+],
+"ja": [
+"古い上着のポケットから",
+"商品券が出てくる"
+],
+"es": [
+"En un bolsillo viejo",
+"hay una tarjeta de regalo"
+]
+},
+{
+"ko": [
+"가는 곳마다",
+"내 편이 생김"
+],
+"icon": "pals",
+"en": [
+"Wherever you go",
+"someone's on your side"
+],
+"ja": [
+"どこへ行っても",
+"味方ができる"
+],
+"es": [
+"A donde vayas",
+"alguien está de tu lado"
+]
+},
+{
+"ko": [
+"빙수가",
+"산처럼 쌓여 나옴"
+],
+"icon": "star",
+"en": [
+"Your shaved ice",
+"is a mountain"
+],
+"ja": [
+"かき氷が",
+"山盛りで出てくる"
+],
+"es": [
+"Tu raspado",
+"llega como una montaña"
+]
+},
+{
+"ko": [
+"오늘의 운세가",
+"평생 유효함"
+],
+"icon": "clover",
+"en": [
+"Today's fortune",
+"never expires"
+],
+"ja": [
+"今日の運勢が",
+"一生有効"
+],
+"es": [
+"La suerte de hoy",
+"no caduca"
+]
+},
+{
+"ko": [
+"할머니가",
+"용돈 쥐여 주심"
+],
+"icon": "bill",
+"en": [
+"Grandma slips you",
+"some cash"
+],
+"ja": [
+"おばあちゃんが",
+"おこづかいをくれる"
+],
+"es": [
+"Tu abuela",
+"te da dinerito"
+]
+},
+{
+"ko": [
+"땀 흘리고 나면",
+"날아갈 것 같음"
+],
+"icon": "sun",
+"en": [
+"After a good sweat",
+"you feel like flying"
+],
+"ja": [
+"汗をかいたあと",
+"飛べそうなくらい軽い"
+],
+"es": [
+"Después de sudar",
+"sientes que vuelas"
+]
+},
+{
+"ko": [
+"소파가",
+"나를 꼭 안아 줌"
+],
+"icon": "house",
+"en": [
+"Your sofa",
+"hugs you back"
+],
+"ja": [
+"ソファが",
+"ぎゅっと抱きしめてくれる"
+],
+"es": [
+"Tu sofá",
+"te abraza"
+]
+},
+{
+"ko": [
+"사랑받는 게",
+"티가 남"
+],
+"icon": "heart",
+"en": [
+"You're loved",
+"and it shows"
+],
+"ja": [
+"愛されてるのが",
+"顔に出る"
+],
+"es": [
+"Te quieren",
+"y se te nota"
+]
+},
+{
+"ko": [
+"유니콘이",
+"버스 정류장에 옴"
+],
+"icon": "clover",
+"en": [
+"A unicorn",
+"shows up at the bus stop"
+],
+"ja": [
+"ユニコーンが",
+"バス停に来る"
+],
+"es": [
+"Un unicornio",
+"llega a la parada"
+]
+},
+{
+"ko": [
+"친구들이랑",
+"여행 감"
+],
+"icon": "sun",
+"en": [
+"You and your friends",
+"take that trip"
+],
+"ja": [
+"友達と",
+"旅行に行く"
+],
+"es": [
+"Con tus amigos",
+"te vas de viaje"
+]
+},
+{
+"ko": [
+"면접관이",
+"내 팬이 됨"
+],
+"icon": "heart",
+"en": [
+"Your interviewer",
+"becomes your fan"
+],
+"ja": [
+"面接官が",
+"自分のファンになる"
+],
+"es": [
+"En la entrevista",
+"se enamoran de tu talento"
+]
+},
+{
+"ko": [
+"앵무새가",
+"칭찬만 배움"
+],
+"icon": "pals",
+"en": [
+"Your parrot only learns",
+"compliments"
+],
+"ja": [
+"オウムが",
+"ほめ言葉だけ覚える"
+],
+"es": [
+"Tu loro solo aprende",
+"halagos"
+]
+},
+{
+"ko": [
+"뉴스에",
+"좋은 일로 나옴"
+],
+"icon": "star",
+"en": [
+"You're on the news",
+"for something good"
+],
+"ja": [
+"ニュースに",
+"いいことで出る"
+],
+"es": [
+"Sales en las noticias",
+"por algo bueno"
+]
+},
+{
+"ko": [
+"골목 끝에서",
+"숨은 맛집 찾음"
+],
+"icon": "clover",
+"en": [
+"Down a side street:",
+"a hidden gem"
+],
+"ja": [
+"路地の奥で",
+"隠れた名店を見つける"
+],
+"es": [
+"Al fondo del callejón",
+"hay un restaurante secreto"
+]
+},
+{
+"ko": [
+"성공",
+"도장 쾅"
+],
+"icon": "mark",
+"en": [
+"Success:",
+"stamped and approved"
+],
+"ja": [
+"成功",
+"ハンコ押しました"
+],
+"es": [
+"Éxito:",
+"sellado y aprobado"
+]
+},
+{
+"ko": [
+"사막에서",
+"별 이불 덮고 잠"
+],
+"icon": "moon",
+"en": [
+"In the desert you sleep",
+"under a blanket of stars"
+],
+"ja": [
+"砂漠で",
+"星の布団で眠る"
+],
+"es": [
+"Duermes en el desierto",
+"bajo un manto de estrellas"
+]
+},
+{
+"ko": [
+"첫 도전이",
+"신기록임"
+],
+"icon": "star",
+"en": [
+"Your first attempt",
+"sets a new record"
+],
+"ja": [
+"初挑戦が",
+"新記録"
+],
+"es": [
+"Tu primer intento",
+"es un récord"
+]
+},
+{
+"ko": [
+"손대는 것마다",
+"금이 됨"
+],
+"icon": "coin",
+"en": [
+"Everything you touch",
+"turns to gold"
+],
+"ja": [
+"触れるものが",
+"全部金になる"
+],
+"es": [
+"Todo lo que tocas",
+"se vuelve oro"
+]
+},
+{
+"ko": [
+"대박",
+"당신이 바라는 바로 그것"
+],
+"icon": "jack",
+"en": [
+"JACKPOT",
+"Exactly what you wish for"
+],
+"ja": [
+"大吉",
+"あなたの願い、そのもの"
+],
+"es": [
+"¡PREMIO MAYOR!",
+"Justo eso que deseas"
+]
+},
+{
+"ko": [
+"새 신발이",
+"첫날부터 편함"
+],
+"icon": "stairs",
+"en": [
+"New shoes:",
+"comfy from day one"
+],
+"ja": [
+"新しい靴が",
+"初日から楽"
+],
+"es": [
+"Zapatos nuevos:",
+"cómodos desde el día uno"
+]
+},
+{
+"ko": [
+"택배가",
+"하루 일찍 옴"
+],
+"icon": "house",
+"en": [
+"Your package arrives",
+"a day early"
+],
+"ja": [
+"荷物が",
+"1日早く届く"
+],
+"es": [
+"Tu paquete llega",
+"un día antes"
+]
+},
+{
+"ko": [
+"집에 온 손님마다",
+"복을 두고 감"
+],
+"icon": "clover",
+"en": [
+"Every guest",
+"leaves you good luck"
+],
+"ja": [
+"お客さんが来るたび",
+"福を置いていく"
+],
+"es": [
+"Cada visita",
+"te deja buena suerte"
+]
+},
+{
+"ko": [
+"그리운 친구가",
+"먼저 연락함"
+],
+"icon": "pals",
+"en": [
+"A friend you miss",
+"reaches out first"
+],
+"ja": [
+"会いたかった友達から",
+"連絡が来る"
+],
+"es": [
+"Esa amistad que extrañas",
+"te escribe primero"
+]
+},
+{
+"ko": [
+"동생이",
+"설거지해 줌"
+],
+"icon": "house",
+"en": [
+"Your sibling",
+"does the dishes"
+],
+"ja": [
+"きょうだいが",
+"皿洗いしてくれる"
+],
+"es": [
+"En casa alguien más",
+"lava los platos"
+]
+},
+{
+"ko": [
+"캠핑장에서",
+"고래자리 찾음"
+],
+"icon": "moon",
+"en": [
+"At the campsite you find",
+"a whale in the stars"
+],
+"ja": [
+"キャンプ場で",
+"くじら座を見つける"
+],
+"es": [
+"Acampando encuentras",
+"una ballena de estrellas"
+]
+},
+{
+"ko": [
+"교복 입어도",
+"자연스러움"
+],
+"icon": "idc",
+"en": [
+"Put on a school uniform:",
+"still works"
+],
+"ja": [
+"制服を着ても",
+"違和感なし"
+],
+"es": [
+"Con uniforme escolar",
+"pasas sin problema"
+]
+},
+{
+"ko": [
+"요술 램프를",
+"중고로 구함"
+],
+"icon": "coin",
+"en": [
+"A magic lamp,",
+"secondhand"
+],
+"ja": [
+"魔法のランプを",
+"中古で手に入れる"
+],
+"es": [
+"Consigues de segunda mano",
+"una lámpara mágica"
+]
+},
+{
+"ko": [
+"사랑운",
+"별 다섯 개"
+],
+"icon": "star",
+"en": [
+"Love luck:",
+"five stars"
+],
+"ja": [
+"恋愛運",
+"星5つ"
+],
+"es": [
+"Suerte en el amor:",
+"cinco estrellas"
+]
+},
+{
+"ko": [
+"마음이",
+"호수처럼 고요함"
+],
+"icon": "moon",
+"en": [
+"Your mind",
+"is calm as a lake"
+],
+"ja": [
+"心が",
+"湖みたいに静か"
+],
+"es": [
+"Tu mente",
+"es un lago en calma"
+]
+},
+{
+"ko": [
+"구름빵이",
+"배달됨"
+],
+"icon": "sun",
+"en": [
+"A cloud-soft loaf",
+"gets delivered"
+],
+"ja": [
+"雲みたいなパンが",
+"届く"
+],
+"es": [
+"Te llega a casa",
+"un pan de nube"
+]
+},
+{
+"ko": [
+"안경 벗어도",
+"안경 써도 예쁨"
+],
+"icon": "star",
+"en": [
+"Glasses on or off:",
+"gorgeous"
+],
+"ja": [
+"メガネをかけても外しても",
+"すてき"
+],
+"es": [
+"Con o sin lentes",
+"te ves genial"
+]
+},
+{
+"ko": [
+"서비스로",
+"계란찜 나옴"
+],
+"icon": "bowl",
+"en": [
+"The restaurant adds",
+"a dish on the house"
+],
+"ja": [
+"サービスで",
+"一品ついてくる"
+],
+"es": [
+"El restaurante",
+"te invita un plato"
+]
+},
+{
+"ko": [
+"물만 마셔도",
+"상쾌함"
+],
+"icon": "sun",
+"en": [
+"Even plain water",
+"feels refreshing"
+],
+"ja": [
+"水を飲むだけで",
+"爽快"
+],
+"es": [
+"Hasta el agua",
+"te sabe a gloria"
+]
+},
+{
+"ko": [
+"별똥별이",
+"매일 밤 떨어짐"
+],
+"icon": "moon",
+"en": [
+"Shooting stars",
+"every night"
+],
+"ja": [
+"流れ星が",
+"毎晩落ちる"
+],
+"es": [
+"Estrellas fugaces",
+"cada noche"
+]
+},
+{
+"ko": [
+"편의점 신상이",
+"다 내 취향임"
+],
+"icon": "mark",
+"en": [
+"The new snacks",
+"are all your taste"
+],
+"ja": [
+"コンビニの新商品が",
+"全部好み"
+],
+"es": [
+"Los snacks nuevos",
+"son todos de tu gusto"
+]
+},
+{
+"ko": [
+"박수받을 일이",
+"계속 생김"
+],
+"icon": "sun",
+"en": [
+"More and more reasons",
+"for applause"
+],
+"ja": [
+"拍手されることが",
+"次々起きる"
+],
+"es": [
+"Cada vez más motivos",
+"para aplaudirte"
+]
+},
+{
+"ko": [
+"셀카가",
+"첫 장에 성공함"
+],
+"icon": "star",
+"en": [
+"Your selfie:",
+"perfect on the first shot"
+],
+"ja": [
+"自撮りが",
+"1枚目で成功"
+],
+"es": [
+"Tu selfie",
+"sale a la primera"
+]
+},
+{
+"ko": [
+"부모님께",
+"용돈 팍팍 드림"
+],
+"icon": "bill",
+"en": [
+"You spoil your parents",
+"with cash"
+],
+"ja": [
+"両親に",
+"おこづかいをどーんと渡す"
+],
+"es": [
+"Consientes a tus padres",
+"con dinero"
+]
+},
+{
+"ko": [
+"이불 속도 이불 밖도",
+"천국임"
+],
+"icon": "sun",
+"en": [
+"In bed or out of it:",
+"paradise"
+],
+"ja": [
+"布団の中も外も",
+"天国"
+],
+"es": [
+"Dentro o fuera de la cama:",
+"el paraíso"
+]
+},
+{
+"ko": [
+"마녀가",
+"행운 두 배로 줌"
+],
+"icon": "clover",
+"en": [
+"A witch",
+"doubles your luck"
+],
+"ja": [
+"魔女が",
+"幸運を2倍にしてくれる"
+],
+"es": [
+"Una bruja",
+"te duplica la suerte"
+]
+},
+{
+"ko": [
+"포인트가",
+"눈덩이처럼 불어남"
+],
+"icon": "coin",
+"en": [
+"Your points",
+"snowball"
+],
+"ja": [
+"ポイントが",
+"雪だるま式に増える"
+],
+"es": [
+"Tus puntos",
+"crecen como bola de nieve"
+]
+},
+{
+"ko": [
+"비밀번호를",
+"한 번에 맞힘"
+],
+"icon": "mark",
+"en": [
+"Password:",
+"right on the first try"
+],
+"ja": [
+"パスワードが",
+"一発で通る"
+],
+"es": [
+"Tu contraseña",
+"entra a la primera"
+]
+},
+{
+"ko": [
+"사랑이",
+"두 배로 돌아옴"
+],
+"icon": "heart",
+"en": [
+"Your love",
+"comes back doubled"
+],
+"ja": [
+"愛が",
+"2倍になって返ってくる"
+],
+"es": [
+"El amor que das",
+"vuelve al doble"
+]
+},
+{
+"ko": [
+"몸도 마음도",
+"봄날임"
+],
+"icon": "clover",
+"en": [
+"Body and soul:",
+"springtime"
+],
+"ja": [
+"体も心も",
+"春"
+],
+"es": [
+"Cuerpo y alma",
+"en primavera"
+]
+},
+{
+"ko": [
+"용돈을",
+"주는 사람이 됨"
+],
+"icon": "bill",
+"en": [
+"You're the one",
+"giving the allowance"
+],
+"ja": [
+"おこづかいを",
+"あげる側になる"
+],
+"es": [
+"Ahora eres tú",
+"quien da el dinerito"
+]
+},
+{
+"ko": [
+"상상한 옷이",
+"내 옷장에 있음"
+],
+"icon": "house",
+"en": [
+"The outfit you imagined",
+"is in your closet"
+],
+"ja": [
+"想像した服が",
+"クローゼットにある"
+],
+"es": [
+"La ropa que imaginaste",
+"está en tu clóset"
+]
+},
+{
+"ko": [
+"퀘스트마다",
+"보상이 넘침"
+],
+"icon": "star",
+"en": [
+"Every quest",
+"pays out big"
+],
+"ja": [
+"クエストのたび",
+"報酬ざくざく"
+],
+"es": [
+"Cada misión",
+"da grandes recompensas"
+]
+},
+{
+"ko": [
+"내 사람이",
+"나만 바라봄"
+],
+"icon": "heart",
+"en": [
+"Your person",
+"only has eyes for you"
+],
+"ja": [
+"好きな人が",
+"自分だけを見てくれる"
+],
+"es": [
+"Tu persona especial",
+"solo tiene ojos para ti"
+]
+},
+{
+"ko": [
+"오래 꾼 꿈이",
+"주소를 가짐"
+],
+"icon": "house",
+"en": [
+"Your old dream",
+"gets a street address"
+],
+"ja": [
+"長年の夢が",
+"マイホームになる"
+],
+"es": [
+"Tu viejo sueño",
+"ya tiene dirección"
+]
+},
+{
+"ko": [
+"젊음",
+"자동 연장됨"
+],
+"icon": "clock",
+"en": [
+"Youth:",
+"auto-renewed"
+],
+"ja": [
+"若さ",
+"自動更新されました"
+],
+"es": [
+"Juventud:",
+"renovación automática"
+]
+},
+{
+"ko": [
+"건물 이름이",
+"내 이름임"
+],
+"icon": "house",
+"en": [
+"The building",
+"has your name on it"
+],
+"ja": [
+"ビルの名前が",
+"自分の名前"
+],
+"es": [
+"El edificio",
+"lleva tu nombre"
+]
+},
+{
+"ko": [
+"길 고양이랑",
+"친구 됨"
+],
+"icon": "pals",
+"en": [
+"A street cat",
+"becomes your friend"
+],
+"ja": [
+"近所ののら猫と",
+"友達になる"
+],
+"es": [
+"Un gato callejero",
+"se hace tu amigo"
+]
+},
+{
+"ko": [
+"하루에 열 번씩",
+"빵 터짐"
+],
+"icon": "sun",
+"en": [
+"You crack up",
+"ten times a day"
+],
+"ja": [
+"一日に10回",
+"爆笑する"
+],
+"es": [
+"Diez carcajadas",
+"al día"
+]
+},
+{
+"ko": [
+"아기 새가",
+"손바닥에 앉음"
+],
+"icon": "pals",
+"en": [
+"A baby bird",
+"sits on your palm"
+],
+"ja": [
+"小鳥のひなが",
+"手のひらに乗る"
+],
+"es": [
+"Un pajarito bebé",
+"se sienta en tu mano"
+]
+},
+{
+"ko": [
+"오로라를",
+"눈앞에서 봄"
+],
+"icon": "moon",
+"en": [
+"You see",
+"the northern lights"
+],
+"ja": [
+"オーロラを",
+"目の前で見る"
+],
+"es": [
+"Ves la aurora boreal",
+"con tus propios ojos"
+]
+},
+{
+"ko": [
+"산 정상에서",
+"야호 함"
+],
+"icon": "stairs",
+"en": [
+"You shout \"I did it!\"",
+"from a mountaintop"
+],
+"ja": [
+"山頂で",
+"ヤッホーと叫ぶ"
+],
+"es": [
+"Gritas «¡lo logré!»",
+"desde la cima"
+]
+},
+{
+"ko": [
+"웃음이",
+"최고의 보약임"
+],
+"icon": "sun",
+"en": [
+"Laughter",
+"is your best medicine"
+],
+"ja": [
+"笑いが",
+"いちばんの薬"
+],
+"es": [
+"La risa",
+"es tu mejor vitamina"
+]
+},
+{
+"ko": [
+"뷔페 갔는데",
+"배가 두 개임"
+],
+"icon": "bowl",
+"en": [
+"Buffet day:",
+"you have two stomachs"
+],
+"ja": [
+"食べ放題に行ったら",
+"胃がふたつある"
+],
+"es": [
+"Día de bufé:",
+"tienes dos estómagos"
+]
+},
+{
+"ko": [
+"치즈가",
+"끝없이 늘어남"
+],
+"icon": "star",
+"en": [
+"The cheese",
+"stretches forever"
+],
+"ja": [
+"チーズが",
+"どこまでも伸びる"
+],
+"es": [
+"El queso",
+"se estira sin fin"
+]
+},
+{
+"ko": [
+"민증 사진이",
+"인생샷임"
+],
+"icon": "idc",
+"en": [
+"Your ID photo",
+"is your best photo"
+],
+"ja": [
+"証明写真が",
+"奇跡の一枚"
+],
+"es": [
+"Tu foto del documento",
+"es la mejor de tu vida"
+]
+},
+{
+"ko": [
+"자고 일어나면",
+"방이 깨끗해져 있음"
+],
+"icon": "house",
+"en": [
+"You wake up",
+"and the room is clean"
+],
+"ja": [
+"朝起きたら",
+"部屋が片づいてる"
+],
+"es": [
+"Te despiertas",
+"y el cuarto está limpio"
+]
+},
+{
+"ko": [
+"이불 속이",
+"딱 적당히 따뜻함"
+],
+"icon": "moon",
+"en": [
+"Your blanket",
+"is the perfect warm"
+],
+"ja": [
+"布団の中が",
+"ちょうどいい温かさ"
+],
+"es": [
+"Tu cama",
+"está a la temperatura ideal"
+]
+},
+{
+"ko": [
+"비행기 옆자리가",
+"비어 있음"
+],
+"icon": "star",
+"en": [
+"The seat next to you",
+"is empty"
+],
+"ja": [
+"飛行機の隣の席が",
+"空いてる"
+],
+"es": [
+"En el avión, a tu lado:",
+"asiento libre"
+]
+},
+{
+"ko": [
+"같이 찍은 사진마다",
+"다 웃고 있음"
+],
+"icon": "sun",
+"en": [
+"In every photo together",
+"you're all smiling"
+],
+"ja": [
+"一緒に撮った写真が",
+"全部笑顔"
+],
+"es": [
+"En cada foto juntos",
+"salen sonriendo"
+]
+},
+{
+"ko": [
+"새로 만나는 사람마다",
+"좋은 사람임"
+],
+"icon": "pals",
+"en": [
+"Everyone new you meet",
+"is a good person"
+],
+"ja": [
+"新しく会う人が",
+"みんないい人"
+],
+"es": [
+"Cada persona nueva",
+"es buena gente"
+]
+},
+{
+"ko": [
+"매일 밤",
+"별이 쏟아짐"
+],
+"icon": "moon",
+"en": [
+"Every night",
+"the sky pours stars"
+],
+"ja": [
+"毎晩",
+"星が降るみたい"
+],
+"es": [
+"Cada noche",
+"el cielo rebosa estrellas"
+]
+},
+{
+"ko": [
+"마트에서",
+"100만 번째 손님 됨"
+],
+"icon": "star",
+"en": [
+"You're the store's",
+"one-millionth customer"
+],
+"ja": [
+"スーパーで",
+"100万人目のお客さんになる"
+],
+"es": [
+"Eres el cliente",
+"un millón del súper"
+]
+},
+{
+"ko": [
+"엘리베이터가",
+"이미 와 있음"
+],
+"icon": "stairs",
+"en": [
+"The elevator",
+"is already there"
+],
+"ja": [
+"エレベーターが",
+"もう来てる"
+],
+"es": [
+"El ascensor",
+"ya te está esperando"
+]
+},
+{
+"ko": [
+"할머니가",
+"나보다 건강하심"
+],
+"icon": "heart",
+"en": [
+"Grandma is healthier",
+"than you are"
+],
+"ja": [
+"おばあちゃんが",
+"自分より元気"
+],
+"es": [
+"Tu abuela",
+"tiene más energía que tú"
+]
+},
+{
+"ko": [
+"애쓴 일이",
+"드디어 빛을 봄"
+],
+"icon": "sun",
+"en": [
+"Your hard work",
+"finally pays off"
+],
+"ja": [
+"がんばったことが",
+"やっと実を結ぶ"
+],
+"es": [
+"Tu esfuerzo",
+"por fin da frutos"
+]
+},
+{
+"ko": [
+"걸음마다",
+"탄력이 붙음"
+],
+"icon": "stairs",
+"en": [
+"Every step",
+"has a spring in it"
+],
+"ja": [
+"歩くたび",
+"足が弾む"
+],
+"es": [
+"Cada paso",
+"lleva resorte"
+]
+},
+{
+"ko": [
+"주차 자리가",
+"입구 바로 앞에 생김"
+],
+"icon": "house",
+"en": [
+"Parking spot:",
+"right by the entrance"
+],
+"ja": [
+"駐車場が",
+"入り口の目の前で空く"
+],
+"es": [
+"Hay estacionamiento",
+"justo en la entrada"
+]
+},
+{
+"ko": [
+"감자튀김이",
+"끝까지 바삭함"
+],
+"icon": "mark",
+"en": [
+"Your fries stay crispy",
+"to the last one"
+],
+"ja": [
+"ポテトが",
+"最後までカリカリ"
+],
+"es": [
+"Tus papas fritas",
+"crujen hasta el final"
+]
+},
+{
+"ko": [
+"햄스터가",
+"볼에 행운 숨겨 둠"
+],
+"icon": "clover",
+"en": [
+"A hamster keeps",
+"your luck in its cheeks"
+],
+"ja": [
+"ハムスターが",
+"ほっぺに幸運をためてる"
+],
+"es": [
+"Un hámster guarda",
+"tu suerte en los cachetes"
+]
+},
+{
+"ko": [
+"이력서 넣은 곳마다",
+"연락 옴"
+],
+"icon": "mark",
+"en": [
+"Every job you applied for",
+"calls back"
+],
+"ja": [
+"履歴書を出した会社から",
+"全部連絡が来る"
+],
+"es": [
+"Cada empleo que pediste",
+"te llama"
+]
+},
+{
+"ko": [
+"세뱃돈을",
+"다시 받기 시작함"
+],
+"icon": "bill",
+"en": [
+"Birthday cards",
+"come with cash again"
+],
+"ja": [
+"お年玉を",
+"またもらえるようになる"
+],
+"es": [
+"En tu cumpleaños",
+"te vuelven a dar dinero"
+]
+},
+{
+"ko": [
+"체력장 하면",
+"전교 1등임"
+],
+"icon": "stairs",
+"en": [
+"Fitness test:",
+"first place"
+],
+"ja": [
+"体力テストで",
+"学年1位"
+],
+"es": [
+"Prueba física:",
+"primer lugar"
+]
+},
+{
+"ko": [
+"저녁 메뉴가",
+"갑자기 한우임"
+],
+"icon": "bowl",
+"en": [
+"Tonight's dinner",
+"is suddenly steak"
+],
+"ja": [
+"今日の夕飯が",
+"急に和牛"
+],
+"es": [
+"La cena de hoy",
+"de repente es filete"
+]
+},
+{
+"ko": [
+"수달이",
+"조개 선물함"
+],
+"icon": "coin",
+"en": [
+"An otter",
+"gives you a shell"
+],
+"ja": [
+"ラッコが",
+"貝をプレゼントしてくれる"
+],
+"es": [
+"Una nutria",
+"te regala una concha"
+]
+},
+{
+"ko": [
+"초밥이",
+"한 점 더 올라옴"
+],
+"icon": "bowl",
+"en": [
+"Your sushi set",
+"has a bonus piece"
+],
+"ja": [
+"寿司が",
+"1貫多く来る"
+],
+"es": [
+"Tu sushi",
+"trae una pieza extra"
+]
+},
+{
+"ko": [
+"집에 오면",
+"맛있는 냄새 남"
+],
+"icon": "house",
+"en": [
+"You come home",
+"to a delicious smell"
+],
+"ja": [
+"家に帰ると",
+"いいにおいがする"
+],
+"es": [
+"Llegas a casa",
+"y huele delicioso"
+]
+},
+{
+"ko": [
+"하품 한 번에",
+"개운해짐"
+],
+"icon": "moon",
+"en": [
+"One big yawn",
+"and you're refreshed"
+],
+"ja": [
+"あくびひとつで",
+"すっきり"
+],
+"es": [
+"Un bostezo",
+"y recargas pila"
+]
+},
+{
+"ko": [
+"세금이",
+"돌아옴"
+],
+"icon": "bill",
+"en": [
+"A tax refund",
+"lands"
+],
+"ja": [
+"税金が",
+"戻ってくる"
+],
+"es": [
+"Te devuelven",
+"impuestos"
+]
+},
+{
+"ko": [
+"귤을 까면",
+"다 달콤함"
+],
+"icon": "sun",
+"en": [
+"Every tangerine",
+"is a sweet one"
+],
+"ja": [
+"みかんが",
+"全部甘い"
+],
+"es": [
+"Cada mandarina",
+"sale dulce"
+]
+},
+{
+"ko": [
+"좋아하는 노래가",
+"길에서 흘러나옴"
+],
+"icon": "star",
+"en": [
+"Your favorite song",
+"plays on the street"
+],
+"ja": [
+"好きな曲が",
+"街で流れてくる"
+],
+"es": [
+"Tu canción favorita",
+"suena en la calle"
+]
+},
+{
+"ko": [
+"거실에서",
+"다 같이 영화 봄"
+],
+"icon": "house",
+"en": [
+"Movie night",
+"with the whole family"
+],
+"ja": [
+"リビングで",
+"みんなで映画を見る"
+],
+"es": [
+"Noche de películas",
+"con toda la familia"
+]
+},
+{
+"ko": [
+"김장 날에",
+"수육이 산더미임"
+],
+"icon": "bowl",
+"en": [
+"Big family dinner:",
+"a mountain of meat"
+],
+"ja": [
+"家族の集まりで",
+"ごちそうが山盛り"
+],
+"es": [
+"Comida familiar:",
+"una montaña de carne"
+]
+},
+{
+"ko": [
+"생일에",
+"케이크가 세 개임"
+],
+"icon": "star",
+"en": [
+"On your birthday:",
+"three cakes"
+],
+"ja": [
+"誕生日に",
+"ケーキが3つ"
+],
+"es": [
+"En tu cumpleaños:",
+"tres pasteles"
+]
+},
+{
+"ko": [
+"동창회에서",
+"나만 그대로임"
+],
+"icon": "idc",
+"en": [
+"At the class reunion",
+"only you haven't aged"
+],
+"ja": [
+"同窓会で",
+"自分だけ変わってない"
+],
+"es": [
+"En la reunión de exalumnos",
+"estás igual que siempre"
+]
+},
+{
+"ko": [
+"건강검진 결과",
+"참 잘했어요"
+],
+"icon": "mark",
+"en": [
+"Checkup results:",
+"gold star"
+],
+"ja": [
+"健康診断の結果",
+"たいへんよくできました"
+],
+"es": [
+"Resultado del chequeo:",
+"estrellita en la frente"
+]
+},
+{
+"ko": [
+"아침 얼굴이",
+"제일 잘생김"
+],
+"icon": "sun",
+"en": [
+"Your morning face",
+"is your best face"
+],
+"ja": [
+"寝起きの顔が",
+"いちばんすてき"
+],
+"es": [
+"Tu cara recién levantada",
+"es la más linda"
+]
+},
+{
+"ko": [
+"취미로 한 게",
+"소문남"
+],
+"icon": "star",
+"en": [
+"Your little hobby",
+"gets famous"
+],
+"ja": [
+"趣味でやってたことが",
+"評判になる"
+],
+"es": [
+"Tu pasatiempo",
+"se hace famoso"
+]
+},
+{
+"ko": [
+"10년 뒤에도",
+"지금 얼굴임"
+],
+"icon": "idc",
+"en": [
+"Ten years from now",
+"same face"
+],
+"ja": [
+"10年後も",
+"今の顔のまま"
+],
+"es": [
+"Dentro de diez años",
+"la misma cara"
+]
+},
+{
+"ko": [
+"치킨 시키면",
+"다리가 세 개임"
+],
+"icon": "mark",
+"en": [
+"You order chicken:",
+"three drumsticks"
+],
+"ja": [
+"チキンを頼んだら",
+"もも肉が3本"
+],
+"es": [
+"Pides pollo",
+"y trae tres piernas"
+]
+},
+{
+"ko": [
+"점심 메뉴가",
+"매일 돈가스임"
+],
+"icon": "bowl",
+"en": [
+"Lunch every day",
+"is your favorite dish"
+],
+"ja": [
+"昼ごはんが",
+"毎日とんかつ"
+],
+"es": [
+"El almuerzo",
+"siempre es tu favorito"
+]
+},
+{
+"ko": [
+"숨을 들이쉬면",
+"숲 냄새가 남"
+],
+"icon": "clover",
+"en": [
+"You breathe in",
+"and smell the forest"
+],
+"ja": [
+"息を吸うと",
+"森の香りがする"
+],
+"es": [
+"Respiras",
+"y huele a bosque"
+]
+},
+{
+"ko": [
+"부모님 소원",
+"내가 이뤄 드림"
+],
+"icon": "house",
+"en": [
+"Your parents' wish:",
+"you make it come true"
+],
+"ja": [
+"両親の願いを",
+"かなえてあげる"
+],
+"es": [
+"El sueño de tus padres",
+"lo cumples tú"
+]
+},
+{
+"ko": [
+"게임에서",
+"전설템 나옴"
+],
+"icon": "star",
+"en": [
+"In your game:",
+"a legendary drop"
+],
+"ja": [
+"ゲームで",
+"伝説のアイテムが出る"
+],
+"es": [
+"En tu juego",
+"te sale un legendario"
+]
+},
+{
+"ko": [
+"시작만 하면",
+"끝까지 해냄"
+],
+"icon": "mark",
+"en": [
+"Whatever you start",
+"you finish"
+],
+"ja": [
+"始めたら",
+"最後までやりきる"
+],
+"es": [
+"Lo que empiezas",
+"lo terminas"
+]
+},
+{
+"ko": [
+"아침마다",
+"몸이 가벼움"
+],
+"icon": "sun",
+"en": [
+"Every morning",
+"your body feels light"
+],
+"ja": [
+"毎朝",
+"体が軽い"
+],
+"es": [
+"Cada mañana",
+"sientes el cuerpo ligero"
+]
+},
+{
+"ko": [
+"보물 상자가",
+"계속 열림"
+],
+"icon": "coin",
+"en": [
+"Treasure chests",
+"keep opening"
+],
+"ja": [
+"宝箱が",
+"次々に開く"
+],
+"es": [
+"Los cofres del tesoro",
+"se abren sin parar"
+]
+},
+{
+"ko": [
+"시계가",
+"내 편으로 감"
+],
+"icon": "clock",
+"en": [
+"The clock",
+"is on your side"
+],
+"ja": [
+"時計が",
+"味方してくれる"
+],
+"es": [
+"El reloj",
+"juega de tu lado"
+]
+},
+{
+"ko": [
+"뱁새 떼가",
+"내 앞날을 응원함"
+],
+"icon": "pals",
+"en": [
+"A flock of tiny birds",
+"roots for you"
+],
+"ja": [
+"小鳥の群れが",
+"応援してくれる"
+],
+"es": [
+"Una bandada de pajaritos",
+"te da ánimos"
+]
+},
+{
+"ko": [
+"설거지하는데",
+"뒤에서 안아 줌"
+],
+"icon": "heart",
+"en": [
+"Washing dishes:",
+"a hug from behind"
+],
+"ja": [
+"洗い物してたら",
+"後ろからハグされる"
+],
+"es": [
+"Lavas los platos",
+"y te abrazan por detrás"
+]
+},
+{
+"ko": [
+"내 이름으로 된",
+"집이 생김"
+],
+"icon": "house",
+"en": [
+"A home",
+"in your own name"
+],
+"ja": [
+"自分名義の",
+"家ができる"
+],
+"es": [
+"Una casa",
+"a tu nombre"
+]
+},
+{
+"ko": [
+"손잡는 순간",
+"시간이 멈춤"
+],
+"icon": "clock",
+"en": [
+"You hold hands",
+"and time stops"
+],
+"ja": [
+"手をつないだ瞬間",
+"時間が止まる"
+],
+"es": [
+"Se toman de la mano",
+"y el tiempo se detiene"
+]
+},
+{
+"ko": [
+"아침에 일어나면",
+"허리가 쫙 펴짐"
+],
+"icon": "stairs",
+"en": [
+"You wake up",
+"and your back feels great"
+],
+"ja": [
+"朝起きると",
+"腰がしゃきっと伸びる"
+],
+"es": [
+"Te levantas",
+"y la espalda no duele"
+]
+},
+{
+"ko": [
+"최애 콘서트",
+"맨 앞자리 당첨"
+],
+"icon": "star",
+"en": [
+"Your favorite artist live:",
+"front row"
+],
+"ja": [
+"推しのライブ",
+"最前列が当たる"
+],
+"es": [
+"Concierto de tu artista:",
+"primera fila"
+]
+},
+{
+"ko": [
+"기념품이",
+"진짜 보물이었음"
+],
+"icon": "coin",
+"en": [
+"Your souvenir",
+"was real treasure"
+],
+"ja": [
+"おみやげが",
+"本物のお宝だった"
+],
+"es": [
+"Tu recuerdo de viaje",
+"era un tesoro"
+]
+},
+{
+"ko": [
+"노래방 선곡이",
+"최신곡임"
+],
+"icon": "star",
+"en": [
+"Your karaoke picks",
+"are the latest hits"
+],
+"ja": [
+"カラオケの選曲が",
+"最新ヒット"
+],
+"es": [
+"En el karaoke cantas",
+"puros éxitos nuevos"
+]
+},
+{
+"ko": [
+"내가 웃으면",
+"주변이 밝아짐"
+],
+"icon": "sun",
+"en": [
+"When you smile",
+"the room lights up"
+],
+"ja": [
+"自分が笑うと",
+"まわりが明るくなる"
+],
+"es": [
+"Si tú sonríes",
+"todo se ilumina"
+]
+},
+{
+"ko": [
+"보너스가",
+"들어옴"
+],
+"icon": "bill",
+"en": [
+"Your bonus",
+"hits the account"
+],
+"ja": [
+"ボーナスが",
+"入る"
+],
+"es": [
+"Te cae",
+"un bono"
+]
+},
+{
+"ko": [
+"처음 본 사람이",
+"학생이냐고 물음"
+],
+"icon": "idc",
+"en": [
+"A stranger asks",
+"\"Are you a student?\""
+],
+"ja": [
+"初対面の人に",
+"「学生さん？」と聞かれる"
+],
+"es": [
+"Te preguntan",
+"si todavía estudias"
+]
+},
+{
+"ko": [
+"좋은 예감이",
+"늘 맞음"
+],
+"icon": "mark",
+"en": [
+"Your good feelings",
+"are always right"
+],
+"ja": [
+"いい予感が",
+"いつも当たる"
+],
+"es": [
+"Tus buenas corazonadas",
+"siempre aciertan"
+]
+},
+{
+"ko": [
+"우체통에",
+"좋은 편지만 옴"
+],
+"icon": "heart",
+"en": [
+"Your mailbox gets",
+"only good news"
+],
+"ja": [
+"郵便受けに",
+"うれしい手紙だけ届く"
+],
+"es": [
+"A tu buzón llegan",
+"solo cartas bonitas"
+]
+},
+{
+"ko": [
+"붕어빵 가게가",
+"집 앞에 생김"
+],
+"icon": "fish",
+"en": [
+"A fish-shaped waffle stand",
+"opens by your home"
+],
+"ja": [
+"たい焼き屋が",
+"家の前にできる"
+],
+"es": [
+"Abren cerca de tu casa",
+"un puesto de waffles de pez"
+]
+},
+{
+"ko": [
+"길에서 본 강아지가",
+"꼬리 흔들어 줌"
+],
+"icon": "heart",
+"en": [
+"A dog on the street",
+"wags its tail at you"
+],
+"ja": [
+"道で会った犬が",
+"しっぽを振ってくれる"
+],
+"es": [
+"Un perro en la calle",
+"te mueve la cola"
+]
+},
+{
+"ko": [
+"밥 먹고 나면",
+"속이 편함"
+],
+"icon": "bowl",
+"en": [
+"After every meal",
+"your stomach feels good"
+],
+"ja": [
+"食べたあとも",
+"お腹が軽い"
+],
+"es": [
+"Comes",
+"y te cae de maravilla"
+]
+},
+{
+"ko": [
+"왕국에서",
+"기사 작위 받음"
+],
+"icon": "star",
+"en": [
+"The kingdom",
+"makes you a knight"
+],
+"ja": [
+"王国で",
+"騎士の称号をもらう"
+],
+"es": [
+"En el reino",
+"te nombran caballero"
+]
+},
+{
+"ko": [
+"내 그림자가",
+"엄지 척함"
+],
+"icon": "mark",
+"en": [
+"Your shadow",
+"gives you a thumbs-up"
+],
+"ja": [
+"自分の影が",
+"いいねしてくれる"
+],
+"es": [
+"Tu sombra",
+"te levanta el pulgar"
+]
+},
+{
+"ko": [
+"내 이름 검색하면",
+"내가 나옴"
+],
+"icon": "star",
+"en": [
+"Search your name:",
+"it's you"
+],
+"ja": [
+"名前を検索すると",
+"自分が出てくる"
+],
+"es": [
+"Buscas tu nombre",
+"y sales tú"
+]
+},
+{
+"ko": [
+"비 온 뒤마다",
+"무지개 뜸"
+],
+"icon": "sun",
+"en": [
+"After every rain:",
+"a rainbow"
+],
+"ja": [
+"雨のあとは",
+"いつも虹"
+],
+"es": [
+"Después de cada lluvia:",
+"un arcoíris"
+]
+},
+{
+"ko": [
+"엄마 아빠가",
+"신혼처럼 지내심"
+],
+"icon": "heart",
+"en": [
+"Mom and Dad",
+"act like newlyweds"
+],
+"ja": [
+"両親が",
+"新婚みたいに仲良し"
+],
+"es": [
+"Tus papás",
+"parecen recién casados"
+]
+},
+{
+"ko": [
+"형제자매끼리",
+"단톡방 만듦"
+],
+"icon": "pals",
+"en": [
+"You and your siblings",
+"start a group chat"
+],
+"ja": [
+"きょうだいで",
+"グループチャットを作る"
+],
+"es": [
+"Entre hermanos",
+"arman un grupo de chat"
+]
+},
+{
+"ko": [
+"슈크림이",
+"양끝까지 꽉 참"
+],
+"icon": "coin",
+"en": [
+"Your cream puff",
+"is filled to the edges"
+],
+"ja": [
+"シュークリームが",
+"端までクリームたっぷり"
+],
+"es": [
+"Tu dona rellena",
+"trae crema hasta la orilla"
+]
+},
+{
+"ko": [
+"잠들면",
+"아침까지 푹 잠"
+],
+"icon": "moon",
+"en": [
+"You fall asleep",
+"and sleep till morning"
+],
+"ja": [
+"眠ったら",
+"朝までぐっすり"
+],
+"es": [
+"Te duermes",
+"y descansas toda la noche"
+]
+},
+{
+"ko": [
+"마감 전날",
+"이미 끝나 있음"
+],
+"icon": "clock",
+"en": [
+"Day before the deadline:",
+"already done"
+],
+"ja": [
+"締め切り前日に",
+"もう終わってる"
+],
+"es": [
+"Un día antes de la entrega",
+"ya terminaste"
+]
+},
+{
+"ko": [
+"단톡방에서",
+"내 말에 다 웃음"
+],
+"icon": "pals",
+"en": [
+"Your group chat",
+"laughs at all your jokes"
+],
+"ja": [
+"グループチャットで",
+"自分の発言に全員が笑う"
+],
+"es": [
+"En el chat del grupo",
+"todos ríen contigo"
+]
+},
+{
+"ko": [
+"마음속에",
+"봄바람 붊"
+],
+"icon": "clover",
+"en": [
+"A spring breeze",
+"blows in your heart"
+],
+"ja": [
+"心の中に",
+"春風が吹く"
+],
+"es": [
+"En tu corazón",
+"sopla brisa de primavera"
+]
+},
+{
+"ko": [
+"택배 상자마다",
+"선물임"
+],
+"icon": "house",
+"en": [
+"Every box at your door",
+"is a gift"
+],
+"ja": [
+"届く箱が",
+"全部プレゼント"
+],
+"es": [
+"Cada caja que llega",
+"es un regalo"
+]
+},
+{
+"ko": [
+"별자리가",
+"내 편을 듦"
+],
+"icon": "moon",
+"en": [
+"The stars",
+"take your side"
+],
+"ja": [
+"星座が",
+"味方してくれる"
+],
+"es": [
+"Las estrellas",
+"se ponen de tu parte"
+]
+},
+{
+"ko": [
+"벚꽃이",
+"내 위로만 내림"
+],
+"icon": "clover",
+"en": [
+"Cherry blossoms fall",
+"just on you"
+],
+"ja": [
+"桜が",
+"自分の上にだけ舞う"
+],
+"es": [
+"Llueven pétalos",
+"solo sobre ti"
+]
+},
+{
+"ko": [
+"고르는 것마다",
+"정답임"
+],
+"icon": "mark",
+"en": [
+"Whatever you pick",
+"is right"
+],
+"ja": [
+"選ぶものが",
+"全部正解"
+],
+"es": [
+"Todo lo que eliges",
+"es lo correcto"
+]
+},
+{
+"ko": [
+"천생연분이",
+"동네 주민이었음"
+],
+"icon": "house",
+"en": [
+"Your soulmate",
+"lived down the street"
+],
+"ja": [
+"運命の相手が",
+"ご近所さんだった"
+],
+"es": [
+"Tu alma gemela",
+"vivía en tu barrio"
+]
+},
+{
+"ko": [
+"첫눈 오는 날",
+"같이 걸을 사람 있음"
+],
+"icon": "heart",
+"en": [
+"First snow of the year:",
+"someone to walk with"
+],
+"ja": [
+"初雪の日に",
+"一緒に歩く人がいる"
+],
+"es": [
+"En la primera nevada",
+"tienes con quién caminar"
+]
+},
+{
+"ko": [
+"월급날이",
+"한 달에 두 번 옴"
+],
+"icon": "clock",
+"en": [
+"Payday comes",
+"twice a month"
+],
+"ja": [
+"給料日が",
+"月に2回来る"
+],
+"es": [
+"El día de pago",
+"llega dos veces al mes"
+]
+},
+{
+"ko": [
+"사다리 타기로",
+"커피 얻어 마심"
+],
+"icon": "coin",
+"en": [
+"You draw straws",
+"and win free coffee"
+],
+"ja": [
+"あみだくじで",
+"コーヒーをおごってもらう"
+],
+"es": [
+"Lo echan a la suerte",
+"y te invitan el café"
+]
+},
+{
+"ko": [
+"모임 날짜가",
+"한 번에 맞음"
+],
+"icon": "clock",
+"en": [
+"Everyone's schedule",
+"lines up first try"
+],
+"ja": [
+"みんなの予定が",
+"一発で合う"
+],
+"es": [
+"Todos pueden",
+"el mismo día"
+]
+},
+{
+"ko": [
+"핸드폰 배터리가",
+"항상 100%임"
+],
+"icon": "mark",
+"en": [
+"Phone battery:",
+"always 100%"
+],
+"ja": [
+"スマホの充電が",
+"いつも100%"
+],
+"es": [
+"La batería del celular:",
+"siempre al 100 %"
+]
+},
+{
+"ko": [
+"사고 싶은 거",
+"다 삼"
+],
+"icon": "coin",
+"en": [
+"Everything you want",
+"you buy"
+],
+"ja": [
+"欲しいもの",
+"全部買える"
+],
+"es": [
+"Lo que quieres",
+"te lo compras"
+]
+},
+{
+"ko": [
+"작은 용기가",
+"큰 행운이 됨"
+],
+"icon": "clover",
+"en": [
+"A little courage",
+"becomes big luck"
+],
+"ja": [
+"小さな勇気が",
+"大きな幸運になる"
+],
+"es": [
+"Un poco de valor",
+"se vuelve gran suerte"
+]
+},
+{
+"ko": [
+"머리 감은 날에",
+"약속이 생김"
+],
+"icon": "clock",
+"en": [
+"Good hair day:",
+"plans come up"
+],
+"ja": [
+"髪が決まった日に",
+"予定が入る"
+],
+"es": [
+"El día que te arreglas",
+"salen planes"
+]
+},
+{
+"ko": [
+"꿈에서",
+"하늘을 날아다님"
+],
+"icon": "moon",
+"en": [
+"In your dreams",
+"you fly"
+],
+"ja": [
+"夢で",
+"空を飛ぶ"
+],
+"es": [
+"En sueños",
+"vuelas"
+]
+},
+{
+"ko": [
+"강연 요청이",
+"밀려듦"
+],
+"icon": "star",
+"en": [
+"Everyone wants you",
+"to give a talk"
+],
+"ja": [
+"講演の依頼が",
+"殺到する"
+],
+"es": [
+"Te llueven invitaciones",
+"para dar charlas"
+]
+},
+{
+"ko": [
+"연락하려던 순간",
+"전화가 옴"
+],
+"icon": "heart",
+"en": [
+"You reach for the phone",
+"and they call"
+],
+"ja": [
+"連絡しようとした瞬間",
+"電話が来る"
+],
+"es": [
+"Ibas a escribirle",
+"y te llama"
+]
+},
+{
+"ko": [
+"지폐에",
+"내 얼굴 들어감"
+],
+"icon": "bill",
+"en": [
+"Your face",
+"is on the money"
+],
+"ja": [
+"お札に",
+"自分の顔が載る"
+],
+"es": [
+"Tu cara",
+"sale en los billetes"
+]
+},
+{
+"ko": [
+"여권에",
+"도장이 꽉 참"
+],
+"icon": "mark",
+"en": [
+"Your passport",
+"runs out of pages"
+],
+"ja": [
+"パスポートが",
+"スタンプでいっぱい"
+],
+"es": [
+"Tu pasaporte",
+"se llena de sellos"
+]
+},
+{
+"ko": [
+"리모델링한 듯",
+"방이 넓어짐"
+],
+"icon": "house",
+"en": [
+"Your room feels bigger,",
+"like new"
+],
+"ja": [
+"リフォームしたみたいに",
+"部屋が広くなる"
+],
+"es": [
+"Tu cuarto se ve más grande,",
+"como remodelado"
+]
+},
+{
+"ko": [
+"저금통이",
+"배부르다고 함"
+],
+"icon": "coin",
+"en": [
+"Your piggy bank says",
+"it's full"
+],
+"ja": [
+"貯金箱が",
+"「お腹いっぱい」と言う"
+],
+"es": [
+"Tu alcancía dice",
+"que ya no le cabe más"
+]
+},
+{
+"ko": [
+"백 살까지",
+"내 발로 여행 다님"
+],
+"icon": "stairs",
+"en": [
+"At a hundred",
+"you still travel the world"
+],
+"ja": [
+"100歳でも",
+"自分の足で旅する"
+],
+"es": [
+"A los cien años",
+"sigues de viaje"
+]
+},
+{
+"ko": [
+"엄마 웃음소리가",
+"옆집까지 들림"
+],
+"icon": "sun",
+"en": [
+"Mom's laugh",
+"reaches next door"
+],
+"ja": [
+"母の笑い声が",
+"お隣まで聞こえる"
+],
+"es": [
+"La risa de tu mamá",
+"se oye hasta al lado"
+]
+},
+{
+"ko": [
+"먹어도 먹어도",
+"맛있음"
+],
+"icon": "bowl",
+"en": [
+"Every single bite",
+"is delicious"
+],
+"ja": [
+"食べても食べても",
+"おいしい"
+],
+"es": [
+"Comes y comes",
+"y sigue rico"
+]
+},
+{
+"ko": [
+"병아리가",
+"나를 엄마라 부름"
+],
+"icon": "heart",
+"en": [
+"A baby chick",
+"thinks you're its mom"
+],
+"ja": [
+"ひよこに",
+"ママだと思われる"
+],
+"es": [
+"Un pollito",
+"cree que eres su mamá"
+]
+},
+{
+"ko": [
+"계단 끝에",
+"에스컬레이터 생김"
+],
+"icon": "stairs",
+"en": [
+"At the top of the stairs:",
+"an escalator"
+],
+"ja": [
+"階段の先に",
+"エスカレーターができる"
+],
+"es": [
+"Donde había escaleras",
+"ponen eléctricas"
+]
+},
+{
+"ko": [
+"마법 지팡이가",
+"택배로 옴"
+],
+"icon": "house",
+"en": [
+"A magic wand",
+"comes in the mail"
+],
+"ja": [
+"魔法の杖が",
+"宅配で届く"
+],
+"es": [
+"Te llega por correo",
+"una varita mágica"
+]
+},
+{
+"ko": [
+"기념일마다",
+"깜짝 선물 받음"
+],
+"icon": "star",
+"en": [
+"Every anniversary:",
+"a surprise gift"
+],
+"ja": [
+"記念日のたび",
+"サプライズプレゼント"
+],
+"es": [
+"Cada aniversario:",
+"regalo sorpresa"
+]
+},
+{
+"ko": [
+"보물 지도가",
+"우리 동네임"
+],
+"icon": "coin",
+"en": [
+"The treasure map",
+"shows your neighborhood"
+],
+"ja": [
+"宝の地図が",
+"うちの近所"
+],
+"es": [
+"El mapa del tesoro",
+"marca tu barrio"
+]
+},
+{
+"ko": [
+"영어가",
+"갑자기 술술 나옴"
+],
+"icon": "mark",
+"en": [
+"A foreign language",
+"suddenly flows out"
+],
+"ja": [
+"英語が",
+"急にぺらぺら"
+],
+"es": [
+"De pronto",
+"hablas inglés con fluidez"
+]
+},
+{
+"ko": [
+"자판기에서",
+"두 개 나옴"
+],
+"icon": "coin",
+"en": [
+"The vending machine",
+"drops two"
+],
+"ja": [
+"自販機から",
+"2本出てくる"
+],
+"es": [
+"La máquina expendedora",
+"te da dos"
+]
+},
+{
+"ko": [
+"엄마 아빠가",
+"매일 웃으심"
+],
+"icon": "house",
+"en": [
+"Mom and Dad",
+"laugh every day"
+],
+"ja": [
+"両親が",
+"毎日笑ってる"
+],
+"es": [
+"Tus papás",
+"ríen todos los días"
+]
+},
+{
+"ko": [
+"나이를",
+"거꾸로 먹음"
+],
+"icon": "clock",
+"en": [
+"You age",
+"backwards"
+],
+"ja": [
+"年を",
+"逆に取る"
+],
+"es": [
+"Cumples años",
+"al revés"
+]
+},
+{
+"ko": [
+"동아리에서",
+"단짝 만남"
+],
+"icon": "pals",
+"en": [
+"You join a club",
+"and meet your best friend"
+],
+"ja": [
+"サークルで",
+"親友に出会う"
+],
+"es": [
+"En un club",
+"conoces a tu mejor amistad"
+]
+},
+{
+"ko": [
+"다들 나보고",
+"어려졌다고 함"
+],
+"icon": "idc",
+"en": [
+"Everyone says",
+"you look younger"
+],
+"ja": [
+"みんなに",
+"「若返った」と言われる"
+],
+"es": [
+"Todos te dicen",
+"que rejuveneciste"
+]
+},
+{
+"ko": [
+"친구가 부르면",
+"치킨이 기다림"
+],
+"icon": "bowl",
+"en": [
+"Your friend calls:",
+"the chicken is waiting"
+],
+"ja": [
+"友達に呼ばれて行くと",
+"チキンが待ってる"
+],
+"es": [
+"Tu amigo te llama:",
+"hay pollo esperándote"
+]
+},
+{
+"ko": [
+"내 가게 앞에",
+"줄이 생김"
+],
+"icon": "house",
+"en": [
+"There's a line",
+"outside your shop"
+],
+"ja": [
+"自分の店の前に",
+"行列ができる"
+],
+"es": [
+"Frente a tu negocio",
+"hay fila"
+]
+},
+{
+"ko": [
+"일기장이",
+"좋은 일로 꽉 참"
+],
+"icon": "star",
+"en": [
+"Your diary",
+"fills up with good things"
+],
+"ja": [
+"日記が",
+"いいことで埋まる"
+],
+"es": [
+"Tu diario",
+"se llena de cosas buenas"
+]
+},
+{
+"ko": [
+"고마운 사람이",
+"점점 늘어남"
+],
+"icon": "heart",
+"en": [
+"More and more people",
+"to be thankful for"
+],
+"ja": [
+"感謝したい人が",
+"どんどん増える"
+],
+"es": [
+"Cada vez más gente",
+"a quien agradecer"
+]
+},
+{
+"ko": [
+"호떡 꿀이",
+"가운데 딱 있음"
+],
+"icon": "coin",
+"en": [
+"Your pancake syrup",
+"lands right in the middle"
+],
+"ja": [
+"あんまんのあんこが",
+"ど真ん中"
+],
+"es": [
+"La miel del panqueque",
+"cae justo en el centro"
+]
+},
+{
+"ko": [
+"좋아하는 일로",
+"먹고살게 됨"
+],
+"icon": "sun",
+"en": [
+"You make a living",
+"doing what you love"
+],
+"ja": [
+"好きなことで",
+"食べていける"
+],
+"es": [
+"Vives",
+"de lo que te gusta"
+]
+},
+{
+"ko": [
+"딸기가",
+"끝까지 큼"
+],
+"icon": "heart",
+"en": [
+"The strawberries are big",
+"to the bottom of the box"
+],
+"ja": [
+"いちごが",
+"最後まで大粒"
+],
+"es": [
+"Las fresas son grandes",
+"hasta el fondo"
+]
+},
+{
+"ko": [
+"좋은 일이",
+"줄 서서 기다림"
+],
+"icon": "clover",
+"en": [
+"Good things",
+"are lining up for you"
+],
+"ja": [
+"いいことが",
+"並んで待ってる"
+],
+"es": [
+"Las cosas buenas",
+"hacen fila por ti"
+]
+},
+{
+"ko": [
+"발표하는데",
+"기립 박수 나옴"
+],
+"icon": "star",
+"en": [
+"You give a talk:",
+"standing ovation"
+],
+"ja": [
+"発表したら",
+"スタンディングオベーション"
+],
+"es": [
+"Expones",
+"y te aplauden de pie"
+]
+},
+{
+"ko": [
+"떡볶이에",
+"떡이 두 배로 들어 있음"
+],
+"icon": "bowl",
+"en": [
+"Your ramen comes",
+"with double toppings"
+],
+"ja": [
+"おでんに",
+"好きな具が2倍入ってる"
+],
+"es": [
+"Tu plato",
+"viene con el doble"
+]
+},
+{
+"ko": [
+"도넛 구멍까지",
+"맛있음"
+],
+"icon": "coin",
+"en": [
+"Even the donut hole",
+"is delicious"
+],
+"ja": [
+"ドーナツは",
+"穴までおいしい"
+],
+"es": [
+"Hasta el hoyo de la dona",
+"está rico"
+]
+},
+{
+"ko": [
+"몸이 유연해져서",
+"손끝이 발끝에 닿음"
+],
+"icon": "stairs",
+"en": [
+"You're so flexible",
+"you touch your toes"
+],
+"ja": [
+"体がやわらかくなって",
+"つま先に手が届く"
+],
+"es": [
+"Con tanta flexibilidad",
+"te tocas los pies"
+]
+},
+{
+"ko": [
+"카페 옆자리 사람이",
+"번호 물어봄"
+],
+"icon": "heart",
+"en": [
+"Someone at the café",
+"asks for your number"
+],
+"ja": [
+"カフェで隣の人に",
+"連絡先を聞かれる"
+],
+"es": [
+"En el café",
+"te piden tu número"
+]
+},
+{
+"ko": [
+"할머니 집밥을",
+"일주일 내내 먹음"
+],
+"icon": "bowl",
+"en": [
+"Grandma's cooking",
+"all week long"
+],
+"ja": [
+"おばあちゃんのごはんを",
+"1週間ずっと食べる"
+],
+"es": [
+"Comida de la abuela",
+"toda la semana"
+]
+},
+{
+"ko": [
+"걷다 보니",
+"만 보 넘음"
+],
+"icon": "stairs",
+"en": [
+"You go for a walk:",
+"10,000 steps"
+],
+"ja": [
+"歩いてたら",
+"1万歩超えてた"
+],
+"es": [
+"Sales a caminar",
+"y son diez mil pasos"
+]
+},
+{
+"ko": [
+"마지막 한 조각이",
+"제일 큰 조각임"
+],
+"icon": "bowl",
+"en": [
+"The last slice",
+"is the biggest"
+],
+"ja": [
+"最後のひと切れが",
+"いちばん大きい"
+],
+"es": [
+"El último pedazo",
+"es el más grande"
+]
+},
+{
+"ko": [
+"집에",
+"좋은 소식이 도착함"
+],
+"icon": "house",
+"en": [
+"Good news",
+"arrives at your door"
+],
+"ja": [
+"うちに",
+"いい知らせが届く"
+],
+"es": [
+"A tu casa",
+"llega una buena noticia"
+]
+},
+{
+"ko": [
+"달력 넘길 때마다",
+"빨간 날임"
+],
+"icon": "clock",
+"en": [
+"Every calendar page",
+"is full of days off"
+],
+"ja": [
+"カレンダーをめくるたび",
+"祝日"
+],
+"es": [
+"Cada mes",
+"trae más feriados"
+]
+},
+{
+"ko": [
+"면세점에서",
+"마지막 하나 잡음"
+],
+"icon": "star",
+"en": [
+"Duty-free:",
+"you grab the last one"
+],
+"ja": [
+"免税店で",
+"最後のひとつをゲット"
+],
+"es": [
+"En el duty free",
+"te llevas el último"
+]
+},
+{
+"ko": [
+"걷는 길마다",
+"꽃길임"
+],
+"icon": "clover",
+"en": [
+"Every path you take",
+"is lined with flowers"
+],
+"ja": [
+"歩く道が",
+"全部花道"
+],
+"es": [
+"Todos tus caminos",
+"tienen flores"
+]
+},
+{
+"ko": [
+"친구가",
+"내 자랑을 하고 다님"
+],
+"icon": "pals",
+"en": [
+"Your friend brags",
+"about you"
+],
+"ja": [
+"友達が",
+"自分の自慢をして回る"
+],
+"es": [
+"Tus amigos",
+"presumen de ti"
+]
+},
+{
+"ko": [
+"월요일이",
+"금요일처럼 신남"
+],
+"icon": "clock",
+"en": [
+"Monday feels",
+"like Friday"
+],
+"ja": [
+"月曜日が",
+"金曜日みたいに楽しい"
+],
+"es": [
+"El lunes",
+"se siente como viernes"
+]
+},
+{
+"ko": [
+"지하철에서",
+"바로 앉음"
+],
+"icon": "clover",
+"en": [
+"On the subway",
+"you get a seat right away"
+],
+"ja": [
+"電車で",
+"すぐ座れる"
+],
+"es": [
+"En el metro",
+"encuentras asiento"
+]
+},
+{
+"ko": [
+"친구 결혼식에서",
+"부케 받음"
+],
+"icon": "heart",
+"en": [
+"At your friend's wedding",
+"you catch the bouquet"
+],
+"ja": [
+"友達の結婚式で",
+"ブーケを受け取る"
+],
+"es": [
+"En la boda",
+"atrapas el ramo"
+]
+},
+{
+"ko": [
+"판다가",
+"내 옆에서 낮잠 잠"
+],
+"icon": "moon",
+"en": [
+"A panda naps",
+"next to you"
+],
+"ja": [
+"パンダが",
+"隣で昼寝する"
+],
+"es": [
+"Un panda",
+"toma la siesta a tu lado"
+]
+},
+{
+"ko": [
+"화장이",
+"찰떡같이 먹음"
+],
+"icon": "mark",
+"en": [
+"Your makeup",
+"is flawless"
+],
+"ja": [
+"メイクのノリが",
+"最高"
+],
+"es": [
+"Tu maquillaje",
+"queda impecable"
+]
+},
+{
+"ko": [
+"말로만 하던 여행",
+"진짜 출발함"
+],
+"icon": "sun",
+"en": [
+"Your \"someday\" trip",
+"finally happens"
+],
+"ja": [
+"口だけだった旅行に",
+"本当に出発する"
+],
+"es": [
+"El viaje que tanto decías",
+"por fin sale"
+]
+},
+{
+"ko": [
+"할아버지가",
+"게임 같이 해 주심"
+],
+"icon": "pals",
+"en": [
+"Grandpa plays",
+"video games with you"
+],
+"ja": [
+"おじいちゃんが",
+"一緒にゲームしてくれる"
+],
+"es": [
+"Tu abuelo juega",
+"videojuegos contigo"
+]
+},
+{
+"ko": [
+"신호가 바뀌면",
+"박수가 나옴"
+],
+"icon": "light",
+"en": [
+"The light turns green",
+"and people clap"
+],
+"ja": [
+"信号が変わると",
+"拍手が起きる"
+],
+"es": [
+"Cambia el semáforo",
+"y te aplauden"
+]
+},
+{
+"ko": [
+"통장 잔고가",
+"전화번호만 해짐"
+],
+"icon": "coin",
+"en": [
+"Your bank balance",
+"looks like a phone number"
+],
+"ja": [
+"貯金の桁が",
+"電話番号くらいある"
+],
+"es": [
+"Tu saldo parece",
+"un número de teléfono"
+]
+},
+{
+"ko": [
+"램프의 요정이",
+"소원 무제한이라 함"
+],
+"icon": "star",
+"en": [
+"The genie says",
+"unlimited wishes"
+],
+"ja": [
+"ランプの精に",
+"「願いは無制限」と言われる"
+],
+"es": [
+"El genio te da",
+"deseos ilimitados"
+]
+},
+{
+"ko": [
+"내 농담에",
+"그 사람이 제일 크게 웃음"
+],
+"icon": "heart",
+"en": [
+"Your crush laughs",
+"loudest at your jokes"
+],
+"ja": [
+"自分の冗談に",
+"あの人がいちばん笑う"
+],
+"es": [
+"Con tu chiste",
+"tu crush es quien más ríe"
+]
+},
+{
+"ko": [
+"졸업사진이",
+"다시 유행함"
+],
+"icon": "idc",
+"en": [
+"Your graduation photo look",
+"is back in style"
+],
+"ja": [
+"卒業写真の髪型が",
+"また流行る"
+],
+"es": [
+"Tu look de graduación",
+"vuelve a estar de moda"
+]
+},
+{
+"ko": [
+"화분 이름이",
+"꽃말대로 됨"
+],
+"icon": "clover",
+"en": [
+"Your flowers' meaning",
+"comes true"
+],
+"ja": [
+"鉢植えの花言葉が",
+"本当になる"
+],
+"es": [
+"El mensaje de tus flores",
+"se cumple"
+]
+},
+{
+"ko": [
+"신호등이 볼 때마다",
+"초록불임"
+],
+"icon": "light",
+"en": [
+"Every traffic light",
+"is green"
+],
+"ja": [
+"信号が",
+"全部青"
+],
+"es": [
+"Todos los semáforos",
+"en verde"
+]
+},
+{
+"ko": [
+"올해 목표",
+"상반기에 다 이룸"
+],
+"icon": "mark",
+"en": [
+"This year's goals:",
+"done by June"
+],
+"ja": [
+"今年の目標",
+"上半期に全部達成"
+],
+"es": [
+"Las metas del año:",
+"listas en junio"
+]
+},
+{
+"ko": [
+"머릿결이",
+"광고 모델임"
+],
+"icon": "idc",
+"en": [
+"Your hair",
+"belongs in a shampoo ad"
+],
+"ja": [
+"髪が",
+"シャンプーのCMみたい"
+],
+"es": [
+"Tu pelo",
+"es de comercial de champú"
+]
+},
+{
+"ko": [
+"조명 하나로",
+"방이 카페가 됨"
+],
+"icon": "house",
+"en": [
+"One lamp",
+"turns your room into a café"
+],
+"ja": [
+"照明ひとつで",
+"部屋がカフェになる"
+],
+"es": [
+"Una lámpara",
+"convierte tu cuarto en café"
+]
+},
+{
+"ko": [
+"사는 붕어빵마다",
+"하나 더 줌"
+],
+"icon": "fish",
+"en": [
+"Every fish-shaped waffle",
+"comes with a free one"
+],
+"ja": [
+"たい焼きを買うたび",
+"1個おまけ"
+],
+"es": [
+"Por cada waffle de pez",
+"te regalan otro"
+]
+},
+{
+"ko": [
+"보고 싶다고 하면",
+"바로 달려옴"
+],
+"icon": "heart",
+"en": [
+"You say \"I miss you\"",
+"and they come running"
+],
+"ja": [
+"「会いたい」と言うと",
+"すぐ飛んできてくれる"
+],
+"es": [
+"Dices «te extraño»",
+"y viene corriendo"
+]
+},
+{
+"ko": [
+"새들이",
+"내 이름으로 노래함"
+],
+"icon": "pals",
+"en": [
+"The birds sing",
+"your name"
+],
+"ja": [
+"鳥たちが",
+"自分の名前で歌ってる"
+],
+"es": [
+"Los pájaros cantan",
+"tu nombre"
+]
+},
+{
+"ko": [
+"작년 코트에서",
+"오만 원 나옴"
+],
+"icon": "bill",
+"en": [
+"Last year's coat",
+"has cash in the pocket"
+],
+"ja": [
+"去年のコートから",
+"1万円札が出てくる"
+],
+"es": [
+"En el abrigo del año pasado",
+"aparece un billete"
+]
+},
+{
+"ko": [
+"다람쥐가",
+"도토리 나눠 줌"
+],
+"icon": "clover",
+"en": [
+"A squirrel",
+"shares its acorns"
+],
+"ja": [
+"リスが",
+"どんぐりを分けてくれる"
+],
+"es": [
+"Una ardilla",
+"te comparte sus bellotas"
+]
+},
+{
+"ko": [
+"온 가족이",
+"노래방에서 떼창함"
+],
+"icon": "star",
+"en": [
+"Your whole family sings",
+"at karaoke"
+],
+"ja": [
+"家族みんなで",
+"カラオケ大合唱"
+],
+"es": [
+"Toda la familia canta",
+"en el karaoke"
+]
+},
+{
+"ko": [
+"고기 굽는 날",
+"바람이 도와줌"
+],
+"icon": "sun",
+"en": [
+"Barbecue day:",
+"the wind is on your side"
+],
+"ja": [
+"バーベキューの日",
+"風が味方してくれる"
+],
+"es": [
+"Día de parrillada:",
+"el viento ayuda"
+]
+},
+{
+"ko": [
+"유성우를",
+"맨눈으로 봄"
+],
+"icon": "moon",
+"en": [
+"You see a meteor shower",
+"with your own eyes"
+],
+"ja": [
+"流星群を",
+"肉眼で見る"
+],
+"es": [
+"Ves una lluvia de estrellas",
+"a simple vista"
+]
+},
+{
+"ko": [
+"온 집안에",
+"갓 지은 밥 냄새"
+],
+"icon": "bowl",
+"en": [
+"Your home smells",
+"of fresh-cooked food"
+],
+"ja": [
+"家じゅう",
+"炊きたてごはんの香り"
+],
+"es": [
+"Toda la casa huele",
+"a comida recién hecha"
+]
+},
+{
+"ko": [
+"검진표에",
+"A만 가득함"
+],
+"icon": "mark",
+"en": [
+"Your health report:",
+"all A's"
+],
+"ja": [
+"健康診断が",
+"オールA"
+],
+"es": [
+"Tus análisis:",
+"todo perfecto"
+]
+}
+]

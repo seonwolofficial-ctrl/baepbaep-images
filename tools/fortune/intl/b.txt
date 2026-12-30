@@ -1,0 +1,160 @@
+160|Your shopping cart:/all paid in one go|カートの中身を/一気に全部買う|Tu carrito de compras:/te lo llevas todo
+161|You get/a handwritten letter|手書きの手紙を/もらう|Te llega/una carta escrita a mano
+162|One idea of yours/changes the world|ひとつのアイデアが/世界を変える|Una idea tuya/cambia el mundo
+163|First date:/you laugh till the last train|初デートで/終電まで笑いっぱなし|Primera cita:/risas hasta el último metro
+164|You pick one persimmon/and it's pure honey|柿をひとつ取ったら/蜜みたいに甘い|Cortas una fruta/y es pura miel
+165|Your book/becomes a bestseller|自分の本が/ベストセラーになる|Tu libro/es un éxito de ventas
+166|You text them:/reply in one second|送った瞬間/1秒で返信が来る|Mandas un mensaje:/responde en un segundo
+167|A secondhand bag/holds a lucky letter|古着屋のバッグから/幸運の手紙が出てくる|En un bolso usado/hay una carta de la suerte
+168|You laugh so much/you get abs|笑いすぎて/腹筋が割れる|De tanto reír/te salen abdominales
+169|A magpie/brings good news|小鳥が/いい知らせを運んでくる|Un pájaro/te trae buenas noticias
+170|Dinner at home:/only your favorites|うちのおかずが/好きなものだけ|En casa cocinan/solo lo que te gusta
+171|Dad buys Mom/flowers|お父さんが/お母さんに花を買ってくる|Tu papá le lleva/flores a tu mamá
+172|You open the fridge:/full of good stuff|冷蔵庫を開けると/おいしいものだらけ|Abres el refri/y está lleno de cosas ricas
+173|Every time you smile/hearts skip a beat|笑うたびに/まわりがときめく|Cuando sonríes/se derriten todos
+174|Outside your hotel window:/the ocean|宿の窓の外が/海|Por la ventana del hotel:/el mar
+175|The fairy tale hero/was you all along|おとぎ話の主人公が/自分だった|En el cuento de hadas/tú eras protagonista
+176|You make a friend/for life|一生の友達が/できる|Haces una amistad/para toda la vida
+177|Your favorite person/is you|自分のことを/いちばん好きになる|Tu persona favorita/eres tú
+178|At eighty you two/still share pizza|80歳になっても/一緒におやつを食べる|A los ochenta/siguen compartiendo tacos
+179|Your quiet dad says/"I love you"|無口な父が/「大好きだ」と言う|Tu papá, tan serio,/te dice «te quiero»
+180|First try:/passed|一発/合格|A la primera/apruebas
+181|Your best friends/live next door|友達と/お隣さんになる|Tus mejores amigos/viven al lado
+182|A butterfly lands/on your shoulder|蝶が/肩にとまる|Una mariposa/se posa en tu hombro
+183|Your whole family/has many years together|家族みんなで/ずっと一緒に過ごす|Toda la familia/junta por muchos años
+184|A friend shows you/your new favorite movie|友達のおかげで/人生の一本に出会う|Te recomiendan/la película de tu vida
+185|Summer vacation:/one whole month|夏休みが/まるまる1か月|Vacaciones de verano:/un mes entero
+186|Money/follows you around|お金が/ついてくる|El dinero/te sigue a todas partes
+187|You enter a quiz show/and win|クイズ大会に出て/優勝|Vas a un concurso/y ganas
+188|Dad drives over/to pick you up|父が/車で迎えに来てくれる|Tu papá/pasa por ti en el auto
+189|What you kept doing/starts to shine|続けてきたことが/輝きだす|Tu constancia/empieza a brillar
+190|Driving test:/perfect score|運転免許/満点合格|Examen de manejo:/puntaje perfecto
+191|Your favorite star/says your name|推しが/名前を呼んでくれる|Tu artista favorito/dice tu nombre
+192|Your favorite show:/season 2 confirmed|好きなドラマの/シーズン2が決定|Tu serie favorita:/confirman la temporada 2
+193|The coin you found/is a rare treasure|拾ったコインが/実はお宝|La moneda que hallaste/vale una fortuna
+194|The last page/is a happy ending|最後のページが/ハッピーエンド|La última página/es un final feliz
+195|Your barbecue/is grilled just right|焼き肉が/絶妙な焼き加減|Tu carne asada/queda en su punto
+196|Your laundry/smells like sunshine|洗濯物が/お日さまのにおい|Tu ropa limpia/huele a sol
+197|Santa/drops by in spring too|サンタが/春にも来る|Papá Noel/también pasa en primavera
+198|In the family photo/everyone is beaming|家族写真で/みんな満面の笑み|En la foto familiar/todos sonríen
+199|So many awards/you're too busy|賞をもらうのに/大忙し|Tantos premios/que no te da tiempo
+200|Your skin/glows on its own|肌が/勝手に輝く|Tu piel/brilla sola
+201|Every coincidence/goes your way|偶然が/全部いいほうに転ぶ|Cada casualidad/juega a tu favor
+202|Your first love says/you were theirs too|初恋の人に/「自分も初恋だった」と言われる|Tu primer amor dice/que también fuiste el suyo
+203|Head hits the pillow:/instant sweet sleep|横になったら/すぐ熟睡|Te acuestas/y duermes delicioso
+204|You meet/the love of your life|一生の恋に/出会う|Conoces/al amor de tu vida
+205|That place you dreamed of:/you're there|行きたかった場所に/本当に行ける|Al lugar que querías/vas de verdad
+206|The most laughs/you've ever had|人生で/いちばん笑う|Te ríes más/que nunca
+207|Your heart/gets rich|心が/お金持ちになる|Tu corazón/se hace millonario
+208|Last day of the sale:/you made it|セール最終日に/すべり込みで買える|Último día de rebajas:/llegas justo a tiempo
+209|Your hair/shines like silk|髪に/つやが出る|Tu pelo/brilla como seda
+210|The thing you hesitated on/was your best choice|迷っていたことが/最高の選択になる|Lo que dudabas hacer/es tu mejor decisión
+211|Everyone remembers/your birthday|誕生日を/みんなが覚えてる|Todos se acuerdan/de tu cumpleaños
+212|The first sip of coffee:/always perfect|コーヒーのひと口目が/いつも完璧|El primer sorbo de café:/siempre perfecto
+213|Fish swim/in a heart shape|魚が/ハートの形に泳ぐ|Los peces nadan/en forma de corazón
+214|All your socks/have their match|靴下が/全部そろう|Todos tus calcetines/tienen pareja
+215|Your shirt/irons itself|シャツが/アイロンいらず|Tu camisa/se plancha sola
+216|You order a small:/a large arrives|小盛りを頼んだら/大盛りが来る|Pides porción chica/y llega la grande
+217|You stroll above the clouds/in a hot-air balloon|気球に乗って/雲の上を散歩する|Paseas en globo/sobre las nubes
+218|Ice cream:/buy one, get one free|アイスで/当たりが出てもう1本|Helado:/dos por uno
+219|The breeze/is just right|風が/ちょうどいい|La brisa/está perfecta
+220|The gift envelope/is nice and thick|おこづかいの封筒が/分厚い|El sobre de regalo/viene bien gordito
+221|You guessed on the test:/all correct|勘で書いた答えが/全部正解|Respondes al azar:/todas correctas
+222|Train ride:/you get the window seat|電車の窓側の席/ゲット|En el tren te toca/ventanilla
+223|Pineapple and pizza/finally make up|パイナップルとピザが/仲直りする|La piña y la pizza/hacen las paces
+224|You two always order/the same thing|ふたりが選ぶメニューが/いつも同じ|Los dos piden siempre/lo mismo
+225|Running/becomes fun|走るのが/楽しくなる|Correr/te empieza a gustar
+226|The moon/received your wish|お月さまが/願いを受け付けました|La luna/recibió tu deseo
+227|The proposal/is like a movie|プロポーズが/映画みたい|La propuesta de matrimonio/es de película
+228|A penguin/offers a handshake|ペンギンが/握手を求めてくる|Un pingüino/te da la mano
+229|Your smile/gets even prettier|笑顔が/もっとすてきになる|Tu sonrisa/es aún más linda
+230|Your niece/likes you best|めいっ子が/いちばんなついてる|Tus sobrinos/te prefieren a ti
+231|They save you/the best bite|いちばんおいしい端っこを/ゆずってもらえる|Te guardan/el mejor bocado
+232|Every wish you made this year/comes true|今年の願いごとが/全部かなう|Todos tus deseos del año/se cumplen
+233|Your friend/treats you to lunch|友達が/ごはんをおごってくれる|Hoy la comida/la paga tu amigo
+234|Your houseplant/blooms|鉢植えが/花を咲かせる|Tu maceta/da flores
+235|Happiness:/lifetime subscription|幸せ/一生分サブスク済み|Felicidad:/suscripción de por vida
+236|Your voice/turns to honey|声が/はちみつみたいに甘くなる|Tu voz/es pura miel
+237|The price tag/lost a zero|値札の0が/ひとつ減ってる|Al precio/le falta un cero
+238|Butterflies:/you win a one-year pass|ときめき/1年分が当たる|Mariposas en el estómago:/pase de un año
+239|Coffee stamp card:/full|カフェのスタンプカード/全部たまる|Tarjeta del café:/llena de sellos
+240|The house in your dreams/is where you live|夢で見た家に/本当に住む|La casa que soñaste/ya es tu casa
+241|Better start practicing/your autograph|サインの練習/しておいたほうがいい|Ve practicando/tu autógrafo
+242|You stretch/and get taller|伸びをしたら/背が伸びた|Te estiras/y creces
+243|You took a time machine:/now is the best|タイムマシンに乗ったけど/今がいちばんいい|Viajas en el tiempo:/el ahora es lo mejor
+244|The remote/is right within reach|リモコンが/手の届くところにある|El control remoto/está a la mano
+245|You're about to confess/but they beat you to it|告白しようとしたら/先に告白された|Ibas a declararte/y se te adelantan
+246|Your pancake flip:/perfect landing|お好み焼きが/きれいにひっくり返る|Volteas el panqueque:/aterrizaje perfecto
+247|Your wallet is too full/to fold|財布が厚すぎて/閉まらない|Tu billetera no cierra/de tan llena
+248|Everything you do/goes smoothly|やることが/すいすい進む|Todo lo que haces/fluye
+249|Your pace/is the right pace|自分のペースが/ちょうどいいペース|Tu ritmo/es el ritmo correcto
+250|Clothes from your youth/suit you again|昔の服が/また似合う|Tu ropa de antes/te vuelve a quedar
+251|Good people/all around you|人の縁に/めちゃくちゃ恵まれる|Gente buena/por todos lados
+252|Your teacher/comes to learn from you|先生が/自分に習いに来る|Tu maestro/viene a aprender de ti
+253|Someone is happier/about your win than you are|自分のことのように/喜んでくれる人がいる|Alguien celebra tus logros/más que tú
+254|Applause/follows you everywhere|拍手が/ついてくる|Los aplausos/te siguen
+255|You ride a dragon/around the sky|ドラゴンに乗って/空をひとまわり|Das una vuelta por el cielo/en dragón
+256|Whatever you crave/you order it all|食べたいもの/全部頼める|Se te antoja todo/y lo pides todo
+257|You redo/your parents' wedding photo|両親の結婚写真を/撮り直してあげる|Les regalas a tus padres/otra foto de boda
+258|Your dinner table/is full of laughter|食卓が/笑い声でいっぱい|Tu mesa/se llena de risas
+259|You get/three more wishes|願いごとが/あと3つ増える|Te dan/tres deseos más
+260|On your trip you find/a new favorite spot|旅先に/行きつけの店ができる|En tu viaje encuentras/tu lugar de siempre
+261|Every time you look up:/rainbow skies|空を見るたび/虹色|Cada vez que miras el cielo/hay arcoíris
+262|Your nap/was the perfect length|昼寝して/すっきり目が覚める|Tu siesta/dura justo lo ideal
+263|Full Wi-Fi/everywhere you go|Wi-Fiが/どこでもバリバリ|El wifi/vuela en todas partes
+264|They peel a tangerine/and feed you a slice|みかんをむいて/食べさせてくれる|Te pelan una mandarina/y te dan un gajo
+265|Your eyes/sparkle|目が/きらきらしてくる|Tus ojos/brillan
+266|Jump rope:/100 in a row|縄跳び/100回連続で跳べる|Saltas la cuerda:/cien seguidas
+267|The legendary sword/fits your hand|伝説の剣が/手になじむ|La espada legendaria/te queda perfecta
+268|The bus arrives/right on time for you|バスが/ちょうど来る|El autobús/llega justo contigo
+269|An old pocket hides/a gift card|古い上着のポケットから/商品券が出てくる|En un bolsillo viejo/hay una tarjeta de regalo
+270|Wherever you go/someone's on your side|どこへ行っても/味方ができる|A donde vayas/alguien está de tu lado
+271|Your shaved ice/is a mountain|かき氷が/山盛りで出てくる|Tu raspado/llega como una montaña
+272|Today's fortune/never expires|今日の運勢が/一生有効|La suerte de hoy/no caduca
+273|Grandma slips you/some cash|おばあちゃんが/おこづかいをくれる|Tu abuela/te da dinerito
+274|After a good sweat/you feel like flying|汗をかいたあと/飛べそうなくらい軽い|Después de sudar/sientes que vuelas
+275|Your sofa/hugs you back|ソファが/ぎゅっと抱きしめてくれる|Tu sofá/te abraza
+276|You're loved/and it shows|愛されてるのが/顔に出る|Te quieren/y se te nota
+277|A unicorn/shows up at the bus stop|ユニコーンが/バス停に来る|Un unicornio/llega a la parada
+278|You and your friends/take that trip|友達と/旅行に行く|Con tus amigos/te vas de viaje
+279|Your interviewer/becomes your fan|面接官が/自分のファンになる|En la entrevista/se enamoran de tu talento
+280|Your parrot only learns/compliments|オウムが/ほめ言葉だけ覚える|Tu loro solo aprende/halagos
+281|You're on the news/for something good|ニュースに/いいことで出る|Sales en las noticias/por algo bueno
+282|Down a side street:/a hidden gem|路地の奥で/隠れた名店を見つける|Al fondo del callejón/hallas un restaurante joya
+283|Success:/stamped and approved|成功/ハンコ押しました|Éxito:/sellado y aprobado
+284|In the desert you sleep/under a blanket of stars|砂漠で/星の布団で眠る|Duermes en el desierto/bajo un manto de estrellas
+285|Your first attempt/sets a new record|初挑戦が/新記録|Tu primer intento/es un récord
+286|Everything you touch/turns to gold|触れるものが/全部金になる|Todo lo que tocas/se vuelve oro
+287|JACKPOT/The very thing you wish for|大吉/あなたの願い、そのもの|¡PREMIO MAYOR!/Justo eso que deseas
+288|New shoes:/comfy from day one|新しい靴が/初日から楽|Zapatos nuevos:/cómodos desde el día uno
+289|Your package arrives/a day early|荷物が/1日早く届く|Tu paquete llega/un día antes
+290|Every guest/leaves you good luck|お客さんが来るたび/福を置いていく|Cada visita/te deja buena suerte
+291|A friend you miss/reaches out first|会いたかった友達から/連絡が来る|Esa amistad que extrañas/te escribe primero
+292|Your sibling/does the dishes|きょうだいが/皿洗いしてくれる|En casa alguien más/lava los platos
+293|At the campsite you find/a whale in the stars|キャンプ場で/くじら座を見つける|Acampando encuentras/la constelación de la ballena
+294|Put on a school uniform:/still works|制服を着ても/違和感なし|Con uniforme escolar/pasas sin problema
+295|A magic lamp,/secondhand|魔法のランプを/中古で手に入れる|Consigues una lámpara mágica/de segunda mano
+296|Love luck:/five stars|恋愛運/星5つ|Suerte en el amor:/cinco estrellas
+297|Your mind/is calm as a lake|心が/湖みたいに静か|Tu mente/es un lago en calma
+298|A cloud-soft loaf/gets delivered|雲みたいなパンが/届く|Te llega a casa/un pan de nube
+299|Glasses on or off:/gorgeous|メガネをかけても外しても/すてき|Con o sin lentes/te ves genial
+300|The restaurant adds/a dish on the house|サービスで/一品ついてくる|El restaurante/te invita un plato
+301|Even plain water/feels refreshing|水を飲むだけで/爽快|Hasta el agua/te sabe a gloria
+302|Shooting stars/every night|流れ星が/毎晩落ちる|Estrellas fugaces/cada noche
+303|The new snacks/are all your taste|コンビニの新商品が/全部好み|Los snacks nuevos/son todos de tu gusto
+304|More and more reasons/for applause|拍手されることが/次々起きる|Cada vez más motivos/para aplaudirte
+305|Your selfie:/perfect on the first shot|自撮りが/1枚目で成功|Tu selfie/sale a la primera
+306|You spoil your parents/with cash|両親に/おこづかいをどーんと渡す|Consientes a tus padres/con dinero
+307|In bed or out of it:/paradise|布団の中も外も/天国|Dentro o fuera de la cama:/el paraíso
+308|A witch/doubles your luck|魔女が/幸運を2倍にしてくれる|Una bruja/te duplica la suerte
+309|Your points/snowball|ポイントが/雪だるま式に増える|Tus puntos/crecen como bola de nieve
+310|Password:/right on the first try|パスワードが/一発で通る|Tu contraseña/entra a la primera
+311|Your love/comes back doubled|愛が/2倍になって返ってくる|El amor que das/vuelve al doble
+312|Body and soul:/springtime|体も心も/春|Cuerpo y alma/en primavera
+313|You're the one/giving the allowance|おこづかいを/あげる側になる|Ahora eres tú/quien da el dinerito
+314|The outfit you imagined/is in your closet|想像した服が/クローゼットにある|La ropa que imaginaste/está en tu clóset
+315|Every quest/pays out big|クエストのたび/報酬ざくざく|Cada misión/da grandes recompensas
+316|Your person/only has eyes for you|好きな人が/自分だけを見てくれる|Tu persona especial/solo tiene ojos para ti
+317|Your old dream/gets an address|長年の夢が/住所を持つ|Tu viejo sueño/ya tiene dirección
+318|Youth:/auto-renewed|若さ/自動更新されました|Juventud:/renovación automática
+319|The building/has your name on it|ビルの名前が/自分の名前|El edificio/lleva tu nombre

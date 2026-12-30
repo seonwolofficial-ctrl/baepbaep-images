@@ -1,0 +1,160 @@
+0|Invisibility cloaks/are on sale|透明マントが/セール中|Capas de invisibilidad/en oferta
+1|Every dumpling/is packed full|餃子の具が/ぎっしり|Tus empanadas/vienen bien rellenas
+2|Your presentation/ends up in textbooks|自分の発表が/教科書に載る|Tu exposición/sale en los libros
+3|The day you wanted/comes every day|理想の一日が/毎日来る|El día que soñabas/llega a diario
+4|Every meal/tastes amazing|ごはんが/毎日最高|Cada comida/sabe increíble
+5|You and an old friend/pick up right where you left off|昔の友達と/昨日ぶりみたいに話す|Con tu amistad de antes/todo sigue igual
+6|Rock paper scissors:/you always win|じゃんけん/全勝|Piedra, papel o tijera:/siempre ganas
+7|Good news is booked/for your family|わが家に/おめでたい予定あり|En tu casa/habrá que celebrar
+8|Someone you missed/comes to see you|会いたかった人が/会いに来る|Quien extrañabas/viene a verte
+9|You win/a subscriber giveaway|登録者プレゼントに/当選|Ganas un sorteo/para suscriptores
+10|Your bathtub/overflows with bubbles|お風呂が/泡でいっぱい|Tu bañera/se llena de espuma
+11|Every day/feels like your birthday|毎日が/誕生日みたい|Cada día/parece tu cumpleaños
+12|Your couple photo/becomes the wallpaper|ふたりの写真が/待ち受けになる|Su foto juntos/es el fondo de pantalla
+13|Your snowman/lasts until summer|雪だるまが/夏まで溶けない|Tu muñeco de nieve/dura hasta el verano
+14|The longer you waited/the bigger it comes|待った分だけ/大きくなって来る|Cuanto más esperaste/más grande llega
+15|Your charger/reaches the bed|充電コードが/ベッドまで届く|El cargador/llega hasta la cama
+16|Hidden objects:/found in one second|間違い探し/1秒でクリア|Busca las diferencias:/un segundo y listo
+17|A stranger you passed/was the one|すれ違った人が/運命の人だった|Con quien te cruzaste/era el amor de tu vida
+18|Your experiment/works first try|実験が/一発で成功|Tu experimento/sale a la primera
+19|You can't wait/for tomorrow|明日が/待ち遠しい|Te mueres de ganas/de que sea mañana
+20|Everything you say/gets quoted|言うことが/全部名言になる|Todo lo que dices/es una gran frase
+21|You wake up in a panic/but it's Saturday|焦って起きたら/土曜日だった|Despiertas con susto/y es sábado
+22|A bunny/shares its carrot|うさぎが/にんじんを分けてくれる|Un conejo/te invita zanahoria
+23|You hear "I love you"/every single day|毎日/「好き」と言われる|Todos los días/te dicen «te quiero»
+24|Your friend buys/matching socks|友達が/おそろいの靴下をくれる|Alguien te regala/calcetines a juego
+25|A cat purrs/on your belly|猫がお腹の上で/ゴロゴロ言う|Un gato ronronea/en tu panza
+26|You find a friend/who'd come at 3 a.m.|夜中でも来てくれる/友達ができる|Tendrás una amistad/que llega a las 3 a. m.
+27|Compliments are served/three meals a day|ほめ言葉が/一日三食出てくる|Te sirven halagos/tres veces al día
+28|A fairy/cleans your room|妖精が/部屋を片づけてくれる|Un hada/ordena tu cuarto
+29|Checking your balance/makes you smile|通帳を見るたび/にやける|Ves tu cuenta/y sonríes
+30|Your haircut:/best of your life|美容院で/人生最高の髪型になる|Tu corte de pelo:/el mejor de tu vida
+31|Your crush/confesses first|好きな人から/告白される|Quien te gusta/se declara primero
+32|The exam only asks/what you studied|勉強したところだけ/試験に出る|En el examen solo cae/lo que estudiaste
+33|You make friends/with a tiny bird|小鳥の友達が/できる|Haces amistad/con un pajarito
+34|A genius idea hits you/in the shower|シャワー中に/天才的にひらめく|Te llega una idea genial/en la ducha
+35|A biography comes out/about you|自分の伝記が/出版される|Escriben un libro/sobre tu vida
+36|You wake up/with dimples|えくぼが/できる|Te salen/hoyuelos
+37|Something you made/starts a trend|自分の作ったものが/流行る|Algo que hiciste/se pone de moda
+38|Your family/has only reasons to laugh|家族に/笑えることばかり起きる|En tu familia/solo hay motivos para reír
+39|Late-night calls/end in laughter|夜中の電話が/笑って終わる|Las llamadas de noche/terminan en risas
+40|Good luck/memorized your address|幸運が/うちの住所を覚えた|La suerte/se sabe tu dirección
+41|Even from behind/you look famous|後ろ姿だけで/芸能人だと思われる|Hasta de espaldas/pareces celebridad
+42|Your hotel room/gets upgraded to a suite|ホテルの部屋が/スイートに変わる|Tu cuarto de hotel/ahora es una suite
+43|2027:/you're the main character|2027年は/自分が主人公|En 2027/tú eres protagonista
+44|Broom license:/passed first try|ほうきの免許/一発合格|Licencia de escoba:/a la primera
+45|Your drawing/sells at auction|自分の絵が/オークションで売れる|Tu dibujo/se vende en subasta
+46|All those books you bought:/finished|積んでた本を/全部読み切る|Los libros pendientes:/todos leídos
+47|A sparrow/starts a conversation|すずめが/話しかけてくる|Un gorrión/te saca conversación
+48|Gray hair and all,/still holding hands|白髪になっても/手をつないで歩く|Con canas y todo,/siguen de la mano
+49|You race a turtle:/you both win|カメと競走して/ふたりとも勝つ|Carrera con la tortuga:/ganan los dos
+50|The noodle water:/perfect every time|ラーメンのお湯が/一発でぴったり|El agua del ramen:/justa a la primera
+51|You swim/with sea turtles|ウミガメと/一緒に泳ぐ|Nadas/con tortugas marinas
+52|Your crush plays/your playlist too|自分のプレイリストを/あの人も聴いてる|Tu playlist/también la escucha tu crush
+53|Your robot vacuum/sings to you|ロボット掃除機が/歌い出す|Tu robot aspiradora/canta
+54|You finally hear/what you needed to hear|聞きたかった言葉を/言ってもらえる|Por fin te dicen/lo que querías oír
+55|Your lucky number/is your phone number|ラッキーナンバーが/自分の電話番号|Tu número de la suerte/es tu teléfono
+56|Your friends throw you/a surprise party|友達が/サプライズパーティーを開く|Tus amigos te hacen/una fiesta sorpresa
+57|Sunny skies/your whole trip|旅行中/ずっと晴れ|Todo el viaje/con sol
+58|You open a book/to the exact line you need|本を開くと/必要な一文が出てくる|Abres un libro/justo en la frase que necesitas
+59|You laugh so hard/your belly button runs off|笑いすぎて/おへそが家出する|Se ríen tanto/que se te escapa el ombligo
+60|Karaoke night:/free extra time all night|みんなで行ったカラオケ/ずっと無料延長|En el karaoke/les regalan más tiempo
+61|Gold axe, silver axe:/you get both|金の斧も銀の斧も/両方もらえる|Hacha de oro o de plata:/te dan las dos
+62|A cloud/looks just like you|雲が/自分の顔の形|Una nube/tiene tu cara
+63|Supermarket samples/are a full-course meal|試食コーナーが/フルコース|Las muestras del súper/son un menú completo
+64|You crack an egg:/two yolks|卵を割ると/黄身がふたつ|Rompes un huevo:/dos yemas
+65|Everyone is early/and waiting for you|待ち合わせ場所に/みんなもう来てる|Llegas a la cita/y ya están todos
+66|Gold is found/right by your house|家の前で/金鉱が見つかる|Descubren oro/frente a tu casa
+67|Photos your friends take/all look great|友達が撮ってくれた写真/全部盛れてる|Las fotos que te toman/salen todas bien
+68|Your strawberry cake/never runs out of berries|いちごケーキから/いちごが出続ける|Tu pastel de fresas/tiene fresas sin fin
+69|Claw machine:/first try|クレーンゲーム/一発で取れる|Máquina de peluches:/a la primera
+70|Your joints/are 20 again|関節が/二十歳|Tus rodillas/tienen 20 años
+71|You know more slang/than the kids do|めいっ子より/流行語にくわしい|Sabes más jerga/que tus sobrinos
+72|Your heart/flutters every day|心が/毎日きゅんとする|Tu corazón/siente cosquillas a diario
+73|Your window has/a sunset every day|窓の外が/毎日夕焼けの名所|Por tu ventana/hay atardecer a diario
+74|Your posture:/runway model|姿勢が/モデル並みにきれい|Tu postura:/de modelo
+75|You win a prize/at a talent show|のど自慢で/人気賞をもらう|En un show de talentos/te llevas un premio
+76|Your shoelaces/stay tied all day|靴ひもが/一日中ほどけない|Tus agujetas/no se sueltan en todo el día
+77|You sparkle/down to your fingernails|爪の先まで/きらきら|Brillas/hasta en las uñas
+78|Your soup stays hot/to the last sip|スープが/最後まで熱々|La sopa sigue caliente/hasta el final
+79|Every watermelon you pick/is perfectly sweet|選んだスイカが/全部甘い|Cada sandía que eliges/sale dulce
+80|"You look so young"/three times a day|「若く見える」と/一日三回言われる|«Qué joven te ves»/tres veces al día
+81|A dragon/becomes your friend|ドラゴンと/友達になる|Un dragón/se hace tu amigo
+82|"You're doing great"/you hear it a lot|「よくやってるね」と/何度も言われる|«Lo haces muy bien»/te lo dicen seguido
+83|You get flowers/for no reason|花束を/理由もなくもらう|Te dan flores/sin motivo
+84|Your crush's favorite song/is one you recommended|あの人のお気に入り曲が/自分のおすすめだった|Su canción favorita/se la recomendaste tú
+85|It rains/cotton candy|空から/綿あめが降ってくる|Llueve/algodón de azúcar
+86|Your bangs/behave on the first try|前髪が/一発で決まる|Tu flequillo/queda a la primera
+87|You wake up/humming|毎朝/鼻歌が出る|Cada mañana/tarareas
+88|Your secret crush/likes you back|片思いが/両思いになる|Tu amor secreto/es correspondido
+89|Whatever you wear/it's a photo shoot|何を着ても/雑誌の表紙|Te pongas lo que te pongas/es portada de revista
+90|Your hands and feet/are always warm|手も足も/いつもぽかぽか|Manos y pies/siempre calentitos
+91|That hobby you wanted to try?/You're a natural|やってみたかった趣味が/才能だった|Ese hobby que querías probar/era tu talento
+92|A new door/swings wide open|新しい扉が/大きく開く|Una puerta nueva/se abre de par en par
+93|Today you look/better than ever|今日の自分が/いちばんきれい|Hoy es/tu mejor versión
+94|Your bag of chestnuts/never runs out|焼き栗の袋から/いくらでも出てくる|Tu bolsa de castañas/nunca se acaba
+95|Karaoke score:/100|カラオケで/100点が出る|En el karaoke/sacas 100
+96|Your hot dog/has two sausages|ホットドッグの/ソーセージが2本|Tu hot dog/trae doble salchicha
+97|Your sweet potato/drips with honey|焼き芋から/蜜があふれる|Tu camote asado/chorrea miel
+98|The crosswalk/turns into a runway|横断歩道が/ランウェイになる|El paso de peatones/es tu pasarela
+99|Energy:/100% charged|元気/100%充電完了|Energía:/100 % de carga
+100|Your pen/never skips|ペンのインクが/最後までなめらか|Tu bolígrafo/nunca falla
+101|No map needed:/you find the way|地図がなくても/たどり着ける|Sin mapa/encuentras el camino
+102|A cat/comes to you first|猫のほうから/寄ってくる|Un gato/se acerca a ti primero
+103|Your idol says/they're a fan of yours|憧れの人に/「ファンです」と言われる|Tu ídolo dice/que te admira
+104|A pig in your dream/leaves you a piggy bank|夢に出た豚が/貯金箱をくれる|Sueñas con un cerdito/y te deja una alcancía
+105|The free gift/beats what you bought|おまけが/本体より豪華|El regalo gratis/es mejor que la compra
+106|Mom's text comes/with ten hearts|母からのLINEに/ハートが10個|Tu mamá te escribe/con diez corazones
+107|The chip bag/opens perfectly|お菓子の袋が/一発できれいに開く|La bolsa de papas/abre a la primera
+108|Your potion/is strawberry flavored|魔法の薬が/いちご味|Tu poción/sabe a fresa
+109|Your savings throw/a party for you|満期の定期預金が/お祝いしてくれる|Tus ahorros/te hacen una fiesta
+110|One umbrella,/two people|ひとつの傘で/ふたり歩く|Un paraguas/para dos
+111|The thing you dreamed of/really happens|夢見ていたことが/本当になる|Lo que soñabas/se hace realidad
+112|Your eyes meet/and you both smile|目が合うだけで/ふたりとも笑う|Se miran/y sonríen los dos
+113|You fly/up the stairs|階段も/飛ぶように上がれる|Subes las escaleras/volando
+114|Dad's jokes/are actually funny|お父さんのダジャレが/本当に面白い|Los chistes de papá/dan risa de verdad
+115|Believing in yourself/was the right answer|自分を信じたのが/正解だった|Creer en ti/fue lo correcto
+116|You touch the screen:/no fingerprints|画面を触っても/指紋がつかない|Tocas la pantalla/y no deja huellas
+117|Your piggy bank/has piglets|豚の貯金箱が/子豚を産む|Tu alcancía de cerdito/tiene cerditos
+118|BAEPBAEP/cheers for you daily|BAEPBAEPが/毎日応援してくれる|BAEPBAEP/te anima cada día
+119|An old friend/moves in nearby|昔からの友達が/近所に引っ越してくる|Tu amistad de siempre/se muda cerca
+120|A dog you just met/jumps into your arms|初対面の犬が/すぐ抱っこされに来る|Un perro que no conoces/salta a tus brazos
+121|Every popular restaurant/has a table for you|人気店に行くと/いつも席が空いてる|En cada restaurante/hay mesa para ti
+122|You eat tangerines/in a hot spring|温泉で/みかんを食べる|Comes mandarinas/en aguas termales
+123|Mom's home cooking/has unlimited refills|母の手料理が/おかわり無限|La comida de mamá/es sin límite
+124|Every holiday/feels like a festival|年中行事が/毎回お祭りみたい|Cada reunión familiar/es una fiesta
+125|Your cup noodles/are perfect in 3 minutes|カップ麺が/3分ちょうどで完璧|Tu sopa instantánea/queda en 3 minutos exactos
+126|You enter a raffle:/first prize|懸賞で/1等が当たる|Participas en una rifa:/primer premio
+127|A friend shares/a secret recipe|友達が/秘伝のレシピを教えてくれる|Te pasan/una receta secreta
+128|Your little sibling says/you're the best|下の子に/「最高」と言われる|Tu herma menor dice/que eres lo máximo
+129|It rains/money|空から/お札が降ってくる|Del cielo/llueven billetes
+130|Your whole family/travels the world|家族みんなで/世界旅行に行く|Toda la familia/viaja por el mundo
+131|Mom brags about you/to all her friends|母が友達に/自慢してくれる|Tu mamá presume de ti/con sus amigas
+132|Your seat gets upgraded/to first class|飛行機の席が/ファーストクラスになる|Tu asiento de avión/pasa a primera clase
+133|Your whole family/is healthy|家族みんな/健康|Toda tu familia/con salud
+134|You have/energy to spare|体力が/あり余ってる|Te sobra/energía
+135|Your holiday break/becomes ten days|連休が/10日に増える|Tu puente/se alarga a diez días
+136|Someone says your name/like it's a love song|名前を/誰よりも優しく呼んでくれる|Alguien dice tu nombre/con todo el cariño
+137|A deer/shows you the way|鹿が/道案内してくれる|Un ciervo/te muestra el camino
+138|Every mirror/makes you fall for you|鏡を見るたび/ほれる|Cada espejo/te enamora de ti
+139|You and your friend/both make it|友達も自分も/同時にうまくいく|A ti y a tu amistad/les va bien a la vez
+140|This year:/the best of your life|今年が/人生最高の年|Este año:/el mejor de tu vida
+141|Your family trip photo/goes up on the wall|家族旅行の写真が/額に入る|La foto del viaje familiar/termina enmarcada
+142|On a snowy day/a snowman winks at you|雪の日に/雪だるまがウインクする|Un día de nieve/el muñeco te guiña un ojo
+143|Today/beats yesterday|昨日より今日が/もっといい|Hoy/es mejor que ayer
+144|Someone says good night/every night|毎晩/「おやすみ」と言われる|Cada noche/te desean dulces sueños
+145|Your favorite café/remembers your name|行きつけの店の人が/名前を覚えてくれる|En tu café favorito/se saben tu nombre
+146|You keep finding/four-leaf clovers|四つ葉のクローバーが/何度も見つかる|Encuentras tréboles/de cuatro hojas
+147|At the end of the dungeon:/a buffet|ダンジョンの奥に/食べ放題がある|Al final de la mazmorra:/un bufé
+148|Every night you say/"today was good"|寝る前に毎日/「いい日だった」と言う|Cada noche dices/«hoy fue un buen día»
+149|A whale waves/its tail at you|クジラが/しっぽであいさつしてくれる|Una ballena/te saluda con la cola
+150|Everything you study/sticks|覚えたことが/ぴたっと頭に残る|Lo que memorizas/se te queda
+151|You get/eagle eyes|目が/ワシ並みによくなる|Tienes vista/de águila
+152|Mom's cooking/gets a Michelin star|母のごはんが/ミシュラン級|La comida de mamá/merece estrella Michelin
+153|The store clerk/asks for your ID|コンビニで/年齢確認される|En la tienda/te piden identificación
+154|Free coffee/for life|コーヒー代が/一生無料|Café gratis/de por vida
+155|Full of energy/all year long|一年中/元気いっぱい|Todo el año/con pila
+156|Your type/sits right next to you|理想の人が/隣の席に座る|Tu tipo ideal/se sienta a tu lado
+157|Your video/hits a million views|作った動画が/100万回再生される|Tu video/llega al millón de vistas
+158|You spend a month/by the sea|海の前で/ひと月暮らす|Vives un mes/frente al mar
+159|Your earphones/untangle themselves|イヤホンのコードが/するっとほどける|Tus audífonos/se desenredan solos
