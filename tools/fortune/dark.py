@@ -203,7 +203,7 @@ def crawl(c,t):
     if T>TS-.02:e=T-TS;z=1+.16*math.exp(-e*9)*math.cos(e*26);c.translate(540,CEND);c.scale(z,z);c.translate(-540,-CEND)
     c.set_source(P);c.mask(gr);c.restore();c.new_path()
 # ── 다크 약팔이: 확률업 포션 상점. 한 줄에 포션 → 효과 → 사용법이 바로 읽히게(2026-12-30 사용자) ──
-SHOP=[('좋아요 누르면','+1%',(255,120,136)),('댓글 달면','+4%',(120,220,136)),('저장하면','+10%',(120,180,255)),('공유하면','+35%',(206,146,255)),('팔로우하면','+50%',(255,190,76))]
+SHOP=[('좋아요 누르면','1회 다시',(255,120,136)),('댓글 달면','소원 +1',(120,220,136)),('저장하면','1년 유지',(120,180,255)),('공유하면','친구도 대박',(206,146,255)),('팔로우하면','행운 2배',(255,190,76))]
 SEL=(.95,1.33,1.71,2.09,2.47)
 PITCH='쉿, 그대에게만 파는 것이오.'
 PX,PY,PW_,PH=84,992,912,716
@@ -295,7 +295,9 @@ def tag(i):
     """물건 앞 가격표: 「댓글 달면 / 확률 +5%」"""
     x,y,z=SPOT[i];big=i>2;w,h=(384,162) if big else (292,140);y=(1482 if not big else 1690)-(180 if not big else 0)
     y=1302 if not big else 1690;s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);paper(c,x,y,w,h,20+i);s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();d=ImageDraw.Draw(im);d.text((x,y-(42 if big else 32)),SHOP[i][0],font=hf(50 if big else 42,850),fill=(52,24,16,255),anchor='mm')
-    a,b=hf(40 if big else 34,850),hf(70 if big else 58);u,v=a.getlength('확률 '),b.getlength(SHOP[i][1]);o=x-(u+v)/2;d.text((o,y+(58 if big else 52)),'확률',font=a,fill=INKS[i]+(255,),anchor='ls');d.text((o+u,y+(60 if big else 54)),SHOP[i][1],font=b,fill=INKS[i]+(255,),anchor='ls')
+    z=(70 if i==4 else 62) if big else 54
+    while hf(z).getlength(SHOP[i][1])>w-44:z-=1
+    d.text((x,y+(34 if big else 26)),SHOP[i][1],font=hf(z),fill=INKS[i]+(255,),anchor='mm')
     return srf2(im)
 def srf2(im):
     a=np.array(im)[...,[2,1,0,3]].astype(int);a[...,:3]=a[...,:3]*a[...,3:]//255;a=bytearray(a.astype(np.uint8).tobytes());return C.ImageSurface(C.FORMAT_ARGB32,W,H,data=a,stride=W*4),a
@@ -308,7 +310,7 @@ def sign():
     rr(c,616,552,360,112,10);c.save();c.clip();grain(c,616,552,360,112,(132,78,44),21,56);c.restore();rr(c,616,552,360,112,10);c.set_source_rgb(.09,.04,.03);c.set_line_width(12);c.stroke_preserve();c.set_source(LG(616,552,976,664,*AUR));c.set_line_width(6);c.stroke()
     for x in(632,960):
         for y in(568,648):c.new_path();c.arc(x,y,5,0,7);fo_(c,LG(x-4,y-4,x+4,y+4,*AUR),2.5)
-    s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();carve(im,(796,606),'확률업 아이템',hf(50),edge=4,drop=4);return srf2(im)
+    s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();carve(im,(796,606),'행운 아이템',hf(54),edge=4,drop=4);return srf2(im)
 @functools.lru_cache(12)
 def talk(m):
     s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);paper(c,802,786,348,168,41,(604,838));s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();d=ImageDraw.Draw(im);a,b='쉿, 그대에게만','파는 것이오'
@@ -316,7 +318,7 @@ def talk(m):
 TALK=len('쉿, 그대에게만')+len('파는 것이오')
 @functools.lru_cache(None)
 def note():
-    im=Image.new('RGBA',(W,H));carve(im,(540,1862),'전부 0원, 다 모으면 100% (뱁뱁이 피셜)',hf(40,800),edge=3,drop=3);return srf2(im)
+    im=Image.new('RGBA',(W,H));carve(im,(540,1862),'전부 0원 (효과는 뱁뱁이 피셜)',hf(42,800),edge=3,drop=3);return srf2(im)
 def shopscene(c,t,p,B,WI):
     """뱁뱁이네 가게. 뒷벽 선반 → 뱁뱁이 → 계산대와 물건 → 날개"""
     d=t-SH;P=lambda q:(c.set_source_surface(q,0,0),c.paint(),c.new_path());P(shop_back());fl=1+.06*math.sin(t*9)+.04*math.sin(t*17)
@@ -369,6 +371,26 @@ def watch(c,t):
     s=f'{left:05.2f}' if left>=10 else f'{left:.2f}';wd=[17 if ch=='.' else 37 for ch in s];x=-sum(wd)/2
     for ch,w in zip(s,wd):c.set_source_surface(digit(ch,red)[0],x+w/2-100,-110);c.paint();x+=w
     c.new_path();c.arc(0,0,WR-22,math.radians(205),math.radians(248));c.set_source_rgba(1,1,1,.20);c.set_line_width(7);c.stroke();c.restore();c.new_path()
+# ── 구슬이 도는 동안 하는 말: 왼쪽 위 빈자리에 작은 쪽지. 음절에 맞춰 글자가 나온다 ──
+CAPS=(('어서','멈춰 보시오'),('아직이오?',),('얼마','안 남았소!'))
+@functools.lru_cache(16)
+def note_im(i,m):
+    L=CAPS[i];f=hf(40,850);w=max(f.getlength(q) for q in L)+52;h=48*len(L)+40;x,y=228,604;s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);tl=[(x+w/2-58,y+h/2-6),(x+w/2+22,y+h/2+44),(x+w/2-20,y+h/2-6)]
+    c.new_path();[c.line_to(a+3,b+6) for a,b in tl];c.close_path();c.set_source_rgba(.05,.01,.01,.4);c.fill();paper(c,x,y,w,h,60+i);c.new_path();[c.line_to(*q) for q in tl];c.set_source_rgb(.88,.75,.53);c.fill_preserve();c.set_source_rgb(.24,.12,.07);c.set_line_width(5);c.stroke();c.new_path();c.move_to(tl[0][0]+5,tl[0][1]-3);c.line_to(tl[2][0]-5,tl[2][1]-3);c.set_source_rgb(.88,.75,.53);c.set_line_width(11);c.stroke()
+    s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();d=ImageDraw.Draw(im);k=m
+    for j,q in enumerate(L):
+        u=''
+        for ch in q:
+            if '가'<=ch<='힣':
+                if k<=0:break
+                k-=1
+            u+=ch
+        d.text((x-w/2+26,y+(j-(len(L)-1)/2)*48),u,font=f,fill=(52,24,16,255),anchor='lm')
+    return srf2(im)
+def capt(c,t):
+    for i,(a,l,Sy) in enumerate(TK):
+        if a-.08<t<a+l+.75:
+            m=sum(u<=t+.02 for u in Sy);k=K(t,(a-.08,0),(a+.05,1.10),(a+.13,1),(a+l+.55,1),(a+l+.72,0));k=max(.001,k);c.save();c.translate(330,700);c.scale(k,k);c.translate(-330,-700);c.set_source_surface(note_im(i,m)[0],0,0);c.paint();c.restore();c.new_path()
 def surf(t):
     s=C.ImageSurface(C.FORMAT_RGB24,W,H);c=C.Context(s);c.set_line_cap(1);c.set_line_join(1);P=lambda q:(c.set_source_surface(q[0],0,0),c.paint(),c.new_path());col(c,INK);c.paint()
     if SH<=t<CL0+.45:
@@ -379,7 +401,7 @@ def surf(t):
         if t<KO:i=idx(t);icon(c,CARD[i][2],540,{'sun':1138,'jack':1108}.get(CARD[i][2],1152));P(F.card(i))
         else:
             c.new_path();c.arc(BX,BY,BR-4,0,7);gr=C.RadialGradient(BX,BY,60,BX,BY,BR);gr.add_color_stop_rgba(0,.20,.13,.34,.97);gr.add_color_stop_rgba(1,.10,.06,.19,.93);c.set_source(gr);c.fill();d=t-KO;z=1-.35*math.exp(-d*16)*math.cos(d*26);c.save();c.translate(540,1272);c.scale(z,z);c.translate(-540,-1272);P(bust());c.restore()
-        cloth(c,t);candles(c,t);embers(c,t,.55*K(t,(OP0,0),(OP0+.5,1),(WH,1),(WH+.4,0),(SH,0),(SH+.5,1)),22);shaded(c,t,lambda:A.lone(c,p));c.new_path();watch(c,t)
+        cloth(c,t);candles(c,t);embers(c,t,.55*K(t,(OP0,0),(OP0+.5,1),(WH,1),(WH+.4,0),(SH,0),(SH+.5,1)),22);shaded(c,t,lambda:A.lone(c,p));c.new_path();capt(c,t);watch(c,t)
     c.new_path();drapes(c,t);crawl(c,t);roof(c);P(head())
     s.flush();return s
 def raw(t):
