@@ -415,9 +415,7 @@ def sound(fn='dark.wav'):
     def gong(f,d):u=T_(d);return sum(np.sin(2*np.pi*f*m*u)*np.exp(-u*k)*a for m,k,a in((1,1.3,1),(1.48,1.9,.55),(2.09,2.6,.45),(2.9,3.8,.3),(4.2,6,.18)))*np.minimum(1,u/.006)*np.minimum(1,(d-u)/.05)
     def thud(f,d):u=T_(d);return np.sin(2*np.pi*(f*u-f*1.1*u*u))*np.exp(-u*16)*np.minimum(1,u/.003)
     cl_=lambda d,a,b:(lambda x:V.lp(x,b)-V.lp(x,a))(G.normal(size=int(d*SR)))*np.sin(np.pi*T_(d)/d)**1.5
-    u=T_(SEC+DT);dr=sum(np.sin(2*np.pi*f*u+1.3*np.sin(2*np.pi*.11*u+i)) for i,f in enumerate((110,164.8,220,261.6)))*np.minimum(1,u/.4)*(.75+.25*np.sin(2*np.pi*.23*u));sw=np.interp(u-DT,(0,OP0,WH,KO-3,KO,KO+.08,SEC-.3,SEC),(.8,.8,1,1.25,1.5,.35,.5,.4));add(-DT,dr*sw,.022)
-    for i,t in enumerate((.20,2.05,3.90,5.75)):add(t-DT,gong((110,98,87.3,82.4)[i],2.8),.11);add(t-DT,bell((440,392,349.2,329.6)[i],2.4,1.9),.05);add(t+.7-DT,bell((523.3,466.2,440,392)[i],2.2,2.0),.04)
-    add(TS-DT-.62,np.sin(2*np.pi*np.cumsum(np.linspace(60,120,int(.6*SR)))/SR)*np.linspace(0,1,int(.6*SR))**2,.16);add(TS-DT,thud(62,.45),.62);add(TS-DT,gong(73.4,2.2),.26)
+    u=T_(SEC+DT);dr=sum(np.sin(2*np.pi*f*u+1.3*np.sin(2*np.pi*.11*u+i)) for i,f in enumerate((110,164.8,220,261.6)))*np.minimum(1,u/.4)*(.75+.25*np.sin(2*np.pi*.23*u));sw=np.interp(u-DT,(OP0-.6,OP0,WH,KO-3,KO,KO+.08,SEC-.3,SEC),(0,.8,1,1.25,1.5,.35,.5,.4));add(-DT,dr*sw,.022)
     add(OP0-.05,cl_(.42,250,3400),.75);add(OP0+.30,thud(95,.25),.35);add(OP0+.32,gong(130.8,2.6),.14)
     add(WH-.30,cl_(.24,300,1500),.25);add(WH-.03,cl_(.50,500,5200),1.0);add(WH+.10,gong(196,2.4),.13)
     for i,f in enumerate((440,523.3,659.3,880,1046.5)):add(WH+.10+.05*i,bell(f*2,1.4,4),.05)
@@ -433,7 +431,8 @@ def sound(fn='dark.wav'):
         x,_=V.line(q,con=.6,base=1000.,**k);i=int((t+DT)*SR);v[i:i+len(x)]+=x
     v+=laughs(len(v))
     env=np.convolve(np.abs(v),np.ones(3000)/3000,'same');o=o*(1-.4*np.clip(env/.12,0,1))+v*.55;o=o[:n];o[-int(.06*SR):]*=np.linspace(1,.4,int(.06*SR));o=np.tanh(o*1.1);o*=.70/np.abs(o).max()
-    with wave.open(fn,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype('<i2').tobytes())
+    w=wave.open('bgm/opening.wav');M=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,2)/32768;S2=np.stack([o,o],1);k=min(len(M),n,int(12*SR));g=1-.38*np.clip(env[:k]/.10,0,1);M=M[:k]*g[:,None]*np.interp(np.arange(k)/SR,(0,.02,9.2,11.5),(0,1,1,0))[:,None];S2[:k]+=M*.80;S2=np.tanh(S2*1.05);S2*=.82/np.abs(S2).max()
+    with wave.open(fn,'wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((S2*32767).astype('<i2').tobytes())
 def part(a,b,fn):
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr0','-s',f'{W}x{H}','-r','60','-i','-','-threads','2','-c:v','libx264','-crf','15','-preset','medium','-pix_fmt','yuv420p',fn],stdin=subprocess.PIPE)
     for i in range(a,b):p.stdin.write(raw(i/60).tobytes())
