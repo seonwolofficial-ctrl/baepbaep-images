@@ -82,7 +82,30 @@ def heart(L,g):
     cv=flat('#8FD3F4','#BDE6FA',1130,500);put(cv,white(R('heart'),(100,1100,2060,2500)),950,540,cy=1140);title2(cv,L,g,(214,38,62));tag(cv,0);return cv
 @cover(ko=('KKADAK',))
 def kkadak(L,g):
-    cv=full(R('kk_2.06'),1080,540,60);title(cv,L,'en',(YEL,),z=250,edge=(0,0,0),ew=.05,y=440);return cv
+    """케이팝 앨범 티저 느낌: 네 마리 단체 대형 + 보라·분홍 무대 조명 + 크롬 로고"""
+    yy,xx=np.mgrid[:H,:W].astype(float);c=lambda h:np.array(hx(h),float)
+    y=(yy/H)[...,None];bg=c('#12062E')*(1-y)+c('#4A1470')*y;d=np.hypot((xx-540)/620,(yy-1080)/640)[...,None];bg+=c('#FF4FB4')*.62*np.exp(-d**2*1.5)
+    for x0,x1,w,h,k in((120,330,150,'#6FE9FF',.34),(960,750,150,'#6FE9FF',.34),(400,170,120,'#FF7AD9',.26),(680,910,120,'#FF7AD9',.26)):   # 위에서 내려오는 무대 빛줄기
+        u=yy/1500;cx=x0+(x1-x0)*u;q=np.exp(-((xx-cx)/(26+w*u))**2)*np.clip(1-u*.75,0,1);bg+=c(h)*(k*q)[...,None]
+    f8=np.asarray(R('kp84'));z=np.zeros((H,W),np.uint8);z[1596:1646,24:330]=255;z[1388:1424,358:388]=255;f=cv2.inpaint(f8,z,5,cv2.INPAINT_TELEA).astype(float)
+    lum=f.max(2);near=lambda q,t:np.abs(f-np.array(q)).max(2)<t;body=(near((236,161,156),22)|near((254,249,216),22)).astype(np.uint8);body[1500:]=0
+    bk=(lum<30).astype(np.uint8);bk[1512:]=0;n,l,st,_=cv2.connectedComponentsWithStats(bk,4);sd=np.unique(l[(cv2.dilate(body,np.ones((7,7),np.uint8))>0)&(bk>0)]);ok=[k for k in sd if k and st[k,0]>2 and st[k,1]>2 and st[k,2]<1000 and st[k,3]<1000 or k and st[k,4]<60000]
+    b=((body>0)|np.isin(l,ok)).astype(np.uint8);b=cv2.morphologyEx(b,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8));n2,l2,s2,_=cv2.connectedComponentsWithStats(1-b,4);b[np.isin(l2,[k for k in range(1,n2) if s2[k,4]<1500])]=1;b=cv2.dilate(b,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)));m=cv2.GaussianBlur(b.astype(float),(0,0),1.1)[...,None];print([tuple(st[k]) for k in ok if st[k,4]>400])
+    o=(bg+f*1.15*(1-.0*m))*(1-m)+f*m;cv=Image.fromarray(o.clip(0,255).astype(np.uint8)).convert('RGBA')
+    d=ImageDraw.Draw(cv);r=np.random.default_rng(8)
+    def spark(x,y,s,a=255):
+        t=Image.new('RGBA',(W,H));e=ImageDraw.Draw(t);k=s*.09;e.polygon([(x,y-s),(x+k,y-k),(x+s*.7,y),(x+k,y+k),(x,y+s),(x-k,y+k),(x-s*.7,y),(x-k,y-k)],fill=(255,255,255,a));cv.alpha_composite(t.filter(ImageFilter.GaussianBlur(9)));cv.alpha_composite(t)
+    for x,y_,s_ in((108,770,44),(960,840,58),(880,690,26),(200,930,24),(90,1230,28),(1000,1240,24)):spark(x,y_,s_)
+    K=2;F=ImageFont.truetype('f/Unbounded.ttf',188*K);F.set_variation_by_axes([900])
+    while F.getlength('KKADAK')>930*K:F=ImageFont.truetype('f/Unbounded.ttf',F.size-2);F.set_variation_by_axes([900])
+    M=Image.new('L',(W*K,H*K));ImageDraw.Draw(M).text((540*K,462*K),'KKADAK',font=F,fill=255,anchor='mm');M=M.transform(M.size,Image.AFFINE,(1,.10,-.10*462*K,0,1,0),Image.BICUBIC);O=Image.new('L',M.size);ImageDraw.Draw(O).text((540*K,462*K),'KKADAK',font=F,fill=255,anchor='mm',stroke_width=9*K);O=O.transform(O.size,Image.AFFINE,(1,.10,-.10*462*K,0,1,0),Image.BICUBIC)
+    M=M.resize((W,H),Image.LANCZOS);O=O.resize((W,H),Image.LANCZOS);bb=M.getbbox();t=np.clip((yy-bb[1])/(bb[3]-bb[1]),0,1);S_=[(0,'#FFFFFF'),(.30,'#C9F4FF'),(.47,'#7FB6FF'),(.52,'#5B2BB8'),(.60,'#FF6FD0'),(.82,'#FFD0F1'),(1,'#FFFFFF')]
+    G=np.dstack([np.interp(t,[p for p,_ in S_],[hx(h)[k] for _,h in S_]) for k in range(3)])
+    gl=np.asarray(O.filter(ImageFilter.GaussianBlur(26)),float)[...,None]/255;a=np.asarray(cv.convert('RGB'),float);a=a+c('#FF4FC8')*gl*.9;om=np.asarray(O,float)[...,None]/255;a=a*(1-om)+c('#1B0838')*om;mm=np.asarray(M,float)[...,None]/255;a=a*(1-mm)+G*mm
+    rim=np.clip(mm-np.asarray(ImageChops.offset(M,0,4),float)[...,None]/255,0,1);a=a*(1-rim)+255*rim;cv=Image.fromarray(a.clip(0,255).astype(np.uint8)).convert('RGBA');spark(bb[2]-34,bb[1]+8,62);spark(bb[0]+30,bb[3]-6,38)
+    e=ImageDraw.Draw(cv);q=ImageFont.truetype('f/Unbounded.ttf',34);q.set_variation_by_axes([700]);T='BAEPBAEP';w=sum(q.getlength(z)+16 for z in T)-16;x=540-w/2
+    for z in T:e.text((x,342),z,font=q,fill=(255,255,255,255),anchor='lm');x+=q.getlength(z)+16
+    tag(cv,1);print('kkadak',bb);return cv
 def title2(cv,L,g,c2,z=172):                                                 # 밝은 바탕: 첫 줄은 먹색, 둘째 줄은 강조색. 흰 테두리로 떼어 놓는다
     return title(cv,L,g,(INK,c2),edge=WHT,ew=.11,z=z)
 # ── 인스타 전용(한국어) ──
@@ -135,10 +158,10 @@ def award(L,g):return pic(flat('#FFD257','#FFE699',1130,490),L,png('award/a08.pn
 def payday(L,g):return pic(flat('#A5DC86','#CCEFB7',1130,490),L,png('payday/p04.png'),930,c2=(28,116,44))
 @cover(ko=('MBTI별 절대','안 어울리는 직업'))
 def mbti(L,g):return pic(flat('#F7A6C4','#FBCBDD',1130,490),L,png('mbti/m15.png'),720,cx=570,c2=(190,24,84))
-@cover(ko=('월요일 아침','vs 금요일 퇴근'))
+@cover(ko=('일요일 밤','vs 금요일 퇴근'))
 def monfri(L,g):
-    cv=flat('#A9B4C2');ImageDraw.Draw(cv).rectangle((540,0,W,H),fill=hx('#FFC85A'))
-    m=R('mon');f=R('fri')
+    cv=flat('#4A4188');ImageDraw.Draw(cv).rectangle((540,0,W,H),fill=hx('#FFC85A'))
+    m=R('sun');f=R('fri')
     def cut(im,box):                                                        # 바탕(세로 색 변화)을 지우고 몸만 떼기
         q=np.array(im.crop(box)).astype(int);bg=(q[:,:3].mean(1,keepdims=True)+q[:,-3:].mean(1,keepdims=True))/2;d=np.abs(q-bg).max(2);k=(d>26).astype(np.uint8);n,l,st,_=cv2.connectedComponentsWithStats(k,8);i=1+int(st[1:,4].argmax());k=(l==i).astype(np.uint8);z=np.zeros((k.shape[0]+2,k.shape[1]+2),np.uint8);p=cv2.copyMakeBorder(k,1,1,1,1,cv2.BORDER_CONSTANT,value=0);z=np.zeros((p.shape[0]+2,p.shape[1]+2),np.uint8);cv2.floodFill(p,z,(0,0),2);k=(p[1:-1,1:-1]!=2).astype(float);k=cv2.GaussianBlur(k,(0,0),.8);return trim(Image.fromarray(np.dstack([q,k*255]).clip(0,255).astype(np.uint8)))
     put(cv,cut(m,(60,880,1000,1520)),500,268,bot=1500);put(cv,cut(f,(60,560,1000,1330)),500,812,bot=1480);title(cv,L,'ko',(WHT,YEL),z=140,z1=140);tag(cv,1);return cv
