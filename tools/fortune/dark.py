@@ -430,8 +430,8 @@ def sound(fn='dark.wav'):
     for t,q,k in((.20-DT,'그대, 운명을 보러 왔는가.',dict(rate=1.03,pause=.6)),(2.60-DT,'구슬은 단 이십초.',dict(rate=.95)),(4.30-DT,'처음 멈춘 것이 진짜 운명.',dict(rate=1.0)),(6.36-DT,'멈추지 못하면.',dict(rate=1.12)),(TS+.04-DT,'꽝.',dict(rate=.6)),(OP0+.38,'흠.',dict(rate=.8)),(WH+1.0,'수리수리 뱁뱁뱁',dict(rate=.85)),(WH+7.2,'수리수리 뱁뱁뱁',dict(rate=.9)),(WH+14.6,'수리수리 뱁뱁뱁',dict(rate=1.0)),(KO+.30,'꽝.',dict(rate=.7)),(SH+2.93,'쉿, 그대에게만 파는 것이오.',dict(rate=1.15))):
         x,_=V.line(q,con=.6,base=1000.,**k);i=int((t+DT)*SR);v[i:i+len(x)]+=x
     v+=laughs(len(v))
-    env=np.convolve(np.abs(v),np.ones(3000)/3000,'same');o=o*(1-.4*np.clip(env/.12,0,1))+v*.55;o=o[:n];o[-int(.06*SR):]*=np.linspace(1,.4,int(.06*SR));o=np.tanh(o*1.1);o*=.70/np.abs(o).max()
-    w=wave.open('bgm/opening.wav');M=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,2)/32768;S2=np.stack([o,o],1);k=min(len(M),n,int(12*SR));g=1-.38*np.clip(env[:k]/.10,0,1);M=M[:k]*g[:,None]*np.interp(np.arange(k)/SR,(0,.02,9.2,11.5),(0,1,1,0))[:,None];S2[:k]+=M*.80;S2=np.tanh(S2*1.05);S2*=.82/np.abs(S2).max()
+    env=np.convolve(np.abs(v),np.ones(3000)/3000,'same');o=o*(1-.4*np.clip(env/.12,0,1))+v*.55;o=o[:n];o[-int(.06*SR):]*=np.linspace(1,.4,int(.06*SR));o=np.tanh(o/np.abs(o).max()*2.6);o*=.80/np.abs(o).max()
+    w=wave.open('bgm/opening.wav');M=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,2)/32768;S2=np.stack([o,o],1);k=min(len(M),n,int(12*SR));g=1-.38*np.clip(env[:k]/.10,0,1);M=M[:k]*g[:,None]*np.interp(np.arange(k)/SR,(0,.02,9.2,11.5),(0,1,1,0))[:,None];S2[:k]+=M*.58;S2=np.tanh(S2*1.05);S2*=.82/np.abs(S2).max()
     with wave.open(fn,'wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((S2*32767).astype('<i2').tobytes())
 def part(a,b,fn):
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr0','-s',f'{W}x{H}','-r','60','-i','-','-threads','2','-c:v','libx264','-crf','15','-preset','medium','-pix_fmt','yuv420p',fn],stdin=subprocess.PIPE)
