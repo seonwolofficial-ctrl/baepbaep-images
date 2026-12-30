@@ -41,7 +41,7 @@ def wv(t,s):
     else:q=t-SH-1.15;a+=-34*K(q,(3.95,0),(4.10,1),(4.75,1),(4.95,0))
     return a,p
 def pose(t):
-    p=dict(x=540,y=GY,yaw=0,look=4*math.sin(t*1.1),pitch=11,rot=1.2*math.sin(t*1.3),sq=1+.010*math.sin(t*2.6),up=0,zoom=1,sym=0,lid=.52,bur=False,front=0,cheek=0)
+    p=dict(x=540,y=GY,yaw=0,look=4*math.sin(t*1.1),pitch=11,rot=1.2*math.sin(t*1.3),sq=1+.010*math.sin(t*2.6),up=0,zoom=1,sym=0,lid=1,bur=False,front=0,cheek=0)
     e=K(t,(WH-.36,0),(WH-.10,1),(WH-.02,1),(WH+.06,0));u=K(t,(WH-.03,0),(WH+.12,1.08),(WH+.24,1),(WH+.50,1),(WH+.9,0));p['rot']+=-7*e+9*u;p['sq']+=-.06*e+.045*u+jel(t-WH-.14,.05,22,6);p['up']+=20*u;p['look']+=-9*e+14*u;p['pitch']+=5*e-6*u
     k=K(t,(WH+.6,0),(WH+1.1,1),(KO-.05,1),(KO+.1,0));a=tau*(t-WH)/1.5;p['x']+=9*math.sin(a-.9)*k;p['rot']+=2.6*math.sin(a-.7)*k;p['pitch']+=3*math.sin(2*a-.5)*k;p['look']+=6*math.sin(a*.5)*k
     h=K(t,(KO+.20,0),(KO+.36,1),(KO+1.0,1),(KO+1.16,0));p['rot']+=8*h;p['sq']+=-.03*h;p['pitch']-=3*h
@@ -105,8 +105,8 @@ def back(c,t):
     k=lit(t);gr=C.RadialGradient(BX,BY,BR*.9,BX,BY,BR*1.7);gr.add_color_stop_rgba(0,.68,.50,1,.75*k);gr.add_color_stop_rgba(1,.55,.38,.95,0);c.set_source(gr);c.paint()
 def shaded(c,t,f):
     """뱁뱁이에게만 드리우는 그늘. 구슬이 켜지면 아래에서 빛이 올라온다"""
-    c.push_group();f();c.set_operator(C.OPERATOR_ATOP);k=lit(t);gr=C.LinearGradient(0,560,0,960);gr.add_color_stop_rgba(0,.09,.04,.20,.50);gr.add_color_stop_rgba(1,.09,.04,.20,.46*(1-k)+.02);c.set_source(gr);c.paint()
-    gr=C.LinearGradient(0,800,0,1000);gr.add_color_stop_rgba(0,.80,.62,1,0);gr.add_color_stop_rgba(1,.80,.62,1,.34*k);c.set_source(gr);c.paint();c.set_operator(C.OPERATOR_OVER);c.pop_group_to_source();c.paint()
+    c.push_group();f();c.set_operator(C.OPERATOR_ATOP);k=lit(t);gr=C.LinearGradient(0,560,0,960);gr.add_color_stop_rgba(0,.09,.04,.20,.30-.12*k);gr.add_color_stop_rgba(1,.09,.04,.20,.26*(1-k)+.01);c.set_source(gr);c.paint()
+    gr=C.LinearGradient(0,800,0,1000);gr.add_color_stop_rgba(0,.80,.62,1,0);gr.add_color_stop_rgba(1,.80,.62,1,.22*k);c.set_source(gr);c.paint();c.set_operator(C.OPERATOR_OVER);c.pop_group_to_source();c.paint()
 def candles(c,t):
     if t>SH+.30:return                                                        # 진열대 뒤로 가려진 뒤
     f=cl((t-WH)/(KO-WH));h=300-232*f
