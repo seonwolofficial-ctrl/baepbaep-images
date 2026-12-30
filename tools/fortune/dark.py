@@ -3,6 +3,7 @@ RPG 대사창으로 규칙 → 커튼이 확 걷힘 → 구슬을 덮은 천을 
 import fortune as F
 from fortune import *
 from dark_list import CARD
+from dark_text import X,LANG,KOR,LINES
 import astro_bird as Q
 F.CARD=CARD;JK=F.JK=len(CARD)-1;F.card=functools.lru_cache(3)(F.card.__wrapped__)
 Q.VIO,Q.VIOD=(88,64,150),(58,40,108)
@@ -10,7 +11,7 @@ OP0,WH,KO,CL0,SEC=5.20,6.00,26.00,34.20,34.70;SH=27.30;HOLD=2.5;S=.86;GY=1136;NS
 WINE,WINED,CLO,CLOD=(98,26,54),(70,16,38),(56,42,98),(42,30,76);INK=(16,10,28)
 GM='/home/claude/c/f/galmuri/package/dist/Galmuri11-Bold.ttf'
 # 고전 RPG 오프닝: 글이 아래에서 위로 흘러가고 마지막 「꽝」만 가운데에 멈춘다. (글, 바로 앞 줄과의 간격, 크기)
-CRAWL=[('구슬은 단 20초',0,84),('빛나고 꺼진다',122,84),('처음 멈춘 것이',200,84),('그대의 진짜 운명',122,84),('멈추지 못하면',200,84),('꽝',146,112)]
+CRAWL=[(s,g,z) for s,g,z in zip(X['crawl'],(0,122,200,122,200,146),(84,84,84,84,84,112))]
 OFF=[int(v) for v in np.cumsum([g for _,g,_ in CRAWL])];C0,CEND,TS=1180,1130,5.56;DT=1.15
 TX,TZ=7.1,1.34                                                                 # 맛보기: 맨 앞 1.3초는 돌아가는 구슬(장면 시각 TX부터)을 보여 주고 커튼이 확 닫힌다
 def crawl_y(t):
@@ -31,6 +32,21 @@ def order():
         if len(o)==NS:return o
     raise SystemExit('순서를 못 찾음')
 ORD=order()
+if not KOR:                                                                   # 외국어판: 나오는 순서와 그림은 그대로, 글자만 바꾼다
+    WORD={ORD[k]:LINES[k] for k in range(NS)};CF=lambda z:ImageFont.truetype('/home/claude/c/f/'+('MPLUSRounded1c-Black.ttf' if LANG=='ja' else 'Baloo2.ttf'),z)
+    def cf(z):
+        f=CF(z)
+        if LANG!='ja':f.set_variation_by_axes([800])
+        return f
+    def mid(d,s,y,z,mx,ink):
+        while cf(z).getlength(s)>mx:z-=1
+        f=cf(z)
+        if LANG=='ja':d.text((540,y),s,font=f,fill=ink,anchor='mm')
+        else:d.text((540,y-f.getbbox('H',anchor='ls')[1]/2-z*.03),s,font=f,fill=ink,anchor='ms')
+    @functools.lru_cache(3)
+    def card_(i):
+        im=Image.new('RGBA',(W,H));q=ImageDraw.Draw(im);a,b=WORD[i];big=i==JK;mid(q,a,1314,(118 if LANG!='ja' else 132) if big else 78,590,(28,24,40,255));mid(q,b,1424,70 if big else 96,560,(28,24,40,255) if big else (196,30,72,255));return srf(im)
+    F.card=card_
 def idx(t):return ORD[max(0,min(NS-1,int(round((t-WH)*60)/HOLD+1e-6)))]
 # ── 몸짓: 낮게 깔아 보다가 천을 낚아채고, 구슬을 부리고, 꽝에서는 날개만 으쓱 ──
 def con(t,s):
@@ -154,10 +170,15 @@ def candles(c,t):
             c.set_source_rgba(.75,.70,.85,.55*(1-cl((d-.5)/.9)));c.set_line_width(7);c.stroke()
 HM='/home/claude/c/f/serif/hm.ttf'                                           # 함렛(OFL). 돌에 새긴 듯 각진 굵은 명조
 @functools.lru_cache(None)
-def hf(z,w=900):f=ImageFont.truetype(HM,z);f.set_variation_by_axes([w]);return f
+def hf(z,w=900):
+    if LANG=='ja':return ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc',z,index=0)
+    f=ImageFont.truetype(HM,z);f.set_variation_by_axes([w]);return f
 GOLDS=((0,(255,246,208)),(.34,(246,206,120)),(.52,(196,138,54)),(.60,(150,96,36)),(.74,(232,184,96)),(1,(255,226,150)))
 BLOOD=((0,(255,170,140)),(.35,(232,60,52)),(.60,(130,14,22)),(.78,(204,40,40)),(1,(255,120,96)))
 BONE=((0,(255,252,240)),(.55,(240,226,198)),(1,(206,184,146)))
+def fit(s,z,w,mx):
+    while hf(z,w).getlength(s)>mx:z-=1
+    return hf(z,w)
 def carve(im,xy,s,font,anchor='mm',st=GOLDS,edge=4,glow=None,drop=6):
     """금속에 새긴 글씨: 위아래로 결이 다른 금빛 + 어두운 테두리 + 묵직한 그림자"""
     from PIL import ImageFilter
@@ -170,7 +191,7 @@ def carve(im,xy,s,font,anchor='mm',st=GOLDS,edge=4,glow=None,drop=6):
     a=np.array(body).astype(int);hi=np.clip(a-np.roll(a,2,0),0,255);im.alpha_composite(Image.fromarray(np.dstack([np.full((h,w),255,np.uint8),np.full((h,w),250,np.uint8),np.full((h,w),225,np.uint8),(hi*.75).astype(np.uint8)])),(max(0,x0),max(0,y0)))      # 윗면 모서리에 빛
 @functools.lru_cache(None)
 def head():
-    im=Image.new('RGBA',(W,H));carve(im,(540,292),'2027년 내 운세',hf(122),glow=(255,150,60,.28));d=ImageDraw.Draw(im);f=hf(54,800);s='멈추면 나옴';w=f.getlength(s)
+    im=Image.new('RGBA',(W,H));carve(im,(540,292),X['head'][0],fit(X['head'][0],122,900,900),glow=(255,150,60,.28));d=ImageDraw.Draw(im);f=hf(54,800);s=X['head'][1];w=f.getlength(s)
     carve(im,(540,412),s,f,st=BONE,edge=3,drop=4)
     for q in(-1,1):                                                           # 양옆 새김 무늬
         a=540+q*(w/2+34);b=a+q*150;d.line((a+q*18,413,b,413),fill=(214,160,76,255),width=4);d.polygon([(a+q*8-9,413),(a+q*8,402),(a+q*8+9,413),(a+q*8,424)],fill=(240,196,110,255));d.polygon([(b-5,413),(b,407),(b+5,413),(b,419)],fill=(240,196,110,255))
@@ -180,13 +201,13 @@ def mk():
     im=Image.new('RGBA',(W,H));ImageDraw.Draw(im).text((130,1748),'@baepbaep_official',font=ImageFont.truetype('gaegu-latin.ttf',32),fill=(176,162,208,255));return srf(im)
 @functools.lru_cache(None)
 def bust():
-    im=Image.new('RGBA',(W,H));carve(im,(540,1238),'꽝',hf(160),st=BLOOD,edge=5,glow=(220,30,30,.40),drop=7);carve(im,(540,1372),'다시 보면 된다',hf(58,800),st=BONE,edge=3,drop=4);return srf(im)
+    im=Image.new('RGBA',(W,H));carve(im,(540,1238),X['bust'][0],fit(X['bust'][0],160,900,560),st=BLOOD,edge=5,glow=(220,30,30,.40),drop=7);carve(im,(540,1372),X['bust'][1],fit(X['bust'][1],58,800,560),st=BONE,edge=3,drop=4);return srf(im)
 @functools.lru_cache(None)
 def crawl_im():
     im=Image.new('RGBA',(W,2000))
     for (s,_,z),y in zip(CRAWL,OFF):
-        if s=='꽝':carve(im,(540,300+y),s,hf(z),st=BLOOD,edge=5,glow=(230,30,30,.40),drop=6)
-        else:carve(im,(540,300+y),s,hf(z,850),edge=4)
+        if y==OFF[-1]:carve(im,(540,300+y),s,fit(s,z,900,900),st=BLOOD,edge=5,glow=(230,30,30,.40),drop=6)
+        else:carve(im,(540,300+y),s,fit(s,z,850,900),edge=4)
     d=ImageDraw.Draw(im)
     for a,b in((1,2),(3,4)):                                            # 문단 사이 작은 마름모
         y=300+(OFF[a]+OFF[b])/2;d.polygon([(531,y),(540,y-11),(549,y),(540,y+11)],fill=(200,146,66,255));[d.line((540+q*24,y,540+q*110,y),fill=(150,104,48,255),width=3) for q in(-1,1)]
@@ -208,7 +229,7 @@ def crawl(c,t):
     if T>TS-.02:e=T-TS;z=1+.16*math.exp(-e*9)*math.cos(e*26);c.translate(540,CEND);c.scale(z,z);c.translate(-540,-CEND)
     c.set_source(P);c.mask(gr);c.restore();c.new_path()
 # ── 다크 약팔이: 확률업 포션 상점. 한 줄에 포션 → 효과 → 사용법이 바로 읽히게(2026-12-30 사용자) ──
-SHOP=[('좋아요 누르면','1회 다시',(255,120,136)),('댓글 달면','또 한 번 더',(120,220,136)),('저장하면','소원 +1',(120,180,255)),('공유하면','친구도 대박',(206,146,255)),('팔로우하면','행운 2배',(255,190,76))]
+SHOP=[(a,b,k) for (a,b),k in zip(X['shop'],((255,120,136),(120,220,136),(120,180,255),(206,146,255),(255,190,76)))]
 SEL=(.95,1.33,1.71,2.09,2.47)
 PITCH='쉿, 그대에게만 파는 것이오.'
 PX,PY,PW_,PH=84,992,912,716
@@ -298,8 +319,8 @@ INKS=((176,24,40),(20,104,52),(24,72,160),(104,32,156),(172,84,0))
 @functools.lru_cache(None)
 def tag(i):
     """물건 앞 가격표: 「댓글 달면 / 확률 +5%」"""
-    x,y,z=SPOT[i];big=i>2;w,h=(384,162) if big else (292,140);y=(1482 if not big else 1690)-(180 if not big else 0)
-    y=1302 if not big else 1690;s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);paper(c,x,y,w,h,20+i);s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();d=ImageDraw.Draw(im);d.text((x,y-(42 if big else 32)),SHOP[i][0],font=hf(50 if big else 42,850),fill=(52,24,16,255),anchor='mm')
+    x,y,z=SPOT[i];big=i>2;w,h=(384,162) if big else (292,140);z=(70 if i==4 else 62) if big else 54;z=fit(SHOP[i][1],z,900,w-44).size;z1=(50 if big else 42) if KOR else min(50 if big else 42,z-3);y=(1482 if not big else 1690)-(180 if not big else 0)
+    y=1302 if not big else 1690;s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);paper(c,x,y,w,h,20+i);s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();d=ImageDraw.Draw(im);d.text((x,y-(42 if big else 32)),SHOP[i][0],font=fit(SHOP[i][0],z1,850,w-44),fill=(52,24,16,255),anchor='mm')
     z=(70 if i==4 else 62) if big else 54
     while hf(z).getlength(SHOP[i][1])>w-44:z-=1
     d.text((x,y+(34 if big else 26)),SHOP[i][1],font=hf(z),fill=INKS[i]+(255,),anchor='mm')
@@ -315,15 +336,15 @@ def sign():
     rr(c,616,552,360,112,10);c.save();c.clip();grain(c,616,552,360,112,(132,78,44),21,56);c.restore();rr(c,616,552,360,112,10);c.set_source_rgb(.09,.04,.03);c.set_line_width(12);c.stroke_preserve();c.set_source(LG(616,552,976,664,*AUR));c.set_line_width(6);c.stroke()
     for x in(632,960):
         for y in(568,648):c.new_path();c.arc(x,y,5,0,7);fo_(c,LG(x-4,y-4,x+4,y+4,*AUR),2.5)
-    s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();carve(im,(796,606),'행운 아이템',hf(54),edge=4,drop=4);return srf2(im)
+    s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();carve(im,(796,606),X['sign'],fit(X['sign'],54,900,316),edge=4,drop=4);return srf2(im)
 @functools.lru_cache(12)
 def talk(m):
-    s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);paper(c,802,786,348,168,41,(604,838));s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();d=ImageDraw.Draw(im);a,b='쉿, 그대에게만','파는 것이오'
-    d.text((648,756),a[:m],font=hf(48,850),fill=(52,24,16,255),anchor='lm');d.text((648,818),b[:max(0,m-len(a))],font=hf(48,850),fill=(52,24,16,255),anchor='lm');return srf2(im)
-TALK=len('쉿, 그대에게만')+len('파는 것이오')
+    s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);paper(c,802,786,348,168,41,(604,838));s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();d=ImageDraw.Draw(im);(a,b),f=X['talk'],fit(max(X['talk'],key=hf(48,850).getlength),48,850,308)
+    d.text((648,756),a[:m],font=f,fill=(52,24,16,255),anchor='lm');d.text((648,818),b[:max(0,m-len(a))],font=f,fill=(52,24,16,255),anchor='lm');return srf2(im)
+TALK=sum(map(len,X['talk']))
 @functools.lru_cache(None)
 def note():
-    im=Image.new('RGBA',(W,H));carve(im,(540,1862),'전부 0원 (효과는 뱁뱁이 피셜)',hf(42,800),edge=3,drop=3);return srf2(im)
+    im=Image.new('RGBA',(W,H));carve(im,(540,1862),X['note'],fit(X['note'],42,800,900),edge=3,drop=3);return srf2(im)
 def shopscene(c,t,p,B,WI):
     """뱁뱁이네 가게. 뒷벽 선반 → 뱁뱁이 → 계산대와 물건 → 날개"""
     d=t-SH;P=lambda q:(c.set_source_surface(q,0,0),c.paint(),c.new_path());P(shop_back());fl=1+.06*math.sin(t*9)+.04*math.sin(t*17)
@@ -377,14 +398,16 @@ def watch(c,t):
     for ch,w in zip(s,wd):c.set_source_surface(digit(ch,red)[0],x+w/2-100,-110);c.paint();x+=w
     c.new_path();c.arc(0,0,WR-22,math.radians(205),math.radians(248));c.set_source_rgba(1,1,1,.20);c.set_line_width(7);c.stroke();c.restore();c.new_path()
 # ── 구슬이 도는 동안 하는 말: 왼쪽 위 빈자리에 작은 쪽지. 음절에 맞춰 글자가 나온다 ──
-CAPS=(('어서','멈춰 보시오'),('아직이오?',),('얼마','안 남았소!'))
+CAPS=X['caps']
 @functools.lru_cache(16)
 def note_im(i,m):
-    L=CAPS[i];f=hf(40,850);w=max(f.getlength(q) for q in L)+52;h=48*len(L)+40;x,y=228,604;s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);tl=[(x+w/2-58,y+h/2-6),(x+w/2+22,y+h/2+44),(x+w/2-20,y+h/2-6)]
+    L=CAPS[i];f=fit(max(L,key=hf(40,850).getlength),40,850,222);w=max(f.getlength(q) for q in L)+52;h=48*len(L)+40;x,y=228,604;s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);tl=[(x+w/2-58,y+h/2-6),(x+w/2+22,y+h/2+44),(x+w/2-20,y+h/2-6)]
     c.new_path();[c.line_to(a+3,b+6) for a,b in tl];c.close_path();c.set_source_rgba(.05,.01,.01,.4);c.fill();paper(c,x,y,w,h,60+i);c.new_path();[c.line_to(*q) for q in tl];c.set_source_rgb(.88,.75,.53);c.fill_preserve();c.set_source_rgb(.24,.12,.07);c.set_line_width(5);c.stroke();c.new_path();c.move_to(tl[0][0]+5,tl[0][1]-3);c.line_to(tl[2][0]-5,tl[2][1]-3);c.set_source_rgb(.88,.75,.53);c.set_line_width(11);c.stroke()
     s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();d=ImageDraw.Draw(im);k=m
+    if not KOR:n=len(TK[i][2]);all_=sum(map(len,L));k=math.ceil(all_*m/n)
     for j,q in enumerate(L):
         u=''
+        if not KOR:u=q[:max(0,k)];k-=len(q);q=''
         for ch in q:
             if '가'<=ch<='힣':
                 if k<=0:break
