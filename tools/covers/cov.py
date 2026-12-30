@@ -87,10 +87,10 @@ def kkadak(L,g):
     y=(yy/H)[...,None];bg=c('#12062E')*(1-y)+c('#4A1470')*y;d=np.hypot((xx-540)/620,(yy-1080)/640)[...,None];bg+=c('#FF4FB4')*.62*np.exp(-d**2*1.5)
     for x0,x1,w,h,k in((120,330,150,'#6FE9FF',.34),(960,750,150,'#6FE9FF',.34),(400,170,120,'#FF7AD9',.26),(680,910,120,'#FF7AD9',.26)):   # 위에서 내려오는 무대 빛줄기
         u=yy/1500;cx=x0+(x1-x0)*u;q=np.exp(-((xx-cx)/(26+w*u))**2)*np.clip(1-u*.75,0,1);bg+=c(h)*(k*q)[...,None]
-    f8=np.asarray(R('kp84'));z=np.zeros((H,W),np.uint8);z[1596:1646,24:330]=255;z[1388:1424,358:388]=255;f=cv2.inpaint(f8,z,5,cv2.INPAINT_TELEA).astype(float)
+    f8=np.asarray(R('kp84'));z=np.zeros((H,W),np.uint8);z[1596:1646,24:330]=255;f=cv2.inpaint(f8,z,5,cv2.INPAINT_TELEA).astype(float)
     lum=f.max(2);near=lambda q,t:np.abs(f-np.array(q)).max(2)<t;body=(near((236,161,156),22)|near((254,249,216),22)).astype(np.uint8);body[1500:]=0
     bk=(lum<30).astype(np.uint8);bk[1512:]=0;n,l,st,_=cv2.connectedComponentsWithStats(bk,4);sd=np.unique(l[(cv2.dilate(body,np.ones((7,7),np.uint8))>0)&(bk>0)]);ok=[k for k in sd if k and st[k,0]>2 and st[k,1]>2 and st[k,2]<1000 and st[k,3]<1000 or k and st[k,4]<60000]
-    b=((body>0)|np.isin(l,ok)).astype(np.uint8);b=cv2.morphologyEx(b,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8));n2,l2,s2,_=cv2.connectedComponentsWithStats(1-b,4);b[np.isin(l2,[k for k in range(1,n2) if s2[k,4]<1500])]=1;b=cv2.dilate(b,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)));m=cv2.GaussianBlur(b.astype(float),(0,0),1.1)[...,None];print([tuple(st[k]) for k in ok if st[k,4]>400])
+    b=((body>0)|np.isin(l,ok)).astype(np.uint8);b=cv2.morphologyEx(b,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8));n2,l2,s2,_=cv2.connectedComponentsWithStats(1-b,4);b[np.isin(l2,[k for k in range(1,n2) if s2[k,4]<1500])]=1;b=cv2.dilate(b,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)));e=np.zeros((H,W),bool);e[1384:1430,352:396]=True;g_=cv2.GaussianBlur(np.where((e|(b>0))[...,None],0,f),(0,0),14)/np.maximum(cv2.GaussianBlur((~(e|(b>0))).astype(float),(0,0),14),1e-3)[...,None];f[e&(b==0)]=g_[e&(b==0)];m=cv2.GaussianBlur(b.astype(float),(0,0),1.1)[...,None];print([tuple(st[k]) for k in ok if st[k,4]>400])
     o=(bg+f*1.15*(1-.0*m))*(1-m)+f*m;cv=Image.fromarray(o.clip(0,255).astype(np.uint8)).convert('RGBA')
     d=ImageDraw.Draw(cv);r=np.random.default_rng(8)
     def spark(x,y,s,a=255):
