@@ -4,16 +4,20 @@ import fortune as F
 from fortune import *
 from dark_list import CARD
 import astro_bird as Q
-F.CARD=CARD;JK=F.JK=len(CARD)-1;F.card.cache_clear()
+F.CARD=CARD;JK=F.JK=len(CARD)-1;F.card=functools.lru_cache(3)(F.card.__wrapped__)
 Q.VIO,Q.VIOD=(88,64,150),(58,40,108)
-OP0,WH,KO,CL0,SEC=4.50,5.30,25.30,33.50,34.00;SH=26.60;HOLD=5;S=.86;GY=1136;NS=240
+OP0,WH,KO,CL0,SEC=5.20,6.00,26.00,34.20,34.70;SH=27.30;HOLD=2.5;S=.86;GY=1136;NS=480
 WINE,WINED,CLO,CLOD=(98,26,54),(70,16,38),(56,42,98),(42,30,76);INK=(16,10,28)
 GM='/home/claude/c/f/galmuri/package/dist/Galmuri11-Bold.ttf'
-SAY=[(.15,'그대, 운명을 보러 왔는가.'),(1.15,'구슬은 단 20초만 빛난다.'),(2.10,'처음 멈춘 것이 그대의 운명.'),(3.10,'멈추지 못하면…'),(3.86,' 꽝.')];CPS=22
-def typed():return [(a+i/CPS,ch) for a,s in SAY for i,ch in enumerate(s) if ch!=' ']
+# 고전 RPG 오프닝: 글이 아래에서 위로 흘러가고 마지막 「꽝」만 가운데에 멈춘다. (글, 바로 앞 줄과의 간격, 크기)
+CRAWL=[('그대,',0,84),('운명을 보러 왔는가',122,84),('구슬은 단 20초',200,84),('빛나고 꺼진다',122,84),('처음 멈춘 것이',200,84),('그대의 진짜 운명',122,84),('멈추지 못하면',200,84),('꽝',250,228)]
+OFF=[int(v) for v in np.cumsum([g for _,g,_ in CRAWL])];C0,CEND,TS=1180,1130,4.45
+def crawl_y(t):
+    """첫 줄의 높이. 일정한 빠르기로 오르다가 끝에서 부드럽게 멈춘다"""
+    D=C0+OFF[-1]-CEND;a=.35;v=D/(TS-a/2);return C0-(v*t if t<TS-a else v*(TS-a)+(v*a/2)*(1-(1-cl((t-TS+a)/a))**2))
 def order():
-    """240개가 꼭 한 번씩만 나온다. 엉뚱한 것과 큰 소원을 번갈아 섞고, 같은 그림은 이어서 나오지 않게"""
-    JP=143
+    """480개가 꼭 한 번씩만 나온다. 엉뚱한 것과 큰 소원을 번갈아 섞고, 같은 그림은 이어서 나오지 않게"""
+    JP=287
     for seed in range(5,3000):
         g=np.random.default_rng(seed);R=set(range(JK));o=[]
         for k in range(NS):
@@ -26,7 +30,7 @@ def order():
         if len(o)==NS:return o
     raise SystemExit('순서를 못 찾음')
 ORD=order()
-def idx(t):return ORD[max(0,min(NS-1,int(round((t-WH)*60))//HOLD))]
+def idx(t):return ORD[max(0,min(NS-1,int(round((t-WH)*60)/HOLD+1e-6)))]
 # ── 몸짓: 낮게 깔아 보다가 천을 낚아채고, 구슬을 부리고, 꽝에서는 날개만 으쓱 ──
 def con(t,s):
     a=tau*(t-WH)/1.5+(0 if s<0 else math.pi*.86);z=1+.18*math.sin(tau*t/4);return 66+24*z*math.sin(a),30+22*z*math.cos(a)
@@ -46,6 +50,7 @@ def pose(t):
     k=K(t,(WH+.6,0),(WH+1.1,1),(KO-.05,1),(KO+.1,0));a=tau*(t-WH)/1.5;p['x']+=9*math.sin(a-.9)*k;p['rot']+=2.6*math.sin(a-.7)*k;p['pitch']+=3*math.sin(2*a-.5)*k;p['look']+=6*math.sin(a*.5)*k
     h=K(t,(KO+.20,0),(KO+.36,1),(KO+1.0,1),(KO+1.16,0));p['rot']+=8*h;p['sq']+=-.03*h;p['pitch']-=3*h
     e=t-SH-1.15;p['look']+=K(e,(1.15,0),(1.27,-26),(1.42,-26),(1.56,24),(1.72,24),(1.84,0));p['rot']+=K(e,(1.70,0),(1.86,-5),(3.7,-5),(3.95,0));p['zoom']+=K(e,(1.68,0),(1.84,.085),(1.94,.07),(3.7,.07),(3.95,0));p['pitch']+=K(e,(1.68,0),(1.84,5),(3.7,5),(3.95,0));p['up']-=K(e,(1.68,0),(1.84,12),(3.7,12),(3.95,0))
+    if t>=SH:p['x']-=158;p['y']+=26;p['zoom']*=.97
     p['lid']*=blink(t,OP0+.42,WH+.62,WH+3.1,WH+5.9,WH+8.4,WH+11.2,WH+14.1,WH+17.3,KO+.62,SH+.8,SH+3.9,SH+5.6);p['sym']=sm(cl(1-abs(p['look'])/10));return p
 @functools.lru_cache(None)
 def hatd():return hat_chain(lambda t:(lambda p:p['look']*.9+p['rot']*1.1)(pose(t)),SEC+1,lambda t:(lambda p:p['up']/S+260*(p['sq']-1)-p['pitch']*1.2)(pose(t)))
@@ -56,6 +61,7 @@ def opn(t,y):
     if d>0:k=1-math.exp(-d*10.5)*(math.cos(d*12)+.70*math.sin(d*12)) if d<1.3 else 1
     d=t-CL0-lag*.6
     if d>0:k=1-sm(cl(d/.30))
+    k*=1-K(t+lag*.5,(SH-.25,0),(SH-.03,1),(SH+.06,1),(SH+.40,0))
     return k-.03*K(t,(OP0-.16,0),(OP0-.03,1),(OP0+.03,0))
 def drapes(c,t):
     Y=np.arange(470,1975,14.);G=np.array([-9+(float(SG(cl(y,470,1920)))+3*math.sin(t*1.5+y*.004)+9)*opn(t,y)+(2.5*math.sin(t*2.2+y*.005) if t<OP0 else 0) for y in Y]);n=7
@@ -66,9 +72,9 @@ def drapes(c,t):
             a,b=(i+.12)/n,(i+.52)/n;c.new_path();[c.line_to(X(a,j),Y[j]) for j in range(len(Y))];[c.line_to(X(b,j),Y[j]) for j in range(len(Y)-1,-1,-1)];c.close_path();col(c,WINED);c.fill()
         c.new_path();[c.line_to(X(1,j)+q*13,Y[j]) for j in range(len(Y))];col(c,(212,164,72));c.set_line_width(10);c.stroke()
         c.new_path();[c.line_to(X(1,j),Y[j]) for j in range(len(Y))];c.set_source_rgb(0,0,0);c.set_line_width(9);c.stroke()
-    d=K(t,(OP0-.2,.34),(OP0+.3,0),(CL0,0),(SEC,.34));gr=C.RadialGradient(540,1000,260,540,1000,1150);gr.add_color_stop_rgba(0,.05,.01,.06,d*.55);gr.add_color_stop_rgba(1,.03,.0,.05,.62);c.set_source(gr);c.paint()
+    d=K(t,(OP0-.2,.34),(OP0+.3,0),(CL0,0),(SEC,.34));gr=C.RadialGradient(540,1000,260,540,1000,1150);gr.add_color_stop_rgba(0,.05,.01,.06,d*.55);gr.add_color_stop_rgba(1,.03,.0,.05,K(t,(SH-.01,.62),(SH,.10),(CL0,.10),(SEC,.62)));c.set_source(gr);c.paint()
 def roof(c):
-    n=6;w=W/n;c.new_path();c.move_to(-20,-20);c.line_to(-20,478);[c.curve_to(i*w+w*.12,528,i*w+w*.88,528,(i+1)*w,478) for i in range(n)];c.line_to(W+20,478);c.line_to(W+20,-20);c.close_path();ln(c,(62,15,36),18)
+    n=6;w=W/n;c.new_path();c.move_to(-20,-20);c.line_to(-20,478);[c.curve_to(i*w+w*.12,528,i*w+w*.88,528,(i+1)*w,478) for i in range(n)];c.line_to(W+20,478);c.line_to(W+20,-20);c.close_path();ln(c,(62,15,36),18);c.save();c.rectangle(0,0,W,470);g=LG(0,0,0,470,(0,(22,6,16)),(.55,(74,18,38)),(1,(62,15,36)));c.set_source(g);c.fill();c.restore()
     c.new_path();c.move_to(0,464);[c.curve_to(i*w+w*.12,513,i*w+w*.88,513,(i+1)*w,464) for i in range(n)];col(c,(212,164,72));c.set_line_width(10);c.stroke()
 # ── 구슬을 덮은 천: 오른 날개 끝에 잡힌 점이 먼저 가고, 먼 곳일수록 늦게 끌려간다 ──
 def tipxy(t):
@@ -125,33 +131,60 @@ def candles(c,t):
             d=t-KO;c.new_path()
             for i in range(24):u=i/23;c.line_to(x+9*u*math.sin(u*7-d*4+q),yy-14-u*150*cl(d/.5))
             c.set_source_rgba(.75,.70,.85,.55*(1-cl((d-.5)/.9)));c.set_line_width(7);c.stroke()
+HM='/home/claude/c/f/serif/hm.ttf'                                           # 함렛(OFL). 돌에 새긴 듯 각진 굵은 명조
+@functools.lru_cache(None)
+def hf(z,w=900):f=ImageFont.truetype(HM,z);f.set_variation_by_axes([w]);return f
+GOLDS=((0,(255,246,208)),(.34,(246,206,120)),(.52,(196,138,54)),(.60,(150,96,36)),(.74,(232,184,96)),(1,(255,226,150)))
+BLOOD=((0,(255,170,140)),(.35,(232,60,52)),(.60,(130,14,22)),(.78,(204,40,40)),(1,(255,120,96)))
+BONE=((0,(255,252,240)),(.55,(240,226,198)),(1,(206,184,146)))
+def carve(im,xy,s,font,anchor='mm',st=GOLDS,edge=4,glow=None,drop=6):
+    """금속에 새긴 글씨: 위아래로 결이 다른 금빛 + 어두운 테두리 + 묵직한 그림자"""
+    from PIL import ImageFilter
+    x0,y0,x1,y1=font.getbbox(s,anchor=anchor);x0,y0,x1,y1=int(xy[0]+x0)-40,int(xy[1]+y0)-40,int(xy[0]+x1)+40,int(xy[1]+y1)+40;w,h=x1-x0,y1-y0;p=(xy[0]-x0,xy[1]-y0);M=lambda k:(lambda m:(ImageDraw.Draw(m).text(p,s,font=font,fill=255,anchor=anchor,stroke_width=k),m)[1])(Image.new('L',(w,h)))
+    body,rim=M(0),M(edge)
+    if glow:g=M(edge+4).filter(ImageFilter.GaussianBlur(14));im.alpha_composite(Image.merge('RGBA',[Image.new('L',(w,h),v) for v in glow[:3]]+[g.point(lambda v:int(v*glow[3]))]),(max(0,x0),max(0,y0)))
+    sh=M(edge).filter(ImageFilter.GaussianBlur(3));im.alpha_composite(Image.merge('RGBA',[Image.new('L',(w,h),v) for v in(6,2,8)]+[sh]),(max(0,x0),max(0,y0+drop)))
+    im.alpha_composite(Image.merge('RGBA',[Image.new('L',(w,h),v) for v in(22,10,12)]+[rim]),(max(0,x0),max(0,y0)))
+    u=np.clip((np.arange(h)-40)/max(1,h-80),0,1);ks=[k for k,_ in st];gr=np.stack([np.interp(u,ks,[q[c] for _,q in st]) for c in range(3)],1);G=np.repeat(gr[:,None],w,1).astype(np.uint8);im.alpha_composite(Image.fromarray(np.dstack([G,np.array(body)])),(max(0,x0),max(0,y0)))
+    a=np.array(body).astype(int);hi=np.clip(a-np.roll(a,2,0),0,255);im.alpha_composite(Image.fromarray(np.dstack([np.full((h,w),255,np.uint8),np.full((h,w),250,np.uint8),np.full((h,w),225,np.uint8),(hi*.75).astype(np.uint8)])),(max(0,x0),max(0,y0)))      # 윗면 모서리에 빛
 @functools.lru_cache(None)
 def head():
-    im=Image.new('RGBA',(W,H));d=ImageDraw.Draw(im);d.text((540,296),'2027년 내 운세',font=ImageFont.truetype(JUA,124),fill=(255,244,222,255),anchor='mm')
-    f=ImageFont.truetype(JUA,56);s='멈추면 나옴';w=f.getlength(s);z=Image.new('L',(W*4,480));ImageDraw.Draw(z).rounded_rectangle(((540-w/2-32)*4,40,(540+w/2+32)*4,376),168,fill=255);im.paste((222,172,76,255),(0,366),z.resize((W,120),Image.LANCZOS))
-    d.text((540,418),s,font=f,fill=(56,12,32,255),anchor='mm');return srf(im)
+    im=Image.new('RGBA',(W,H));carve(im,(540,292),'2027년 내 운세',hf(122),glow=(255,150,60,.28));d=ImageDraw.Draw(im);f=hf(54,800);s='멈추면 나옴';w=f.getlength(s)
+    carve(im,(540,412),s,f,st=BONE,edge=3,drop=4)
+    for q in(-1,1):                                                           # 양옆 새김 무늬
+        a=540+q*(w/2+34);b=a+q*150;d.line((a+q*18,413,b,413),fill=(214,160,76,255),width=4);d.polygon([(a+q*8-9,413),(a+q*8,402),(a+q*8+9,413),(a+q*8,424)],fill=(240,196,110,255));d.polygon([(b-5,413),(b,407),(b+5,413),(b,419)],fill=(240,196,110,255))
+    return srf(im)
 @functools.lru_cache(None)
 def mk():
-    im=Image.new('RGBA',(W,H));ImageDraw.Draw(im).text((130,1738),'@baepbaep_official',font=ImageFont.truetype('gaegu-latin.ttf',32),fill=(176,162,208,255));return srf(im)
+    im=Image.new('RGBA',(W,H));ImageDraw.Draw(im).text((130,1748),'@baepbaep_official',font=ImageFont.truetype('gaegu-latin.ttf',32),fill=(176,162,208,255));return srf(im)
 @functools.lru_cache(None)
 def bust():
-    im=Image.new('RGBA',(W,H));d=ImageDraw.Draw(im);d.text((540,1240),'꽝',font=ImageFont.truetype(JUA,250),fill=(255,244,222,255),anchor='mm');d.text((540,1430),'(다시 보면 됨)',font=ImageFont.truetype(JUA,66),fill=(198,180,232,255),anchor='mm');return srf(im)
+    im=Image.new('RGBA',(W,H));carve(im,(540,1232),'꽝',hf(270),st=BLOOD,edge=7,glow=(220,30,30,.45),drop=9);carve(im,(540,1440),'다시 보면 된다',hf(58,800),st=BONE,edge=3,drop=4);return srf(im)
 @functools.lru_cache(None)
-def dlg(n):
-    im=Image.new('RGBA',(W,H));f=ImageFont.truetype(GM,60);d=ImageDraw.Draw(im);x0,y0,x1,y1=70,790,1010,1330
-    for g,k in((0,(0,0,0,255)),(8,(222,172,76,255)),(16,(14,8,24,255)),(26,(120,88,44,255)),(30,(14,8,24,255))):d.rectangle((x0+g,y0+g,x1-g,y1-g),fill=k)
-    for x in(x0,x1-28):
-        for y in(y0,y1-28):d.rectangle((x,y,x+28,y+28),fill=(0,0,0,255));d.rectangle((x+7,y+7,x+21,y+21),fill=(222,172,76,255))
-    L=[SAY[0][1],SAY[1][1],SAY[2][1],SAY[3][1]+SAY[4][1]];T_=[a+i/CPS for a,s in SAY for i in range(len(s))];k=n
-    for i,s in enumerate(L):
-        u=s[:max(0,k)];k-=len(s)
-        if i<3:d.text((132,850+i*112),u,font=f,fill=(240,232,214,255))
-        else:
-            a,b=u[:len(SAY[3][1])],u[len(SAY[3][1]):];d.text((132,850+i*112),a,font=f,fill=(240,232,214,255));d.text((132+f.getlength(SAY[3][1]),850+i*112),b,font=f,fill=(244,84,92,255))
-    return srf(im)
-NCH=[a+i/CPS for a,s in SAY for i in range(len(s))]
-# ── 다크 약팔이: 확률업 아이템. 앱 버튼 모양이 든 물약(대놓고 요구하는 말은 쓰지 않는다. 인스타가 추천에서 뺀다고 밝힘) ──
-SHOP=[('하트 물약','일반','+1%',(240,104,120)),('말풍선 물약','고급','+5%',(110,200,124)),('책갈피 물약','희귀','+10%',(100,164,250)),('종이비행기 물약','영웅','+50%',(190,120,250)),('뱁뱁이 단골 물약','전설','+99%',(255,178,62))]
+def crawl_im():
+    im=Image.new('RGBA',(W,2000))
+    for (s,_,z),y in zip(CRAWL,OFF):
+        if s=='꽝':carve(im,(540,300+y),s,hf(270),st=BLOOD,edge=7,glow=(230,30,30,.55),drop=9)
+        else:carve(im,(540,300+y),s,hf(z,850),edge=4)
+    d=ImageDraw.Draw(im)
+    for a,b in((1,2),(3,4),(5,6)):                                            # 문단 사이 작은 마름모
+        y=300+(OFF[a]+OFF[b])/2;d.polygon([(531,y),(540,y-11),(549,y),(540,y+11)],fill=(200,146,66,255));[d.line((540+q*24,y,540+q*110,y),fill=(150,104,48,255),width=3) for q in(-1,1)]
+    a=np.array(im)[...,[2,1,0,3]].astype(int);a[...,:3]=a[...,:3]*a[...,3:]//255;a=bytearray(a.astype(np.uint8).tobytes());return C.ImageSurface(C.FORMAT_ARGB32,W,2000,data=a,stride=W*4),a
+def embers(c,t,k=1,n=34):
+    """아래에서 피어오르는 불티"""
+    for i in range(n):
+        a,b,e=(i*.618)%1,(i*.377+.13)%1,(i*.271+.4)%1;u=(t*(.10+.10*b)+a)%1;y=1900-1420*u;x=40+1000*e+34*math.sin(t*(1+b)+i)+30*u*math.sin(i*2.3);z=(2.2+3.4*b)*(1-.5*u);f=k*min(1,u*8)*(1-u)**.7*(.55+.45*math.sin(t*9+i*1.9))
+        if f<=.02:continue
+        gr=C.RadialGradient(x,y,0,x,y,z*4.5);gr.add_color_stop_rgba(0,1,.62,.22,.75*f);gr.add_color_stop_rgba(.25,1,.40,.10,.32*f);gr.add_color_stop_rgba(1,.8,.15,.02,0);c.set_source(gr);c.new_path();c.arc(x,y,z*4.5,0,7);c.fill()
+def crawl(c,t):
+    if t>OP0+.10:return
+    k=K(t,(OP0-.05,1),(OP0+.10,0));c.new_path();c.rectangle(0,440,W,H);c.set_source_rgba(.03,.01,.05,.66*k);c.fill();embers(c,t,k);c.push_group();c.set_source_surface(crawl_im()[0],0,round(crawl_y(t)-300,2));c.paint();P=c.pop_group();gr=C.LinearGradient(0,520,0,1840)
+    for u,a in((0,0),(.13,1),(.80,1),(1,0)):gr.add_color_stop_rgba(u,0,0,0,a*k)
+    c.save()
+    if t>TS-.02:e=t-TS;z=1+.16*math.exp(-e*9)*math.cos(e*26);c.translate(540,CEND);c.scale(z,z);c.translate(-540,-CEND)
+    c.set_source(P);c.mask(gr);c.restore();c.new_path()
+# ── 다크 약팔이: 확률업 포션 상점. 한 줄에 포션 → 효과 → 사용법이 바로 읽히게(2026-12-30 사용자) ──
+SHOP=[('좋아요 누르면','+1%',(255,120,136)),('댓글 달면','+5%',(120,220,136)),('저장하면','+10%',(120,180,255)),('공유하면','+50%',(206,146,255)),('팔로우하면','+99%',(255,190,76))]
 SEL=(.95,1.33,1.71,2.09,2.47)
 PITCH='쉿, 그대에게만 파는 것이오.'
 PX,PY,PW_,PH=84,992,912,716
@@ -163,60 +196,150 @@ def sicon(c,k,x,y,f):
     if k==3:c.move_to(-30,-8);c.line_to(30,-28);c.line_to(8,30);c.line_to(-4,6);c.close_path();ln(c,f,6);c.move_to(-4,6);c.line_to(30,-28);c.set_source_rgb(0,0,0);c.set_line_width(5);c.stroke()
     if k==4:c.arc(-6,-13,14,0,7);ln(c,f,6);c.new_path();c.arc(-6,28,25,math.pi,0);c.close_path();ln(c,f,6);[(c.move_to(*a),c.line_to(*b),c.set_source_rgb(*[v/255 for v in f]),c.set_line_width(8),c.stroke()) for a,b in(((16,-8),(34,-8)),((25,-17),(25,1)))]
     c.restore()
-def flask(c,k,f,t):
-    """동그란 물약 병. 약물이 찰랑이고 거품이 오른다"""
-    c.new_path();c.rectangle(-10,-42,20,22);ln(c,(214,224,236),6);rr(c,-13,-50,26,13,4);ln(c,(176,122,74),6);c.new_path();c.arc(0,6,33,0,7);ln(c,(228,236,246),6)
-    c.save();c.new_path();c.arc(0,6,30,0,7);c.clip();s=3*math.sin(t*4+k);c.move_to(-40,-10+s);c.curve_to(-14,-17+s,14,-3-s,40,-10-s);c.line_to(40,50);c.line_to(-40,50);c.close_path();col(c,f);c.fill()
-    for i in range(3):u=(t*.7+i*.37+k*.2)%1;c.new_path();c.arc(-16+16*i,34-44*u,3.2,0,7);c.set_source_rgba(1,1,1,.55);c.fill()
-    c.restore();c.save();c.translate(0,9);c.scale(.60,.60);sicon(c,k,0,0,(255,255,255));c.restore();c.new_path();c.arc(0,6,24,math.radians(196),math.radians(238));c.set_source_rgb(1,1,1);c.set_line_width(5);c.stroke()
-def slotx(i):return PX+38+i*170
-@functools.lru_cache(None)
-def shop(n,cur,m):
-    """위: 진열 칸 다섯 + 고른 물건 설명. 아래: 대사창"""
-    im=Image.new('RGBA',(W,H));d=ImageDraw.Draw(im);x0,x1=PX,PX+PW_;fo=lambda z:ImageFont.truetype(GM,z);GD=(222,172,76,255);IN=(14,8,24,255);CR=(240,232,214,255)
-    def frame(a,b):
-        for g,k in((0,(0,0,0,255)),(8,GD),(16,IN),(26,(120,88,44,255)),(30,IN)):d.rectangle((x0+g,a+g,x1-g,b-g),fill=k)
-    d.rectangle((x0,PY+490,x1,PY+520),fill=(0,0,0,255));frame(PY,PY+500);frame(PY+512,PY+716)
-    d.text((540,PY+66),'확률업 아이템',font=fo(48),fill=(255,226,150,255),anchor='mm')
-    for i in range(5):
-        x,y=slotx(i),PY+104;f=SHOP[i][3];on=i<n;s=i==cur
-        d.rectangle((x-2,y-2,x+158,y+158),fill=(0,0,0,255));d.rectangle((x+4,y+4,x+152,y+152),fill=(f if on else (70,58,90))+(255,));d.rectangle((x+11,y+11,x+145,y+145),fill=(66,44,96,255) if s else (32,22,50,255))
-        if on:d.text((x+78,y+192),SHOP[i][2],font=fo(48 if i>3 else 36),fill=f+(255,),anchor='mm')
-    d.line((x0+50,PY+338,x1-50,PY+338),fill=(120,88,44,255),width=4)
-    if cur>=0:
-        a,g,v,f=SHOP[cur];d.text((x0+60,PY+388),a,font=fo(48),fill=f+(255,),anchor='lm');d.text((x1-60,PY+388),g,font=fo(36),fill=f+(255,),anchor='rm');d.text((x0+60,PY+446),'운명이 이루어질 확률 '+v,font=fo(36),fill=CR,anchor='lm');d.text((x1-60,PY+446),'0원',font=fo(48),fill=(255,226,150,255),anchor='rm')
-    d.text((x0+60,PY+580),PITCH[:m],font=fo(48),fill=CR,anchor='lm')
-    if m>=len(PITCH):d.text((x0+60,PY+650),'(효과는 뱁뱁이 피셜)',font=fo(36),fill=(170,156,204,255),anchor='lm')
-    return srf(im)
-def store(c,t):
-    if t<SH:return
-    d=t-SH;up=780*(math.exp(-d*9)*math.cos(d*9) if d<.9 else 0);n=sum(d>=.40+.09*i for i in range(5));cur=sum(d>=q for q in SEL)-1;m=int(cl((d-2.92)*17/len(PITCH))*len(PITCH)+1e-6);c.save();c.translate(0,up);c.set_source_surface(shop(n,cur,m)[0],0,0);c.paint();c.new_path()
-    for i in range(n):
-        e=d-.40-.09*i;z=1.44*(1+.35*math.exp(-e*13)*math.cos(e*20));hop=0
-        if i==cur:g=d-SEL[i];hop=-10*abs(math.sin(g*5))*math.exp(-g*.5);z*=1+.12*math.exp(-g*9)
-        c.save();c.translate(slotx(i)+78,PY+190+hop);c.scale(z,z);flask(c,i,SHOP[i][3],t);c.restore()
-    if cur>=0:                                                                # 고르는 손가락 대신 금빛 세모가 칸 위에서 까딱
-        g=d-SEL[cur];x=slotx(cur)+78;px=slotx(cur-1)+78 if cur else x;x=px+(x-px)*sm(cl(g/.10));y=PY+94+5*math.sin(d*9);c.new_path();c.move_to(x-20,y-22);c.line_to(x+20,y-22);c.line_to(x,y+4);c.close_path();ln(c,(255,226,150),7)
-    if cur==4:
-        for i,(x,y) in enumerate(((14,20),(140,34),(24,136),(136,128))):
-            z=max(0,math.sin(d*6+i*1.7))**3*16+.01;X_,Y=slotx(4)+x,PY+104+y;c.new_path()
-            for j in range(8):b=math.pi*j/4;w=z if j%2==0 else z*.28;c.line_to(X_+w*math.sin(b),Y-w*math.cos(b))
-            c.close_path();c.set_source_rgb(1,.95,.7);c.fill()
-    if m>=len(PITCH) and int((d-3.8)*4)%2==0:c.new_path();c.move_to(930,PY+668);c.line_to(958,PY+668);c.line_to(944,PY+686);c.close_path();col(c,(222,172,76));c.fill()
+def LG(x0,y0,x1,y1,*S):
+    g=C.LinearGradient(x0,y0,x1,y1);[g.add_color_stop_rgb(k,*[v/255 for v in q]) for k,q in S];return g
+STEEL=((0,(250,252,255)),(.45,(176,188,206)),(.55,(104,114,136)),(1,(206,216,230)));AUR=((0,(255,242,190)),(.45,(236,184,84)),(.58,(150,96,32)),(1,(246,206,120)))
+def fo_(c,src,w=5):c.set_source(src);c.fill_preserve();c.set_source_rgb(.06,.03,.05);c.set_line_width(w);c.stroke()
+def relic(c,k,t):
+    """다섯 가지 물건: 심장 포션, 깃펜, 방패, 검, 왕관. 가운데가 0,0이고 반지름 40쯤"""
+    c.save();c.new_path()
+    if k==0:                                                                  # 붉은 심장 포션
+        c.move_to(-9,-30);c.line_to(-9,-20);c.curve_to(-42,-8,-38,38,0,38);c.curve_to(38,38,42,-8,9,-20);c.line_to(9,-30);c.close_path();fo_(c,LG(-30,0,30,0,(0,(120,130,150)),(.3,(230,238,246)),(1,(96,104,126))))
+        c.save();c.new_path();c.arc(0,9,24,0,7);c.clip();s=2.5*math.sin(t*4);c.move_to(-30,-2+s);c.curve_to(-10,-8+s,10,4-s,30,-2-s);c.line_to(30,40);c.line_to(-30,40);c.close_path();c.set_source(LG(0,-6,0,36,(0,(255,110,110)),(1,(130,8,28))));c.fill();c.restore()
+        A.item(c,1,0,12,11,0);rr(c,-13,-40,26,12,4);fo_(c,LG(0,-40,0,-28,(0,(206,150,90)),(1,(110,66,34))),4);c.new_path();c.arc(0,8,27,math.radians(195),math.radians(235));c.set_source_rgba(1,1,1,.85);c.set_line_width(4);c.stroke()
+    if k==1:                                                                  # 깃펜
+        c.rotate(.62);c.move_to(0,42);c.curve_to(-5,20,-22,10,-19,-14);c.curve_to(-17,-32,-4,-42,8,-46);c.curve_to(22,-26,22,2,5,22);c.line_to(1,42);c.close_path();fo_(c,LG(-20,-40,20,20,(0,(255,255,250)),(.5,(226,228,214)),(1,(140,150,140))))
+        c.move_to(0,40);c.curve_to(0,14,2,-10,7,-36);c.set_source_rgb(.42,.36,.28);c.set_line_width(3);c.stroke()
+        for y in(-22,-8,6):c.move_to(3,y+6);c.line_to(-13,y-3);c.move_to(4,y+4);c.line_to(15,y-7)
+        c.set_source_rgba(.30,.32,.28,.7);c.set_line_width(2.6);c.stroke();c.new_path();c.move_to(-6,28);c.line_to(7,28);c.line_to(0,52);c.close_path();fo_(c,LG(0,34,0,50,*AUR),3)
+    if k==2:                                                                  # 방패
+        c.move_to(0,-40);c.curve_to(12,-32,24,-29,34,-29);c.curve_to(36,8,22,32,0,43);c.curve_to(-22,32,-36,8,-34,-29);c.curve_to(-24,-29,-12,-32,0,-40);c.close_path();fo_(c,LG(-30,-36,30,40,*STEEL))
+        c.save();c.scale(.74,.74);c.move_to(0,-40);c.curve_to(12,-32,24,-29,34,-29);c.curve_to(36,8,22,32,0,43);c.curve_to(-22,32,-36,8,-34,-29);c.curve_to(-24,-29,-12,-32,0,-40);c.close_path();fo_(c,LG(0,-36,0,40,(0,(110,176,255)),(1,(22,54,128))),4);c.restore()
+        c.new_path();c.rectangle(-4,-26,8,52);c.rectangle(-22,-9,44,8);c.set_source(LG(-20,-26,20,26,*AUR));c.fill();c.new_path();c.arc(0,-5,8,0,7);fo_(c,LG(-6,-12,6,4,*AUR),3)
+    if k==3:                                                                  # 검
+        c.rotate(.70);c.move_to(0,-52);c.line_to(9,-38);c.line_to(8,18);c.line_to(-8,18);c.line_to(-9,-38);c.close_path();fo_(c,LG(-9,0,9,0,(0,(255,255,255)),(.48,(200,190,236)),(.52,(104,84,160)),(1,(196,176,240))));c.move_to(0,-42);c.line_to(0,16);c.set_source_rgba(.30,.20,.52,.8);c.set_line_width(2.4);c.stroke()
+        rr(c,-24,17,48,9,4);fo_(c,LG(0,17,0,26,*AUR),4);c.new_path();c.rectangle(-5,26,10,17);fo_(c,LG(-5,0,5,0,(0,(120,70,50)),(1,(56,28,24))),4);c.new_path();c.arc(0,48,7,0,7);fo_(c,LG(-6,42,6,54,(0,(226,170,255)),(1,(110,40,170))),4)
+    if k==4:                                                                  # 전설의 왕관
+        c.move_to(-36,26);c.line_to(-42,-20);c.line_to(-20,2);c.line_to(0,-38);c.line_to(20,2);c.line_to(42,-20);c.line_to(36,26);c.close_path();fo_(c,LG(0,-38,0,26,*AUR));rr(c,-37,20,74,15,5);fo_(c,LG(0,20,0,35,(0,(255,226,150)),(1,(150,92,30))),4)
+        for x,y,r_ in((-42,-23,5.5),(0,-41,7),(42,-23,5.5)):c.new_path();c.arc(x,y,r_,0,7);fo_(c,LG(0,y-6,0,y+6,(0,(255,250,220)),(1,(214,150,50))),3)
+        for x,q in((-20,((130,200,255),(20,70,160))),(0,((255,130,130),(150,10,30))),(20,((150,240,170),(20,110,60)))):c.new_path();c.arc(x,27.5,5,0,7);fo_(c,LG(0,22,0,33,(0,q[0]),(1,q[1])),2.6)
     c.restore()
+CT=1000                                                                       # 계산대 윗면이 시작되는 높이
+SPOT=((232,1140,1.75),(540,1140,1.75),(848,1140,1.75),(330,1504,1.95),(750,1510,1.95))
+def grain(c,x,y,w,h,base,seed,plank=0,horiz=True,dark=.30):
+    """나무결: 널판마다 밝기가 다르고 결이 휘며 흐른다"""
+    R=np.random.default_rng(seed);c.save();c.rectangle(x,y,w,h);c.clip();n=max(1,round((h if horiz else w)/plank));s=(h if horiz else w)/n
+    for i in range(n):
+        f=R.uniform(.84,1.10);k=[min(255,v*f) for v in base];a=(x,y+i*s,w,s+1) if horiz else (x+i*s,y,s+1,h);g=LG(a[0],a[1],a[0]+(0 if horiz else a[2]),a[1]+(a[3] if horiz else 0),(0,[min(255,v*1.16) for v in k]),(.2,k),(.85,[v*.86 for v in k]),(1,[v*.52 for v in k]));c.rectangle(*a);c.set_source(g);c.fill()
+        for _ in range(int(26*(w if horiz else h)/1000)):
+            l=R.uniform(80,420);u=R.uniform(-60,(w if horiz else h));v=R.uniform(4,s-4);q=R.uniform(-5,5)
+            P=[(0,0),(l*.3,q),(l*.7,-q),(l,q*.6)];P=[(x+u+m,y+i*s+v+o) if horiz else (x+i*s+v+o,y+u+m) for m,o in P];c.new_path();c.move_to(*P[0]);c.curve_to(*P[1],*P[2],*P[3]);li=R.random()<.35;c.set_source_rgba(*((1,.80,.52) if li else (.10,.03,.01)),R.uniform(.05,.12) if li else R.uniform(.10,dark));c.set_line_width(R.uniform(1,3.2));c.stroke()
+        if R.random()<.55:                                                    # 옹이
+            u,v=R.uniform(.1,.9)*(w if horiz else h),s*R.uniform(.35,.65);a,b=(x+u,y+i*s+v) if horiz else (x+i*s+v,y+u)
+            for m in(15,10,5):c.save();c.translate(a,b);c.scale(m*(1.7 if horiz else .8),m*(.8 if horiz else 1.7));c.new_path();c.arc(0,0,1,0,7);c.restore();c.set_source_rgba(.12,.04,.02,.26);c.fill()
+    c.restore()
+def jar(c,x,y,k,z,f):
+    """선반 위 물건. y는 바닥"""
+    c.save();c.translate(x,y);c.scale(z,z);c.new_path();lt,dk=[min(255,v*1.5) for v in f],[v*.45 for v in f]
+    if k==0:                                                                  # 항아리
+        c.move_to(-20,-84);c.line_to(20,-84);c.curve_to(22,-66,44,-58,44,-32);c.curve_to(44,-8,26,0,0,0);c.curve_to(-26,0,-44,-8,-44,-32);c.curve_to(-44,-58,-22,-66,-20,-84);c.close_path();fo_(c,LG(-44,0,44,0,(0,f),(.28,lt),(1,dk)));rr(c,-25,-94,50,13,5);fo_(c,LG(-25,0,25,0,(0,f),(.3,lt),(1,dk)))
+    if k==1:                                                                  # 긴 병
+        c.move_to(-9,-104);c.line_to(9,-104);c.line_to(9,-76);c.curve_to(26,-66,25,-56,25,-40);c.line_to(25,-6);c.line_to(-25,-6);c.line_to(-25,-40);c.curve_to(-25,-56,-26,-66,-9,-76);c.close_path();fo_(c,LG(-25,0,25,0,(0,f),(.25,lt),(1,dk)));rr(c,-11,-116,22,15,4);fo_(c,LG(0,-116,0,-100,(0,(180,130,80)),(1,(90,54,30))),4)
+    if k==2:                                                                  # 책 더미
+        for i,(w,q) in enumerate(((78,f),(66,(150,60,50)),(72,(60,90,80)))):rr(c,-w/2+3*(i%2),-22*(i+1),w,21,3);fo_(c,LG(0,-22*(i+1),0,-22*i,(0,[min(255,v*1.3) for v in q]),(1,[v*.55 for v in q])),4)
+    if k==3:                                                                  # 나무 상자
+        rr(c,-42,-58,84,58,4);fo_(c,LG(0,-58,0,0,(0,(170,112,62)),(1,(82,46,24))));[(c.move_to(-42,q),c.line_to(42,q)) for q in(-38,-18)];c.set_source_rgba(.1,.04,.02,.8);c.set_line_width(4);c.stroke()
+    c.restore()
+@functools.lru_cache(None)
+def shop_back():
+    s=C.ImageSurface(C.FORMAT_RGB24,W,H);c=C.Context(s);c.set_line_join(1);c.set_line_cap(1);grain(c,0,440,W,600,(92,56,36),3,118,False);R=np.random.default_rng(12);PAL=((150,72,52),(70,108,120),(110,86,140),(92,120,72),(176,128,62),(128,60,84))
+    for n,y in enumerate((716,900)):
+        for i,x in enumerate(range(118,1010,92)):k=int(R.choice(4,p=(.42,.34,.14,.10)));jar(c,x+R.uniform(-9,9),y,k,R.uniform(.84,1.08),PAL[int(R.integers(6))])
+        c.new_path();c.rectangle(0,y,W,24);fo_(c,LG(0,y,0,y+24,(0,(176,116,66)),(.4,(120,72,42)),(1,(58,32,20))));g=C.LinearGradient(0,y+24,0,y+64);g.add_color_stop_rgba(0,0,0,0,.55);g.add_color_stop_rgba(1,0,0,0,0);c.rectangle(0,y+24,W,40);c.set_source(g);c.fill()
+    c.rectangle(0,440,W,640);c.set_source_rgba(.07,.02,.05,.50);c.fill();g=C.RadialGradient(380,820,40,380,820,640);g.add_color_stop_rgba(0,1,.62,.26,.40);g.add_color_stop_rgba(.5,.9,.40,.14,.14);g.add_color_stop_rgba(1,0,0,0,0);c.rectangle(0,440,W,640);c.set_source(g);c.fill();s.flush();return s
+@functools.lru_cache(None)
+def shop_table():
+    """계산대: 윗면 널판 + 앞면. 가운데가 밝다"""
+    s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);c.set_line_cap(1);grain(c,0,CT,W,790,(164,102,56),8,132,True,.34);c.rectangle(0,1786,W,134);c.set_source_rgb(.10,.05,.03);c.fill();grain(c,0,1812,W,108,(96,56,34),9,108,True);c.rectangle(0,1782,W,34);fo_(c,LG(0,1782,0,1816,(0,(214,146,84)),(.45,(142,86,48)),(1,(66,36,22))),6)
+    c.new_path();c.rectangle(-10,CT-3,W+20,20);fo_(c,LG(0,CT-3,0,CT+17,(0,(226,160,96)),(1,(130,78,44))),7)
+    g=C.RadialGradient(540,1340,120,540,1380,820);g.add_color_stop_rgba(0,1,.78,.42,.26);g.add_color_stop_rgba(.45,.4,.16,.04,.10);g.add_color_stop_rgba(1,.05,.01,.02,.78);c.rectangle(0,CT+17,W,H);c.set_source(g);c.fill()
+    s.flush();return s
+def paper(c,x,y,w,h,seed,tail=None,lit=1):
+    """가장자리가 해진 양피지"""
+    R=np.random.default_rng(seed);P=[];n=max(3,int(w/26));m=max(2,int(h/26));P+=[(x-w/2+w*i/n,y-h/2+R.uniform(-3,3)) for i in range(n)];P+=[(x+w/2+R.uniform(-3,3),y-h/2+h*i/m) for i in range(m)]
+    P+=[(x+w/2-w*i/n,y+h/2+R.uniform(-3,3)) for i in range(n)];P+=[(x-w/2+R.uniform(-3,3),y+h/2-h*i/m) for i in range(m)]
+    if tail:k=len(P)-max(1,m//2);P[k:k]=[(x-w/2,y+16),tail,(x-w/2,y-14)]
+    c.new_path();[c.line_to(a+4,b+8) for a,b in P];c.close_path();c.set_source_rgba(.05,.01,.01,.5);c.fill();c.new_path();[c.line_to(*q) for q in P];c.close_path();g=C.RadialGradient(x,y,8,x,y,max(w,h)*.62);g.add_color_stop_rgb(0,.99*lit,.93*lit,.78*lit);g.add_color_stop_rgb(1,.86*lit,.72*lit,.50*lit);c.set_source(g);c.fill_preserve();c.set_source_rgb(.24,.12,.07);c.set_line_width(5);c.stroke()
+INKS=((176,24,40),(20,104,52),(24,72,160),(104,32,156),(172,84,0))
+@functools.lru_cache(None)
+def tag(i):
+    """물건 앞 가격표: 「댓글 달면 / 확률 +5%」"""
+    x,y,z=SPOT[i];big=i>2;w,h=(384,162) if big else (292,140);y=(1482 if not big else 1690)-(180 if not big else 0)
+    y=1302 if not big else 1690;s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);paper(c,x,y,w,h,20+i);s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();d=ImageDraw.Draw(im);d.text((x,y-(42 if big else 32)),SHOP[i][0],font=hf(50 if big else 42,850),fill=(52,24,16,255),anchor='mm')
+    a,b=hf(40 if big else 34,850),hf(70 if big else 58);u,v=a.getlength('확률 '),b.getlength(SHOP[i][1]);o=x-(u+v)/2;d.text((o,y+(58 if big else 52)),'확률',font=a,fill=INKS[i]+(255,),anchor='ls');d.text((o+u,y+(60 if big else 54)),SHOP[i][1],font=b,fill=INKS[i]+(255,),anchor='ls')
+    return srf2(im)
+def srf2(im):
+    a=np.array(im)[...,[2,1,0,3]].astype(int);a[...,:3]=a[...,:3]*a[...,3:]//255;a=bytearray(a.astype(np.uint8).tobytes());return C.ImageSurface(C.FORMAT_ARGB32,W,H,data=a,stride=W*4),a
+@functools.lru_cache(None)
+def sign():
+    """천장에 매단 나무 간판"""
+    s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);c.set_line_cap(1)
+    for x in(680,912):
+        for i in range(5):c.save();c.translate(x,478+i*17);c.scale(5 if i%2 else 7,10);c.new_path();c.arc(0,0,1,0,7);c.restore();c.set_source_rgb(.12,.07,.05);c.set_line_width(8);c.stroke_preserve();c.set_source_rgb(.72,.55,.32);c.set_line_width(4);c.stroke()
+    rr(c,616,552,360,112,10);c.save();c.clip();grain(c,616,552,360,112,(132,78,44),21,56);c.restore();rr(c,616,552,360,112,10);c.set_source_rgb(.09,.04,.03);c.set_line_width(12);c.stroke_preserve();c.set_source(LG(616,552,976,664,*AUR));c.set_line_width(6);c.stroke()
+    for x in(632,960):
+        for y in(568,648):c.new_path();c.arc(x,y,5,0,7);fo_(c,LG(x-4,y-4,x+4,y+4,*AUR),2.5)
+    s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();carve(im,(796,606),'확률업 아이템',hf(50),edge=4,drop=4);return srf2(im)
+@functools.lru_cache(12)
+def talk(m):
+    s=C.ImageSurface(C.FORMAT_ARGB32,W,H);c=C.Context(s);c.set_line_join(1);paper(c,802,786,348,168,41,(604,838));s.flush();im=Image.frombuffer('RGBA',(W,H),bytes(s.get_data()),'raw','BGRA',0,1).copy();d=ImageDraw.Draw(im);a,b='쉿, 그대에게만','파는 것이오'
+    d.text((648,756),a[:m],font=hf(48,850),fill=(52,24,16,255),anchor='lm');d.text((648,818),b[:max(0,m-len(a))],font=hf(48,850),fill=(52,24,16,255),anchor='lm');return srf2(im)
+TALK=len('쉿, 그대에게만')+len('파는 것이오')
+@functools.lru_cache(None)
+def note():
+    im=Image.new('RGBA',(W,H));carve(im,(540,1862),'전부 0원 (효과는 뱁뱁이 피셜)',hf(42,800),edge=3,drop=3);return srf2(im)
+def shopscene(c,t,p,B,WI):
+    """뱁뱁이네 가게. 뒷벽 선반 → 뱁뱁이 → 계산대와 물건 → 날개"""
+    d=t-SH;P=lambda q:(c.set_source_surface(q,0,0),c.paint(),c.new_path());P(shop_back());fl=1+.06*math.sin(t*9)+.04*math.sin(t*17)
+    def warm(f):
+        c.push_group();f();c.set_operator(C.OPERATOR_ATOP);g=C.LinearGradient(0,540,0,1000);g.add_color_stop_rgba(0,.16,.05,.05,.26);g.add_color_stop_rgba(1,.30,.12,.02,.04);c.set_source(g);c.paint();c.set_operator(C.OPERATOR_OVER);c.pop_group_to_source();c.paint();c.new_path()
+    warm(B)
+    sw=.030*math.exp(-max(0,d-.1)*1.3)*math.sin(d*6.2)+.006*math.sin(t*1.8);c.save();c.translate(796,470);c.rotate(sw);c.translate(-796,-470);P(sign()[0]);c.restore()
+    P(shop_table());cur=sum(d>=q for q in SEL)-1
+    for i,(x,y,z) in enumerate(SPOT):
+        e=d-.34-.09*i
+        if e<0:continue
+        f=cl(e/.16);yy=y-150*(1-f)**2+(-9*math.sin(math.pi*cl((e-.16)/.14)) if e<.30 else 0);hop=ro=0;zz=z
+        if i==cur:
+            g=d-SEL[i];hop=-22*abs(math.sin(g*5.2))*math.exp(-g*.75);zz*=1+.10*math.exp(-g*8);ro=.12*math.sin(g*15)*math.exp(-g*4);q=C.RadialGradient(x,y,10,x,y,150*z/1.75);k=min(1,g/.1);q.add_color_stop_rgba(0,1,.86,.46,.62*k*fl);q.add_color_stop_rgba(1,1,.60,.16,0);c.set_source(q);c.arc(x,y,170*z/1.75,0,7);c.fill()
+        c.save();c.translate(x+6,y+45*z);c.scale(58*z,14*z);q=C.RadialGradient(0,0,0,0,0,1);q.add_color_stop_rgba(0,.06,.01,.01,.70*f*f);q.add_color_stop_rgba(1,.06,.01,.01,0);c.set_source(q);c.new_path();c.arc(0,0,1,0,7);c.fill();c.restore()
+        c.save();c.translate(x,yy+hop);c.rotate(ro);c.scale(zz,zz);relic(c,i,t);c.restore()
+        if e>.12:
+            k=1-.25*math.exp(-(e-.12)*16)*math.cos((e-.12)*24);ty=1302 if i<3 else 1690;z2=k*(1+(.07*math.exp(-(d-SEL[i])*6) if i==cur else 0));c.save();c.translate(x,ty);c.scale(z2,z2);c.translate(-x,-ty);P(tag(i)[0]);c.restore()
+    if cur>=4:
+        for i,(a,b) in enumerate(((-92,-70),(88,-84),(104,30),(-104,40),(0,-112))):
+            z=max(0,math.sin(d*5+i*1.7))**3*20+.01;X_,Y=SPOT[4][0]+a,SPOT[4][1]+b;c.new_path()
+            for j in range(8):q=math.pi*j/4;w=z if j%2==0 else z*.22;c.line_to(X_+w*math.sin(q),Y-w*math.cos(q))
+            c.close_path();c.set_source_rgb(1,.96,.74);c.fill()
+    if cur>=3:
+        g=cl((d-SEL[3])/.34)
+        if 0<g<1:c.new_path();c.arc(SPOT[3][0]-50+124*g,SPOT[3][1]+62-150*g,16*math.sin(math.pi*g),0,7);c.set_source_rgba(1,1,1,.9);c.fill()
+    warm(WI)
+    if d>2.86:
+        e=d-2.86;k=1-math.exp(-e*15)*math.cos(e*18);m=int(cl((d-2.95)*17/TALK)*TALK+1e-6);c.save();c.translate(612,836);c.scale(k,k);c.translate(-612,-836);P(talk(m)[0]);c.restore()
+    P(note()[0]);g=C.RadialGradient(540,1150,420,540,1150,1080);g.add_color_stop_rgba(0,0,0,0,0);g.add_color_stop_rgba(1,.04,.0,.03,.55);c.set_source(g);c.paint();embers(c,t,.5,18)
 def surf(t):
     s=C.ImageSurface(C.FORMAT_RGB24,W,H);c=C.Context(s);c.set_line_cap(1);c.set_line_join(1);P=lambda q:(c.set_source_surface(q[0],0,0),c.paint(),c.new_path());col(c,INK);c.paint()
-    if OP0-.1<t<CL0+.45:
+    if SH<=t<CL0+.45:
+        A.S=S;p=pose(t);p['hat']=hatd()(t);p['sway']=6*math.sin(t*4-1.6);p['wings']=[wing3(q,lambda u,q=q:wv(u,q),t) for q in(-1,1)];p['fist']=0;shopscene(c,t,p,lambda:bird(c,p['x'],p['y'],{k:v for k,v in p.items() if k not in('x','y','front','bur')},None,S),lambda:A.lone(c,p))
+    elif OP0-.1<t<SH:
         back(c,t);P(mk());A.S=S;p=pose(t);p['hat']=hatd()(t);p['sway']=6*math.sin(t*4-1.6);p['wings']=[wing3(q,lambda u,q=q:wv(u,q),t) for q in(-1,1)];p['fist']=0
         shaded(c,t,lambda:bird(c,p['x'],p['y'],{k:v for k,v in p.items() if k not in('x','y','front','bur')},None,S));c.new_path();F.ball(c,t)
         if t<KO:i=idx(t);icon(c,CARD[i][2],540,{'sun':1138,'jack':1108}.get(CARD[i][2],1152));P(F.card(i))
         else:
             c.new_path();c.arc(BX,BY,BR-4,0,7);gr=C.RadialGradient(BX,BY,60,BX,BY,BR);gr.add_color_stop_rgba(0,.20,.13,.34,.97);gr.add_color_stop_rgba(1,.10,.06,.19,.93);c.set_source(gr);c.fill();d=t-KO;z=1-.35*math.exp(-d*16)*math.cos(d*26);c.save();c.translate(540,1272);c.scale(z,z);c.translate(-540,-1272);P(bust());c.restore()
-        cloth(c,t);candles(c,t);store(c,t);shaded(c,t,lambda:A.lone(c,p));c.new_path()
-    c.new_path();drapes(c,t);roof(c);P(head())
-    if t<OP0+.06:
-        k=K(t,(0,.90),(.10,1.02),(.16,1),(OP0-.04,1),(OP0+.05,.0));k=max(.001,k);c.save();c.translate(540,1060);c.scale(1 if t<1 else 1,k);c.translate(-540,-1060);P(dlg(sum(a<=t for a in NCH)));c.restore()
-        if 4.02<t<OP0-.05 and int((t-4.02)*5)%2==0:c.new_path();c.move_to(930,1262);c.line_to(962,1262);c.line_to(946,1284);c.close_path();col(c,(222,172,76));c.fill()
+        cloth(c,t);candles(c,t);embers(c,t,.55*K(t,(OP0,0),(OP0+.5,1),(WH,1),(WH+.4,0),(SH,0),(SH+.5,1)),22);shaded(c,t,lambda:A.lone(c,p));c.new_path()
+    c.new_path();drapes(c,t);crawl(c,t);roof(c);P(head())
     s.flush();return s
 def raw(t):
     M=WH-.03<t<WH+.62 or OP0-.02<t<OP0+.34;N_=6 if M else 1;a=np.zeros((H,W,4),np.float32)            # 빠른 순간만 살짝 번지게. 운세 글자는 같은 칸 안에서만 겹친다
@@ -238,21 +361,19 @@ def sound(fn='dark.wav'):
     def thud(f,d):u=T_(d);return np.sin(2*np.pi*(f*u-f*1.1*u*u))*np.exp(-u*16)*np.minimum(1,u/.003)
     cl_=lambda d,a,b:(lambda x:V.lp(x,b)-V.lp(x,a))(G.normal(size=int(d*SR)))*np.sin(np.pi*T_(d)/d)**1.5
     u=T_(SEC);dr=sum(np.sin(2*np.pi*f*u+1.3*np.sin(2*np.pi*.11*u+i)) for i,f in enumerate((110,164.8,220,261.6)))*np.minimum(1,u/.4)*(.75+.25*np.sin(2*np.pi*.23*u));sw=np.interp(u,(0,OP0,WH,KO-3,KO,KO+.08,SEC-.3,SEC),(.8,.8,1,1.25,1.5,.35,.5,.4));add(0,dr*sw,.022)
-    for k,(t,ch) in enumerate(typed()):
-        if ch in '.,…':continue
-        q=.75 if t>3.8 else 1;add(t,bell((330,349,330,294)[k%4]*2*q,.07,40),.10)
-    add(3.88,gong(98,2.2),.13)
+    for i,t in enumerate((.10,1.0,1.9,2.8)):add(t,gong((110,98,87.3,82.4)[i],2.6),.10);add(t,bell((440,392,349.2,329.6)[i],2.0,2.2),.05);add(t+.45,bell((523.3,466.2,440,392)[i],1.8,2.4),.04)
+    add(TS-.62,np.sin(2*np.pi*np.cumsum(np.linspace(60,120,int(.6*SR)))/SR)*np.linspace(0,1,int(.6*SR))**2,.16);add(TS,thud(62,.45),.62);add(TS,gong(73.4,2.2),.26)
     add(OP0-.05,cl_(.42,250,3400),.75);add(OP0+.30,thud(95,.25),.35);add(OP0+.32,gong(130.8,2.6),.14)
     add(WH-.30,cl_(.24,300,1500),.25);add(WH-.03,cl_(.50,500,5200),1.0);add(WH+.10,gong(196,2.4),.13)
     for i,f in enumerate((440,523.3,659.3,880,1046.5)):add(WH+.10+.05*i,bell(f*2,1.4,4),.05)
     MN=(440,523.3,587.3,659.3,784,880,1046.5,1174.7)
-    for i in range(NS):
-        t=WH+i*HOLD/60;f=i/NS;up=2 if f>.8 else 1;q=3.5+3.4*math.sin(tau*f*9);add(t,bell(MN[int(round(q))%8]*2*(1.26 if f>.8 else 1)*(1.19 if f>.93 else 1),.14,32),(.036 if i%2 else .058)*(1+.5*max(0,f-.7)/.3))
+    for i in range(0,NS,2):
+        t=WH+i*HOLD/60;f=i/NS;up=2 if f>.8 else 1;q=3.5+3.4*math.sin(tau*f*9);add(t,bell(MN[int(round(q))%8]*2*(1.26 if f>.8 else 1)*(1.19 if f>.93 else 1),.14,32),(.036 if i%4 else .056)*(1+.5*max(0,f-.7)/.3))
     for i in range(14):add(WH+.7+i*1.4,bell((440,349.2,392,329.6,349.2,293.7,329.6)[i%7],1.8,2.6),.055)
-    for i,f in enumerate((2093,2637,3136,4186)):add(WH+143*HOLD/60+.045*i,bell(f,1.1,5),.09)
-    add(KO,thud(70,.40),.60);add(KO,gong(82.4,1.7),.26);add(KO+.02,cl_(.30,300,1800),.35);add(SH-.02,cl_(.30,300,2400),.45);add(SH+.30,thud(110,.16),.30);[add(SH+.40+.09*i,thud(260+30*i,.07),.16) for i in range(5)];[add(SH+q,bell((523.3,587.3,659.3,784,1046.5)[i]*2,.6,8),.10) for i,q in enumerate(SEL)];[add(SH+2.50+.05*i,bell(f,1.3,4.5),.07) for i,f in enumerate((2093,2637,3136,4186))];add(SH+4.2,bell(2637,.4,9),.07);add(SH+4.28,bell(3520,.9,6),.07);add(CL0,cl_(.34,250,2600),.55);add(CL0+.28,thud(90,.12),.22)
+    for i,f in enumerate((2093,2637,3136,4186)):add(WH+287*HOLD/60+.045*i,bell(f,1.1,5),.09)
+    add(KO,thud(70,.40),.60);add(KO,gong(82.4,1.7),.26);add(KO+.02,cl_(.30,300,1800),.35);add(SH-.27,cl_(.28,300,2800),.62);add(SH+.05,cl_(.34,300,3200),.62);[add(SH+.48+.09*i,thud(150+26*i,.10),.30) for i in range(5)];[add(SH+q,bell((523.3,587.3,659.3,784,1046.5)[i]*2,.6,8),.10) for i,q in enumerate(SEL)];[add(SH+2.50+.05*i,bell(f,1.3,4.5),.07) for i,f in enumerate((2093,2637,3136,4186))];add(SH+4.2,bell(2637,.4,9),.07);add(SH+4.28,bell(3520,.9,6),.07);add(CL0,cl_(.34,250,2600),.55);add(CL0+.28,thud(90,.12),.22)
     v=np.zeros(len(o))
-    for t,q,k in((OP0+.38,'흠.',dict(rate=.8)),(WH+1.0,'수리수리 뱁뱁뱁',dict(rate=.85)),(WH+7.2,'수리수리 뱁뱁뱁',dict(rate=.9)),(WH+14.6,'수리수리 뱁뱁뱁',dict(rate=1.0)),(KO+.30,'꽝.',dict(rate=.7)),(SH+2.93,'쉿, 그대에게만 파는 것이오.',dict(rate=1.15))):
+    for t,q,k in((.15,'그대, 운명을 보러 왔는가.',dict(rate=1.25)),(1.62,'구슬은 단 이십초.',dict(rate=1.25)),(2.75,'처음 멈춘 것이 진짜 운명.',dict(rate=1.35)),(TS+.04,'꽝.',dict(rate=.7)),(OP0+.38,'흠.',dict(rate=.8)),(WH+1.0,'수리수리 뱁뱁뱁',dict(rate=.85)),(WH+7.2,'수리수리 뱁뱁뱁',dict(rate=.9)),(WH+14.6,'수리수리 뱁뱁뱁',dict(rate=1.0)),(KO+.30,'꽝.',dict(rate=.7)),(SH+2.93,'쉿, 그대에게만 파는 것이오.',dict(rate=1.15))):
         x,_=V.line(q,con=.6,base=1000.,**k);i=int(t*SR);v[i:i+len(x)]+=x
     env=np.convolve(np.abs(v),np.ones(3000)/3000,'same');o=o*(1-.4*np.clip(env/.12,0,1))+v*.55;o=o[:n];o[-int(.06*SR):]*=np.linspace(1,.4,int(.06*SR));o=np.tanh(o*1.1);o*=.70/np.abs(o).max()
     with wave.open(fn,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype('<i2').tobytes())
