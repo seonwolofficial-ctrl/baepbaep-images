@@ -10,8 +10,9 @@ OP0,WH,KO,CL0,SEC=5.20,6.00,26.00,34.20,34.70;SH=27.30;HOLD=2.5;S=.86;GY=1136;NS
 WINE,WINED,CLO,CLOD=(98,26,54),(70,16,38),(56,42,98),(42,30,76);INK=(16,10,28)
 GM='/home/claude/c/f/galmuri/package/dist/Galmuri11-Bold.ttf'
 # 고전 RPG 오프닝: 글이 아래에서 위로 흘러가고 마지막 「꽝」만 가운데에 멈춘다. (글, 바로 앞 줄과의 간격, 크기)
-CRAWL=[('그대,',0,84),('운명을 보러 왔는가',122,84),('구슬은 단 20초',200,84),('빛나고 꺼진다',122,84),('처음 멈춘 것이',200,84),('그대의 진짜 운명',122,84),('멈추지 못하면',200,84),('꽝',146,112)]
-OFF=[int(v) for v in np.cumsum([g for _,g,_ in CRAWL])];C0,CEND,TS=1180,1130,7.60;DT=3.2
+CRAWL=[('구슬은 단 20초',0,84),('빛나고 꺼진다',122,84),('처음 멈춘 것이',200,84),('그대의 진짜 운명',122,84),('멈추지 못하면',200,84),('꽝',146,112)]
+OFF=[int(v) for v in np.cumsum([g for _,g,_ in CRAWL])];C0,CEND,TS=1180,1130,5.56;DT=1.15
+TX,TZ=7.1,1.34                                                                 # 맛보기: 맨 앞 1.3초는 돌아가는 구슬(장면 시각 TX부터)을 보여 주고 커튼이 확 닫힌다
 def crawl_y(t):
     """첫 줄의 높이. 일정한 빠르기로 오르다가 끝에서 부드럽게 멈춘다"""
     D=C0+OFF[-1]-CEND;a=.35;v=D/(TS-a/2);return C0-(v*t if t<TS-a else v*(TS-a)+(v*a/2)*(1-(1-cl((t-TS+a)/a))**2))
@@ -75,7 +76,9 @@ def hatd():return hat_chain(lambda t:(lambda p:p['look']*.9+p['rot']*1.1)(pose(t
 # ── 커튼 ──
 SG=PchipInterpolator((470,760,1120,1400,1920),(452,460,484,476,470))
 def opn(t,y):
-    lag=.10*cl((y-470)/1300);d=t-OP0-lag;k=0
+    lag=.10*cl((y-470)/1300)
+    if t+DT<TZ:return 1-sm(cl((t+DT-1.0-lag)/.20))
+    d=t-OP0-lag;k=0
     if d>0:k=1-math.exp(-d*10.5)*(math.cos(d*12)+.70*math.sin(d*12)) if d<1.3 else 1
     d=t-CL0-lag*.6
     if d>0:k=1-sm(cl(d/.30))
@@ -90,7 +93,7 @@ def drapes(c,t):
             a,b=(i+.12)/n,(i+.52)/n;c.new_path();[c.line_to(X(a,j),Y[j]) for j in range(len(Y))];[c.line_to(X(b,j),Y[j]) for j in range(len(Y)-1,-1,-1)];c.close_path();col(c,WINED);c.fill()
         c.new_path();[c.line_to(X(1,j)+q*13,Y[j]) for j in range(len(Y))];col(c,(212,164,72));c.set_line_width(10);c.stroke()
         c.new_path();[c.line_to(X(1,j),Y[j]) for j in range(len(Y))];c.set_source_rgb(0,0,0);c.set_line_width(9);c.stroke()
-    d=K(t,(OP0-.2,.34),(OP0+.3,0),(CL0,0),(SEC,.34));gr=C.RadialGradient(540,1000,260,540,1000,1150);gr.add_color_stop_rgba(0,.05,.01,.06,d*.55);gr.add_color_stop_rgba(1,.03,.0,.05,K(t,(SH-.01,.62),(SH,.10),(CL0,.10),(SEC,.62)));c.set_source(gr);c.paint()
+    d=K(t,(OP0-.2,.34),(OP0+.3,0),(CL0,0),(SEC,.34))*K(t+DT,(1.0,0),(1.3,1));gr=C.RadialGradient(540,1000,260,540,1000,1150);gr.add_color_stop_rgba(0,.05,.01,.06,d*.55);gr.add_color_stop_rgba(1,.03,.0,.05,K(t+DT,(1.0,.16),(1.3,1))*K(t,(SH-.01,.62),(SH,.10),(CL0,.10),(SEC,.62)));c.set_source(gr);c.paint()
 def roof(c):
     n=6;w=W/n;c.new_path();c.move_to(-20,-20);c.line_to(-20,478);[c.curve_to(i*w+w*.12,528,i*w+w*.88,528,(i+1)*w,478) for i in range(n)];c.line_to(W+20,478);c.line_to(W+20,-20);c.close_path();ln(c,(62,15,36),18);c.save();c.rectangle(0,0,W,470);g=LG(0,0,0,470,(0,(22,6,16)),(.55,(74,18,38)),(1,(62,15,36)));c.set_source(g);c.fill();c.restore()
     c.new_path();c.move_to(0,464);[c.curve_to(i*w+w*.12,513,i*w+w*.88,513,(i+1)*w,464) for i in range(n)];col(c,(212,164,72));c.set_line_width(10);c.stroke()
@@ -185,7 +188,7 @@ def crawl_im():
         if s=='꽝':carve(im,(540,300+y),s,hf(z),st=BLOOD,edge=5,glow=(230,30,30,.40),drop=6)
         else:carve(im,(540,300+y),s,hf(z,850),edge=4)
     d=ImageDraw.Draw(im)
-    for a,b in((1,2),(3,4),(5,6)):                                            # 문단 사이 작은 마름모
+    for a,b in((1,2),(3,4)):                                            # 문단 사이 작은 마름모
         y=300+(OFF[a]+OFF[b])/2;d.polygon([(531,y),(540,y-11),(549,y),(540,y+11)],fill=(200,146,66,255));[d.line((540+q*24,y,540+q*110,y),fill=(150,104,48,255),width=3) for q in(-1,1)]
     a=np.array(im)[...,[2,1,0,3]].astype(int);a[...,:3]=a[...,:3]*a[...,3:]//255;a=bytearray(a.astype(np.uint8).tobytes());return C.ImageSurface(C.FORMAT_ARGB32,W,2000,data=a,stride=W*4),a
 def embers(c,t,k=1,n=34):
@@ -197,13 +200,15 @@ def embers(c,t,k=1,n=34):
 def crawl(c,t):
     T=t+DT
     if t>OP0+.10:return
-    k=K(t,(OP0-.05,1),(OP0+.10,0));c.new_path();c.rectangle(0,440,W,H);c.set_source_rgba(.03,.01,.05,.66*k);c.fill();embers(c,t,k);c.push_group();c.set_source_surface(crawl_im()[0],0,round(crawl_y(T)-300,2));c.paint();P=c.pop_group();gr=C.LinearGradient(0,520,0,1840)
+    k=K(t,(OP0-.05,1),(OP0+.10,0))*K(T,(1.24,0),(1.42,1))
+    if k<=0:return
+    c.new_path();c.rectangle(0,440,W,H);c.set_source_rgba(.03,.01,.05,.66*k);c.fill();embers(c,t,k);c.push_group();c.set_source_surface(crawl_im()[0],0,round(crawl_y(T)-300,2));c.paint();P=c.pop_group();gr=C.LinearGradient(0,520,0,1840)
     for u,a in((0,0),(.13,1),(.80,1),(1,0)):gr.add_color_stop_rgba(u,0,0,0,a*k)
     c.save()
     if T>TS-.02:e=T-TS;z=1+.16*math.exp(-e*9)*math.cos(e*26);c.translate(540,CEND);c.scale(z,z);c.translate(-540,-CEND)
     c.set_source(P);c.mask(gr);c.restore();c.new_path()
 # ── 다크 약팔이: 확률업 포션 상점. 한 줄에 포션 → 효과 → 사용법이 바로 읽히게(2026-12-30 사용자) ──
-SHOP=[('좋아요 누르면','1회 다시',(255,120,136)),('댓글 달면','소원 +1',(120,220,136)),('저장하면','1년 유지',(120,180,255)),('공유하면','친구도 대박',(206,146,255)),('팔로우하면','행운 2배',(255,190,76))]
+SHOP=[('좋아요 누르면','1회 다시',(255,120,136)),('댓글 달면','또 한 번 더',(120,220,136)),('저장하면','소원 +1',(120,180,255)),('공유하면','친구도 대박',(206,146,255)),('팔로우하면','행운 2배',(255,190,76))]
 SEL=(.95,1.33,1.71,2.09,2.47)
 PITCH='쉿, 그대에게만 파는 것이오.'
 PX,PY,PW_,PH=84,992,912,716
@@ -391,21 +396,23 @@ def capt(c,t):
     for i,(a,l,Sy) in enumerate(TK):
         if a-.08<t<a+l+.75:
             m=sum(u<=t+.02 for u in Sy);k=K(t,(a-.08,0),(a+.05,1.10),(a+.13,1),(a+l+.55,1),(a+l+.72,0));k=max(.001,k);c.save();c.translate(330,700);c.scale(k,k);c.translate(-330,-700);c.set_source_surface(note_im(i,m)[0],0,0);c.paint();c.restore();c.new_path()
+SHOW=319
 def surf(t):
-    s=C.ImageSurface(C.FORMAT_RGB24,W,H);c=C.Context(s);c.set_line_cap(1);c.set_line_join(1);P=lambda q:(c.set_source_surface(q[0],0,0),c.paint(),c.new_path());col(c,INK);c.paint()
+    s=C.ImageSurface(C.FORMAT_RGB24,W,H);c=C.Context(s);c.set_line_cap(1);c.set_line_join(1);P=lambda q:(c.set_source_surface(q[0],0,0),c.paint(),c.new_path());col(c,INK);c.paint();t0=t;tz=t+DT<TZ;t=TX+t+DT if tz else t
     if SH<=t<CL0+.45:
         A.S=S;p=pose(t);p['hat']=hatd()(t);p['sway']=6*math.sin(t*4-1.6);p['wings']=[wing3(q,lambda u,q=q:wv(u,q),t) for q in(-1,1)];p['fist']=0;shopscene(c,t,p,lambda:bird(c,p['x'],p['y'],{k:v for k,v in p.items() if k not in('x','y','front','bur')},None,S),lambda:A.lone(c,p))
     elif OP0-.1<t<SH:
         back(c,t);P(mk());A.S=S;p=pose(t);p['hat']=hatd()(t);p['sway']=6*math.sin(t*4-1.6);p['wings']=[wing3(q,lambda u,q=q:wv(u,q),t) for q in(-1,1)];p['fist']=0
         shaded(c,t,lambda:bird(c,p['x'],p['y'],{k:v for k,v in p.items() if k not in('x','y','front','bur')},None,S));c.new_path();F.ball(c,t)
-        if t<KO:i=idx(t);icon(c,CARD[i][2],540,{'sun':1138,'jack':1108}.get(CARD[i][2],1152));P(F.card(i))
+        if t<KO:i=ORD[SHOW+int((math.floor((t-TX)*60+1e-6))/HOLD)] if tz else idx(t);icon(c,CARD[i][2],540,{'sun':1138,'jack':1108}.get(CARD[i][2],1152));P(F.card(i))
         else:
             c.new_path();c.arc(BX,BY,BR-4,0,7);gr=C.RadialGradient(BX,BY,60,BX,BY,BR);gr.add_color_stop_rgba(0,.20,.13,.34,.97);gr.add_color_stop_rgba(1,.10,.06,.19,.93);c.set_source(gr);c.fill();d=t-KO;z=1-.35*math.exp(-d*16)*math.cos(d*26);c.save();c.translate(540,1272);c.scale(z,z);c.translate(-540,-1272);P(bust());c.restore()
-        cloth(c,t);candles(c,t);embers(c,t,.55*K(t,(OP0,0),(OP0+.5,1),(WH,1),(WH+.4,0),(SH,0),(SH+.5,1)),22);shaded(c,t,lambda:A.lone(c,p));c.new_path();capt(c,t);watch(c,t)
-    c.new_path();drapes(c,t);crawl(c,t);roof(c);P(head())
+        cloth(c,t);candles(c,t);embers(c,t,.55*K(t,(OP0,0),(OP0+.5,1),(WH,1),(WH+.4,0),(SH,0),(SH+.5,1)),22);shaded(c,t,lambda:A.lone(c,p));c.new_path()
+        if not tz:capt(c,t);watch(c,t)
+    t=t0;c.new_path();drapes(c,t);crawl(c,t);roof(c);P(head())
     s.flush();return s
 def raw(t):
-    M=WH-.03<t<WH+.62 or OP0-.02<t<OP0+.34 or t+DT<TS or -.27<=t-SH<.42;N_=6 if M else 1;a=np.zeros((H,W,4),np.float32)            # 빠른 순간만 살짝 번지게. 운세 글자는 같은 칸 안에서만 겹친다
+    M=WH-.03<t<WH+.62 or OP0-.02<t<OP0+.34 or .96<t+DT<TS or -.27<=t-SH<.42;N_=6 if M else 1;a=np.zeros((H,W,4),np.float32)            # 빠른 순간만 살짝 번지게. 운세 글자는 같은 칸 안에서만 겹친다
     for i in range(N_):
         s=surf(t+(i/N_)/60*.5);b=bytes(s.get_data());del s;a+=np.frombuffer(b,np.uint8).reshape(H,W,4)
     return (a/N_).round().astype(np.uint8)

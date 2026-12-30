@@ -3,8 +3,8 @@
 import numpy as np,wave
 from scipy.signal import butter,sosfilt,fftconvolve
 import voice as V
-SR=44100;END=37.9;n=int(END*SR);R=np.random.default_rng(2027)
-OPEN,WHIP,ZERO,SWAP,SHOP,CLOSE=8.40,9.20,29.20,30.25,30.50,37.40;BANG=7.64
+SR=44100;END=35.85;n=int(END*SR);R=np.random.default_rng(2027)
+OPEN,WHIP,ZERO,SWAP,SHOP,CLOSE=6.35,7.15,27.15,28.20,28.45,35.35;BANG=5.60
 tm=lambda d:np.arange(int(d*SR))/SR
 def bp(x,a,b,o=2):return sosfilt(butter(o,[a,b],'band',fs=SR,output='sos'),x)
 def lp(x,f,o=2):return sosfilt(butter(o,f,fs=SR,output='sos'),x)
@@ -41,9 +41,12 @@ THUD=[(168,1,42),(292,.6,60),(470,.35,85)]                                      
 ITEM=([(2650,.30,38),(4180,.16,55)],[(900,.10,150)],[(740,.30,22),(1390,.22,30)],[(1870,.26,18),(3320,.18,24),(5040,.08,34)],[(1560,.28,14),(2790,.20,18),(4210,.10,26)])
 say=lambda s,**k:V.line(s,con=.55,base=1000.,**k)[0]
 # ── 1. 글이 올라갈 때: 뱁뱁이 목소리, 뒤에는 촛불만 ──
-for t,s,k in((.35,'그대, 운명을 보러 왔는가.',dict(rate=1.03,pause=.6)),(2.75,'구슬은 단 이십초.',dict(rate=.95)),(4.42,'처음 멈춘 것이 진짜 운명.',dict(rate=1.03)),(6.42,'멈추지 못하면.',dict(rate=1.15))):put(t,say(s,**k),.33,0,stone,.16)
+for t,s,k in((1.36,'구슬은 단 이십초.',dict(rate=.95)),(2.95,'처음 멈춘 것이 진짜.',dict(rate=1.03)),(4.48,'멈추지 못하면.',dict(rate=1.15))):put(t,say(s,**k),.33,0,stone,.16)
 put(BANG,say('꽝.',rate=.6),.38,0,stone,.22);put(BANG,drum(),.30,0,stone,.16)
 bed=fire(0,ZERO);g=np.interp(np.arange(len(bed))/SR,(0,BANG-.02,BANG+.10,OPEN-.10,OPEN+.4,WHIP+.4,ZERO),(1,1,.08,.08,.35,.80,.80));put(0,bed*g,.060,0,stone,.10)
+# ── 0. 맛보기: 구슬이 도는 짧은 똑딱 셋, 커튼이 확 닫힘 ──
+for i,t in enumerate((.06,.38,.70)):put(t,tick(i%2),.15,.28,stone,.16)
+put(.96,cloth(.44,240,3800,.40,16),.32,0,stone,.18)
 # ── 2. 커튼, 천 ──
 put(OPEN-.04,cloth(.62,240,3800,.22,16),.30,0,stone,.22)
 put(WHIP-.05,cloth(.60,380,6500,.30,24),.42,.12,stone,.22);put(WHIP+.17,snap(),.20,.35,stone,.25)
@@ -68,4 +71,4 @@ air=np.stack([lp(R.normal(size=n),500),lp(R.normal(size=n),500)],1);y+=air*.0045
 y=np.tanh(y*1.15)/1.15;y*=.60/np.abs(y).max();q=int(.03*SR);y[-q:]*=np.linspace(1,.3,q)[:,None]
 with wave.open('dark_sound.wav','wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((y*32767).astype('<i2').tobytes())
 m=y.mean(1);rm=lambda a,b:round(float(np.sqrt((m[int(a*SR):int(b*SR)]**2).mean())),4);pk=lambda a,b:round(float(np.abs(m[int(a*SR):int(b*SR)]).max()),3)
-for nm,a,b in(('말',.4,2.6),('꽝',7.6,7.9),('꽝 뒤 정적',8.1,8.33),('커튼',8.4,9.0),('천',9.2,9.7),('시계 사이',12.4,12.9),('시계',12.2,12.3),('마지막 시계',28.6,28.8),('끝난 뒤',29.7,30.1),('종',30.7,31.0),('물건',31,31.5),('가게 빈 곳',32.3,33.2),('쉿',33.45,35.2)):print(nm,'크기',rm(a,b),'최고',pk(a,b))
+for nm,a,b in(('말',.4,2.6),('꽝',7.6,7.9),('꽝 뒤 정적',8.1,8.33),('커튼',8.4,9.0),('천',9.2,9.7),('시계 사이',12.4,12.9),('시계',12.2,12.3),('마지막 시계',28.6,28.8),('끝난 뒤',29.7,30.1),('종',30.7,31.0),('물건',31,31.5),('가게 빈 곳',32.3,33.2),('쉿',33.45,35.2)):a,b=(a-2.05,b-2.05) if a>3 else (a,b);print(nm,'크기',rm(a,b),'최고',pk(a,b))
