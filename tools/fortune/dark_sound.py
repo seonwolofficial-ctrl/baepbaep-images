@@ -49,7 +49,10 @@ put(OPEN-.04,cloth(.62,240,3800,.22,16),.30,0,stone,.22)
 put(WHIP-.05,cloth(.60,380,6500,.30,24),.42,.12,stone,.22);put(WHIP+.17,snap(),.20,.35,stone,.25)
 # ── 3. 구슬 20초: 시계만. 마지막 5초는 두 배로 ──
 T=[WHIP+1+i for i in range(14)]+[ZERO-5+.5*i for i in range(10)]
-for i,t in enumerate(T):f=max(0,t-(ZERO-5))/5;put(t,tick(i%2),.135+.085*f,.28,stone,.16)
+from talk_lines import made
+TK=[(t,x) for t,x,_ in made()]                                                  # 뱁뱁이가 세 번 재촉한다. 말하는 동안 시계는 물러난다
+for (t,x),v in zip(TK,(.25,.24,.29)):put(t,x,v,-.05,stone,.16)
+for i,t in enumerate(T):f=max(0,t-(ZERO-5))/5;q=.45 if any(b-.05<t<b+len(x)/SR for b,x in TK) else 1;put(t,tick(i%2),(.135+.085*f)*q,.28,stone,.16)
 # ── 4. 시간 끝: 뚝. 촛불이 훅 ──
 put(ZERO+.03,puff(),.15,0,stone,.25)
 # ── 5. 가게 ──

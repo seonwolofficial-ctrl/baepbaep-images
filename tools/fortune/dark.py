@@ -51,6 +51,8 @@ def beats(q):
     for i in range(n):o.append(t);t+=((.21 if i==0 else .135)*(1+.05*max(0,i-n+3)))/r_
     return o
 LB=[(b,q[4]) for q in LAUGH for b in beats(q)]
+from talk_lines import made
+TK=[(t_-DT,len(x_)/V.SR,[t_-DT+u for u,_ in sy_]) for t_,x_,sy_ in made()]
 def pose(t):
     p=dict(x=540,y=GY,yaw=0,look=4*math.sin(t*1.1),pitch=11,rot=1.2*math.sin(t*1.3),sq=1+.010*math.sin(t*2.6),up=0,zoom=1,sym=0,lid=1,bur=False,front=0,cheek=0)
     e=K(t,(WH-.36,0),(WH-.10,1),(WH-.02,1),(WH+.06,0));u=K(t,(WH-.03,0),(WH+.12,1.08),(WH+.24,1),(WH+.50,1),(WH+.9,0));p['rot']+=-7*e+9*u;p['sq']+=-.06*e+.045*u+jel(t-WH-.14,.05,22,6);p['up']+=20*u;p['look']+=-9*e+14*u;p['pitch']+=5*e-6*u
@@ -61,6 +63,11 @@ def pose(t):
         u=t-b
         if 0<u<.3:w=v*math.exp(-u*13)*math.sin(min(u*24,math.pi));p['up']+=15*w;p['sq']+=.034*w;p['pitch']-=5*w
     for q in LAUGH:e=beats(q)[-1]+.16;p['pitch']-=5*K(t,(q[0]-.10,0),(q[0]+.06,1),(e,1),(e+.22,0));p['rot']+=2.2*math.sin((t-q[0])*9)*K(t,(q[0],0),(q[0]+.1,1),(e,1),(e+.2,0))
+    for i,(a_,L_,Sy) in enumerate(TK):                                       # 말할 때: 음절마다 까딱, 말하는 동안 살짝 앞으로
+        if a_-.2<t<a_+L_+.4:
+            for u in Sy:
+                w=math.exp(-((t-u-.055)/.045)**2);p['sq']-=.022*w;p['pitch']+=4.2*w
+            k=K(t,(a_-.14,0),(a_+.04,1.08),(a_+.14,1),(a_+L_,1),(a_+L_+.24,0));p['zoom']+=(.020,.025,.045)[i]*k;p['pitch']+=(1,-3,3)[i]*k;p['rot']+=(0,-9,0)[i]*k;p['look']+=(0,-7,0)[i]*k
     if t>=SH:p['x']-=158;p['y']+=26;p['zoom']*=.97
     p['lid']*=blink(t,OP0+.42,WH+.62,WH+3.1,WH+5.9,WH+8.4,WH+11.2,WH+14.1,WH+17.3,KO+.62,SH+.8,SH+3.9,SH+5.6);p['sym']=sm(cl(1-abs(p['look'])/10));return p
 @functools.lru_cache(None)
