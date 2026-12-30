@@ -7,8 +7,8 @@ def N(ch,b,n,l,v):E.setdefault(ch,[]).extend([(int(b*T),1,n,v),(int((b+l)*T)-4,0
 for n,v in((26,70),(38,66),(45,48)):N(0,0,n,9.4,v)                             # 더블베이스 레·라
 for n,v in((50,44),(57,38)):N(1,0,n,9.4,v)                                     # 느린 현악
 N(1,3.8,53,5.4,36)                                                             # 중간에 파를 얹어 어두운 단조로
-for b,v in((0,40),(3.8,34)):N(2,b,38,1.6,v)                   # 먼 북
-N(2,7.6,38,2,46)
+for b,v in((0,58),(1.9,44),(3.8,50),(5.7,46)):N(2,b,38,1.6,v)                   # 먼 북
+N(2,7.6,26,2,84);N(2,7.6,38,2,78)
 for ch,p,vol in((0,43,96),(1,49,84),(2,47,92)):
     t=MidiTrack();m.tracks.append(t);t+=[Message('program_change',channel=ch,program=p),Message('control_change',channel=ch,control=7,value=vol),Message('control_change',channel=ch,control=91,value=90)];q=0
     for a,k,n,v in sorted(E[ch],key=lambda z:(z[0],z[1])):t.append(Message('note_on' if k else 'note_off',channel=ch,note=n,velocity=v,time=a-q));q=a
