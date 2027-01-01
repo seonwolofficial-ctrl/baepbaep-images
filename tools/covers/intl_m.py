@@ -1,8 +1,8 @@
 """「이 맛에 산다」 외국어 화면판. 발행본(초안 4) 위의 한국어 글자만 지우고 새 글자를 얹는다. python3 intl_m.py en|ja"""
 import subprocess,sys,numpy as np
 from PIL import Image,ImageDraw,ImageFont
-W,H=1080,1920;LG=sys.argv[1];SRC='/home/claude/s/posts/reels/reel_mind_v1.mp4'
-T={'es':(('¿Para qué vivo?',68),('Para esto vivo.',80)),'en':(('What am I living for?',68),('This is what I live for.',80)),'ja':(('なんのために生きてるんだろう',62),('このために生きてる',84))}[LG]
+W,H=1080,1920;LG=sys.argv[1];SRC='/home/claude/v/mind_ko.mp4'
+T={'it':(('Ma io, per cosa vivo?',68),('Ecco per cosa vivo.',80)),'es':(('¿Para qué vivo?',68),('Para esto vivo.',80)),'en':(('What am I living for?',68),('This is what I live for.',80)),'ja':(('なんのために生きてるんだろう',62),('このために生きてる',84))}[LG]
 CJ='/usr/share/fonts/opentype/noto/NotoSansCJK-%s.ttc';cl=lambda v:max(0.,min(1.,v))
 def tag(s,z,w):q=Image.new('L',(W,200));f=ImageFont.truetype(CJ%w,z,index=0);assert f.getlength(s)<960,f.getlength(s);print(s,round(f.getlength(s)));ImageDraw.Draw(q).text((540,100),s,font=f,fill=255,anchor='mm');return np.array(q,np.float32)[...,None]/255
 A,B=tag(*T[0],'Regular'),tag(*T[1],'Medium')

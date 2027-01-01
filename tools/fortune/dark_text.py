@@ -2,6 +2,8 @@
 import os,json
 LANG=os.environ.get('DARK_LANG','ig')
 T_=dict(
+it=dict(head=('La tua fortuna 2027','Metti pausa e la vedi'),crawl=('La sfera brilla','solo per 20 secondi','La tua prima pausa','è il tuo vero destino','Se non metti pausa','NIENTE'),bust=('NIENTE','Basta riguardarlo'),sign='PORTAFORTUNA',talk=('Shh… questo lo','vendo solo a te'),note='Tutto gratis (fonte: BAEPBAEP)',caps=(('Dai,','metti pausa'),('Non ancora?',),('Il tempo','sta per finire!')),
+ shop=(('Mi piace','Un altro giro'),('Commenta','E un altro'),('Salva','+1 desiderio'),('Condividi','Fortuna per due'),('Iscriviti','Fortuna doppia'))),
 ko=dict(head=('2027년 내 운세','멈추면 나옴'),crawl=('구슬은 단 20초','빛나고 꺼진다','처음 멈춘 것이','그대의 진짜 운명','멈추지 못하면','꽝'),bust=('꽝','다시 보면 된다'),sign='행운 아이템',talk=('쉿, 그대에게만','파는 것이오'),note='전부 0원 (효과는 뱁뱁이 피셜)',caps=(('어서','멈춰 보시오'),('아직이오?',),('얼마','안 남았소!')),
  shop=(('좋아요 누르면','1회 다시'),('댓글 달면','또 한 번 더'),('저장하면','소원 +1'),('공유하면','친구도 대박'),('구독하면','행운 2배'))),
 en=dict(head=('Your 2027 Fortune','Pause to see it'),crawl=('The orb glows','for just 20 seconds','Your first pause','is your true fate','Fail to pause','NOTHING'),bust=('NOTHING','Just watch again'),sign='LUCKY ITEMS',talk=('Psst… a special','deal just for you'),note='All free (source: BAEPBAEP)',caps=(('Go on,','press pause'),('Not yet?',),('Time is','running out!')),

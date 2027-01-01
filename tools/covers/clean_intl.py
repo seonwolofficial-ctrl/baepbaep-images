@@ -7,13 +7,16 @@ import clean_fly as FL,importlib
 ED,LG=_a[1],_a[2];K=2;MOD=importlib.import_module({'heart':'clean_heart','throw':'clean_throw','carpet':'clean_carpet'}[ED])
 SRC={'heart':'뱁뱁이_하트비행_연인판2.mp4','throw':'뱁뱁이_하트던지기.mp4','carpet':'뱁뱁이_하트융단폭격.mp4'}[ED]
 INK,GRY,WHT=(20,20,20),(120,120,120),(255,255,255)
-T={'heart':{'es':dict(M1=[(345,'Me da vergüenza decirlo',80,INK)],M2=[(315,'Te quiero así de mucho',98,INK),(414,'(casi se me caen las alas)',46,GRY)]),
+T={'heart':{'it':dict(M1=[(345,'Mi vergogno a dirlo',80,INK)],M2=[(315,'Mi piaci tanto così',98,INK),(414,'(mi si staccavano quasi le ali)',46,GRY)]),
+            'es':dict(M1=[(345,'Me da vergüenza decirlo',80,INK)],M2=[(315,'Te quiero así de mucho',98,INK),(414,'(casi se me caen las alas)',46,GRY)]),
             'en':dict(M1=[(345,'Too shy to say it',80,INK)],M2=[(315,'I like you this much',98,INK),(414,'(my wings almost fell off)',46,GRY)]),
             'ja':dict(M1=[(345,'言うのは照れくさくて',80,INK)],M2=[(315,'こんなに好き',104,INK),(414,'(羽が取れるかと思った)',46,GRY)])},
-   'throw':{'es':dict(M1=[(330,'No te muevas de ahí',92,INK)],M2=[(330,'Cargando mi amor',92,INK)],M4=[(315,'¿Te llegó?',104,INK),(414,'(no se aceptan devoluciones)',48,GRY)]),
+   'throw':{'it':dict(M1=[(330,'Non muoverti da lì',92,INK)],M2=[(330,'Sto caricando l’amore',92,INK)],M4=[(315,'Ti è arrivato?',104,INK),(414,'(non si accettano resi)',48,GRY)]),
+            'es':dict(M1=[(330,'No te muevas de ahí',92,INK)],M2=[(330,'Cargando mi amor',92,INK)],M4=[(315,'¿Te llegó?',104,INK),(414,'(no se aceptan devoluciones)',48,GRY)]),
             'en':dict(M1=[(330,'Stay right there',92,INK)],M2=[(330,'Charging up my love',92,INK)],M4=[(315,'Got it?',104,INK),(414,'(no returns)',48,GRY)]),
             'ja':dict(M1=[(330,'そこ動かないでね',92,INK)],M2=[(330,'気持ちチャージ中',92,INK)],M4=[(315,'届いた?',104,INK),(414,'(返品不可)',48,GRY)])},
-   'carpet':{'es':dict(M1W=[(330,'Pájaro serio detectado',84,WHT)],M2=[(330,'¡Lancen los corazones!',104,INK)],M3=[(330,'¿Sigues sin sonreír?',96,INK)]),
+   'carpet':{'it':dict(M1W=[(330,'Musone avvistato',84,WHT)],M2=[(330,'Sganciate i cuori!',104,INK)],M3=[(330,'Ancora niente sorriso?',96,INK)]),
+             'es':dict(M1W=[(330,'Pájaro serio detectado',84,WHT)],M2=[(330,'¡Lancen los corazones!',104,INK)],M3=[(330,'¿Sigues sin sonreír?',96,INK)]),
              'en':dict(M1W=[(330,'Unsmiling bird spotted',84,WHT)],M2=[(330,'Drop the hearts!',104,INK)],M3=[(330,'Still not smiling?',96,INK)]),
              'ja':dict(M1W=[(330,'笑ってない鳥、発見',88,WHT)],M2=[(330,'ハート投下!',108,INK)],M3=[(330,'これでも笑わない?',96,INK)])}}[ED][LG]
 _K=[];_IS=C.ImageSurface
